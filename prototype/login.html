@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · LifeLine</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+  <div class="split">
+    <section class="brand">
+      <a class="logo" href="index.html"><i></i>LifeLine</a>
+      <div class="pitch">
+        <h1>Unified Network Assurance and Disaster-Response Command Centre</h1>
+        <p>One console for tower outages and Wifi / fiber tickets, with critical services first.</p>
+        <ul>
+          <li>Tower health and backup-power countdown</li>
+          <li>Disaster Mode: fuel trucks, generators, re-routing</li>
+          <li>Wifi / fiber tickets with verified repairs</li>
+        </ul>
+      </div>
+      <div class="muted small">CMTS · Network Operations &amp; Assurance · prototype</div>
+    </section>
+
+    <section class="form-side">
+      <form class="box" id="loginForm" autocomplete="off">
+        <h2>Sign in</h2>
+        <div class="muted">Staff and emergency organisations · ID only</div>
+        <label class="lbl" for="uid">Employee or facility ID</label>
+        <input class="input big" id="uid" placeholder="e.g. NOC-1024" autofocus>
+        <div class="err" id="err"></div>
+        <button class="btn dark full" type="submit">Sign in</button>
+
+        <div class="card flush map-card">
+          <h3>ID mapping: your ID decides your screens</h3>
+          <table id="mapping"></table>
+        </div>
+        <div class="info">No password and no code: LifeLine looks up the ID in its account list and maps it to that account's role. Unknown IDs are refused. Fine for the laptop demo; a real rollout would add single sign-on.</div>
+        <div class="links"><a href="customer.html">Report a problem (customers, no login) →</a></div>
+      </form>
+    </section>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My jobs · LifeLine</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/engineer.css">
+</head>
+<body>
+  <header class="hdr" id="hdr"></header>
+  <div class="page">
+    <div class="top"><h1>My jobs</h1><span class="chip duty">On duty</span><span class="chip" id="skills"></span></div>
+    <div class="grid2">
+      <div class="col">
+        <div class="card job" id="jobCard">
+          <div id="jobHead"></div>
+          <svg class="map" id="map" viewBox="0 0 600 260"></svg>
+          <div class="btnrow">
+            <button class="btn" id="navigate">Navigate</button>
+            <button class="btn" id="reached">Reached site</button>
+            <button class="btn warn" id="cant">Can't reach site</button>
+            <button class="btn dark" id="resolve">Mark repair resolved</button>
+          </div>
+          <input class="input" id="resolveNote" placeholder="What did you fix? (optional note, shown in the ticket)">
+          <div class="small muted" id="jobFoot">Mark repair resolved starts a 10-minute automatic health check before the ticket closes.</div>
+        </div>
+        <div class="card flush"><h3>Available jobs matching your skills</h3><table id="jobs"></table></div>
+      </div>
+      <div class="col">
+        <div class="card panel" id="cantPanel">
+          <h3>Can't reach site <span class="muted small" id="cantFor" style="font-weight:400"></span></h3>
+          <label class="lbl">What is blocking you?</label>
+          <div class="chips" id="reason"><button class="on">Road flooded</button><button>Road blocked</button><button>Unsafe</button><button>Other</button></div>
+          <div class="two">
+            <div><label class="lbl">Where?</label><input class="input" id="where" placeholder="Road or landmark"></div>
+            <div><label class="lbl">Photo (optional)</label><button class="btn full" id="photo">+ Add photo</button></div>
+          </div>
+          <label class="lbl">Note</label>
+          <textarea id="cantNote" placeholder="Water above knee level; no other route…"></textarea>
+          <div class="info">Sends the blocker to the NOC, marks the road as blocked, raises a "Site unreachable" child ticket, and starts re-planning and re-routing.</div>
+          <div class="right"><button class="btn dark" id="sendCant">Send to NOC</button></div>
+        </div>
+        <div class="card panel">
+          <h3>Manual reading <span class="muted small" style="font-weight:400">for a tower that stopped reporting</span></h3>
+          <label class="lbl">Tower</label>
+          <select id="rdTower"></select>
+          <div class="info" id="rdEst" style="margin:8px 0"></div>
+          <div class="three">
+            <div><label class="lbl">Battery %</label><input class="input" id="rdBatt" type="number" min="0" max="100" value="40"></div>
+            <div><label class="lbl">Fuel (litres)</label><input class="input" id="rdFuel" type="number" min="0" value="18"></div>
+            <div><label class="lbl">Reading time</label><input class="input" value="Now" disabled></div>
+          </div>
+          <div class="right"><span class="small muted">Replaces the estimate until the tower reports again.</span><button class="btn dark" id="saveRd">Save reading</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/engineer.js"></script>
+</body>
+</html>

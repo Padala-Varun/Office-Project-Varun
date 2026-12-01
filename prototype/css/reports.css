@@ -1,0 +1,13 @@
+/* Reports */
+.bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.bar-row .grow { flex: 1; }
+.hb { display: flex; align-items: center; gap: 10px; margin: 7px 0; }
+.hb span { width: 170px; flex: none; }
+.hb i { display: block; height: 13px; background: #4b4b52; border-radius: 3px; min-width: 2px; }
+.hb b { white-space: nowrap; }
+@media print {
+  .side, .demo, .bar-row button, #toast, .clock { display: none !important; }
+  .main { padding: 0; }
+  body { background: #fff; min-width: 0; }
+  .card, .tile { break-inside: avoid; }
+}

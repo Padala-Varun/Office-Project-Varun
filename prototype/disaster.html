@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Disaster Mode · LifeLine</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/disaster.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="side" id="side"></aside>
+    <main class="main">
+      <div class="top" id="top"></div>
+      <div class="dm-bar" id="dmBar"></div>
+      <div id="suggestBox"></div>
+      <div class="card region">
+        <div class="region-row">
+          <b>Disaster region</b>
+          <select id="preset"></select>
+          <button class="btn sm" id="drawBtn">Draw on map</button>
+          <button class="btn sm" id="useSuggest">Use LifeLine suggestion</button>
+          <span class="grow"></span>
+          <span id="pendingInfo" class="small"></span>
+          <button class="btn sm" id="clearPending" hidden>Cancel</button>
+          <button class="btn danger" id="applyRegion">Turn on Disaster Mode</button>
+        </div>
+        <div class="small muted" id="regionHelp">Pick a ready-made area, draw a box on the map, or use the region LifeLine suggests from tower alarms. Only sites inside the region get dispatch planning and automatic escalation.</div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h3>Region, roads and resources <span class="muted small" style="font-weight:400" id="mapHint">click any road to flood or clear it</span></h3>
+          <svg class="map" id="map" viewBox="0 0 600 260"></svg>
+          <div class="legend" id="flooded"></div>
+          <div class="legend">Red dashes: active disaster region · Blue: region you are choosing · Orange: LifeLine suggestion</div>
+        </div>
+        <div class="card flush">
+          <h3>Resources <span class="muted small" style="font-weight:400">4 trucks with gensets, 2 portable generators</span></h3>
+          <table id="resources"></table>
+        </div>
+      </div>
+      <div class="card flush">
+        <h3>Dispatch plan <span><span class="muted small" style="font-weight:400" id="planNote"></span> <button class="btn dark sm" id="approveAll">Approve all</button></span></h3>
+        <table id="plan"></table>
+        <div class="small muted rule">Rule: only sites inside the disaster region; highest score first; a resource is assigned only if it arrives before backup power runs out (travel + 10 min hook-up + 5 min buffer). Routes use Dijkstra's shortest path and skip flooded roads.<span id="outside"></span></div>
+      </div>
+    </main>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/disaster.js"></script>
+</body>
+</html>

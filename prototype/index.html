@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LifeLine · Prototype</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+  <div class="landing">
+    <div class="logo big"><i></i>LifeLine</div>
+    <h1>Unified Network Assurance and Disaster-Response Command Centre</h1>
+    <p class="lead">Clickable prototype for the CMTS · Network Operations &amp; Assurance project (Groups 14 &amp; 15). HTML, CSS and JavaScript only: no backend and no database. A simulator in the browser plays the towers, fiber nodes, trucks, engineers and customers.</p>
+
+    <div class="doors">
+      <a class="door" href="login.html">
+        <b>Staff and emergency login</b>
+        <span>NOC Operator, Field Engineer or Emergency Organisation. Sign in with your ID only.</span>
+      </a>
+      <a class="door" href="customer.html">
+        <b>Customer portal</b>
+        <span>Report a mobile or Wifi problem without logging in, and track it.</span>
+      </a>
+    </div>
+
+    <div class="grid2e">
+      <div class="card">
+        <h3>Demo IDs</h3>
+        <table id="ids"></table>
+      </div>
+      <div class="card">
+        <h3>Suggested demo (about 8 minutes)</h3>
+        <ol class="steps">
+          <li>Sign in as <b>NOC-1024</b>. The city is calm.</li>
+          <li>Demo controls (bottom right) → <b>1 · Cyclone hits</b>. Towers lose grid power; LifeLine shows an orange suggested region.</li>
+          <li>On <b>Disaster Mode</b>, choose the region: use the suggestion, pick a ready-made area, or draw a box on the map. Turn Disaster Mode on.</li>
+          <li>Approve the dispatch plan: Truck 3 goes to TWR-07 (hospital) first.</li>
+          <li>Fiber cut on AGG-01: one ticket, 50 routers Unknown.</li>
+          <li>Flood Velachery bridge: Truck 4 cannot reach TWR-12. A "Re-route suggested" alert and queue badge appear; one click opens TWR-12 → re-route to TWR-09 and TWR-04.</li>
+          <li><b>TWR-05 signal degrading</b>: early warning, then Degraded below −100 dBm, then Down below −110 dBm with a re-route suggestion. <b>TWR-04 overloaded</b>: congested, so it is no longer offered as a backup.</li>
+          <li>Open the customer portal in a second window and report a problem.</li>
+          <li>Sign in as FE-2031 in another window, claim the AGG-01 job and resolve it; watch it verify and close.</li>
+          <li>End on Reports.</li>
+        </ol>
+        <p class="muted small">State: <span id="state"></span> · <button class="btn sm" id="reset">Reset demo</button></p>
+      </div>
+    </div>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

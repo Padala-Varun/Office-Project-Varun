@@ -1,0 +1,16 @@
+/* Login page */
+.split { display: flex; min-height: 100vh; }
+.brand { flex: 1; background: #f0f0f3; border-right: 1px solid var(--line); padding: 44px 56px; display: flex; flex-direction: column; }
+.pitch { margin: auto 0; max-width: 520px; }
+.pitch h1 { font-size: 34px; line-height: 1.15; margin: 0 0 14px; font-weight: 800; }
+.pitch p { font-size: 15px; color: #555; }
+.pitch ul { line-height: 2; padding-left: 18px; }
+.form-side { flex: 1; display: flex; align-items: center; justify-content: center; background: #fff; }
+.box { width: 380px; display: flex; flex-direction: column; gap: 10px; }
+.box h2 { font-size: 26px; margin: 0; }
+.input.big { padding: 11px 12px; font-size: 15px; text-transform: uppercase; }
+.full { width: 100%; padding: 10px; font-size: 14px; }
+.err { color: var(--red); min-height: 18px; font-size: 12.5px; }
+.map-card table td:first-child { font-weight: 700; font-family: Consolas, monospace; cursor: pointer; color: var(--blue); }
+.map-card h3 { font-size: 12.5px; }
+.links { border-top: 1px solid var(--line); padding-top: 10px; }

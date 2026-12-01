@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Command Centre · LifeLine</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="side" id="side"></aside>
+    <main class="main">
+      <div class="top" id="top"></div>
+      <div id="banner"></div>
+      <div class="tiles" id="tiles"></div>
+      <div class="grid2">
+        <div class="card">
+          <h3>Network map <span class="muted small" style="font-weight:400">click a tower or node for details</span></h3>
+          <svg class="map" id="map" viewBox="0 0 600 260"></svg>
+          <div class="legend">▲ Tower · ■ Fiber node · H / P / R hospital, police, relief camp · T truck, G generator · green healthy · orange on backup / degraded · red down · dashed white unknown · blue dashes flooded road · black dashes re-route in use · grey dots re-route suggested · ↓ signal falling · dotted line truck route · ○ customer report · orange box: region LifeLine suggests</div>
+        </div>
+        <div class="card">
+          <h3>Recovery priority queue <a class="small" href="tickets.html">View all</a></h3>
+          <div id="decide"></div>
+          <div id="queue"></div>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h3>Live alerts</h3>
+          <div id="alerts"></div>
+        </div>
+        <div class="card">
+          <h3>Field engineers and resources <a class="small" href="disaster.html">Dispatch plan</a></h3>
+          <div id="people"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

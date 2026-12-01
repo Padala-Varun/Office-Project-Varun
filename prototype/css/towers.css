@@ -1,0 +1,11 @@
+/* Tower health monitor */
+.chips-row { display: flex; gap: 6px; margin-bottom: 10px; }
+.chips-row button { border: 1px solid #c4c4c9; border-radius: 16px; padding: 4px 12px; background: #fff; }
+.chips-row button.on { border-color: var(--ink); background: #ececef; font-weight: 700; }
+.filters { display: flex; gap: 10px; align-items: flex-end; margin-bottom: 10px; }
+.filters > div { width: 190px; }
+.filters .grow { flex: 1; width: auto; }
+.foot { margin-top: 8px; }
+#tbl td.b a { color: var(--ink); }
+#tbl .why { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+#tbl small { color: var(--muted); }

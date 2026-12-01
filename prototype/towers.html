@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tower Health · LifeLine</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/towers.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="side" id="side"></aside>
+    <main class="main">
+      <div class="top" id="top"></div>
+      <div class="sub">Live heartbeat, power, backup time and signal for every tower</div>
+      <div class="chips-row" id="chips"></div>
+      <div class="filters">
+        <div><label class="lbl">Region</label><select id="region"><option value="">All regions</option><option value="in">Inside the disaster region</option><option value="out">Outside the region</option></select></div>
+        <div><label class="lbl">Power source</label><select id="source"><option value="">Any</option><option>Grid</option><option>Generator</option><option>Battery</option><option>None</option></select></div>
+        <div class="grow"><label class="lbl">Search</label><input class="input" id="q" placeholder="Tower ID or area"></div>
+        <div><label class="lbl">&nbsp;</label><button class="btn" id="csv">Export CSV</button></div>
+      </div>
+      <div class="card flush"><table id="tbl"></table></div>
+      <div class="muted small foot">Sorted by priority score, then time left. Dotted values are estimates from the last reading (the tower stopped reporting). Rules: signal below −100 dBm = Degraded, below −110 dBm = Down (no usable coverage); load above 90% = congested (Degraded, not offered as a re-route backup); ↓ = signal falling.</div>
+    </main>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/towers.js"></script>
+</body>
+</html>

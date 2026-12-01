@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LifeLine Support · Report a problem</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/customer.css">
+</head>
+<body>
+  <header class="hdr" id="hdr"></header>
+  <div class="page">
+    <div class="cols">
+      <div class="card form" id="reportCard">
+        <h3>Report a problem <span class="chip">No login needed</span></h3>
+        <div class="seg" id="service"><button class="on" data-svc="MOBILE">Mobile network</button><button data-svc="WIFI">Wifi broadband</button></div>
+
+        <div id="mobile">
+          <label class="lbl">Where are you? Search, use your location, or click and drag the pin</label>
+          <div class="search-row">
+            <div class="search"><input class="input" id="place" placeholder="Area, pincode or landmark (try Velachery or 600042)" autocomplete="off"><div class="sugg" id="sugg"></div></div>
+            <button class="btn" id="locate">Use my location</button>
+          </div>
+          <svg class="map" id="map" viewBox="0 0 600 260"></svg>
+          <div class="small" id="where">No location yet. Search above, use your location, or click the map.</div>
+          <div id="mOutage"></div>
+          <div class="two">
+            <div><label class="lbl">What's wrong?</label><select id="mIssue"></select></div>
+            <div><label class="lbl">People affected (optional)</label><div class="seg" id="people"><button>1</button><button class="on">2 to 10</button><button>10+</button></div></div>
+          </div>
+          <label class="lbl">Where is this?</label>
+          <div class="chips" id="placeType"><button class="on">Home</button><button>Hospital</button><button>Relief camp</button><button>Police station</button><button>Road or outdoors</button><button>Other</button></div>
+          <label class="lbl">Note (optional, 200 characters)</label>
+          <textarea id="mNote" maxlength="200" placeholder="Don't include names or phone numbers"></textarea>
+          <div class="submit-row"><span class="small muted">No name, phone number or email needed. Only a point rounded to about 500 m is stored.</span><button class="btn dark" id="mSubmit">Submit report</button></div>
+        </div>
+
+        <div id="wifi" hidden>
+          <label class="lbl">Account number</label>
+          <input class="input" id="acc" placeholder="e.g. ACC-20901107" autocomplete="off">
+          <div class="small muted" id="accInfo">Used only to find your router; nothing else is stored.</div>
+          <div id="wOutage"></div>
+          <label class="lbl">What's wrong?</label><select id="wIssue"></select>
+          <label class="lbl">Note (optional, 200 characters)</label>
+          <textarea id="wNote" maxlength="200" placeholder="Don't include names or phone numbers"></textarea>
+          <div class="submit-row"><span class="small muted" id="demoAcc"></span><button class="btn dark" id="wSubmit">Add my report</button></div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card done" id="done" hidden></div>
+        <div class="card" id="trackCard">
+          <h3>Track a report</h3>
+          <div class="track-row"><input class="input" id="ref" placeholder="Reference code, e.g. LL-7F3K"><button class="btn" id="trackBtn">Track</button></div>
+          <div id="track"></div>
+        </div>
+        <div class="card" id="outagesCard">
+          <h3>Outages near you</h3>
+          <div id="outages"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/customer.js"></script>
+</body>
+</html>

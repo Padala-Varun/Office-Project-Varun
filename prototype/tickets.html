@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tickets · LifeLine</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/tickets.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="side" id="side"></aside>
+    <main class="main">
+      <div class="top" id="top"></div>
+      <div class="sub">Tower, fiber, router, complaint and emergency tickets in one queue, sorted by score</div>
+      <div class="tabs" id="tabs"></div>
+      <div class="filters">
+        <div><label class="lbl">Status</label><select id="fStatus"><option value="active">Active (not closed)</option><option value="all">All</option><option value="VERIFYING">Verifying</option><option value="CLOSED">Closed</option></select></div>
+        <div><label class="lbl">Source</label><select id="fSource"><option value="">Any source</option><option>Auto</option><option>Customer</option><option>Engineer</option><option>Emergency Org</option></select></div>
+        <div><label class="lbl">Assignee</label><select id="fAssignee"><option value="">Anyone</option><option value="none">Unassigned</option></select></div>
+        <div class="grow"><label class="lbl">Search</label><input class="input" id="q" placeholder="Ticket, asset or issue"></div>
+        <label class="chk"><input type="checkbox" id="group" checked> Group customer reports under their parent outage</label>
+      </div>
+      <div class="card flush"><table id="tbl"></table></div>
+      <div class="muted small foot">Status flow: Open → Assigned → In progress → Resolved → <span class="ver b">Verifying</span> → Closed (or Reopened). SLA: P1 4 h, P2 8 h, P3 24 h; tickets with less than 25% of SLA left are escalated.</div>
+    </main>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/tickets.js"></script>
+</body>
+</html>

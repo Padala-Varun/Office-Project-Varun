@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reports · LifeLine</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/reports.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="side" id="side"></aside>
+    <main class="main">
+      <div class="top" id="top"></div>
+      <div class="bar-row"><span id="scope" class="muted"></span><span class="grow"></span><button class="btn" id="csv">Export tickets (CSV)</button><button class="btn" id="print">Print</button></div>
+      <div class="tiles" id="tiles"></div>
+      <div class="grid2e">
+        <div class="card"><h3>Tickets by source</h3><div id="bySource"></div></div>
+        <div class="card"><h3>Mean time to repair by priority <span class="muted small" style="font-weight:400">closed tickets</span></h3><div id="mttr"></div></div>
+      </div>
+      <div class="grid2e">
+        <div class="card"><h3>Critical facilities, by type</h3><div id="facilities"></div></div>
+        <div class="card"><h3>Repairs and verification</h3><div id="repairs"></div></div>
+      </div>
+      <div class="card flush"><h3>Sites that lost power or went down</h3><table id="sites"></table></div>
+    </main>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emergency organisation · LifeLine</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/emergency.css">
+</head>
+<body>
+  <header class="hdr" id="hdr"></header>
+  <div class="page">
+    <div class="top"><h1 id="facName">Facility</h1><span class="chip" id="facType"></span></div>
+    <div class="grid2">
+      <div class="col">
+        <div class="card"><h3>Network at your facility</h3><div id="status"></div></div>
+        <div class="card sos">
+          <div class="chips" id="issue"><button class="on">No mobile signal</button><button>No internet</button><button>Cannot call 112</button><button>Other</button></div>
+          <button class="btn danger big" id="sos">We have no network: raise an emergency</button>
+          <div class="small">Raises a P1 report for your facility, adds +10 to the score of the site serving you, and alerts the NOC at once.</div>
+          <div id="sosDone"></div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card"><h3>Your facility on the map</h3><svg class="map" id="map" viewBox="0 0 600 260"></svg></div>
+        <div class="card flush"><h3>Your reports</h3><table id="reports"></table></div>
+      </div>
+    </div>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/emergency.js"></script>
+</body>
+</html>

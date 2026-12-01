@@ -1,0 +1,24 @@
+/* Disaster Mode and resources */
+.dm-bar { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; }
+.dm-bar.on { border: 1px dashed var(--red); }
+.dm-bar .grow { flex: 1; }
+.dm-bar b.on { color: var(--red); }
+.suggest { display: flex; align-items: center; gap: 12px; border: 1px dashed var(--orange); background: var(--orange-bg); border-radius: 8px; padding: 9px 14px; margin-bottom: 12px; font-size: 12.5px; }
+.suggest b { color: var(--orange); }
+.suggest .grow { flex: 1; }
+.region { padding: 10px 14px; margin-bottom: 12px; }
+.region-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+.region-row .grow { flex: 1; }
+.region-row select { width: auto; padding: 4px 8px; font-size: 12px; }
+#drawBtn.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+#pendingInfo b { color: var(--blue); }
+.map.drawing { cursor: crosshair; outline: 2px solid var(--blue); }
+#plan td:nth-child(8) { max-width: 330px; }
+#plan select { width: auto; padding: 3px 6px; font-size: 12px; }
+.rule { padding: 8px 14px 10px; }
+#outside { display: block; color: var(--orange); margin-top: 3px; }
+.kind { font-size: 11px; font-weight: 700; border-radius: 10px; padding: 1px 8px; white-space: nowrap; }
+.kind.plan { background: var(--blue-bg); color: var(--blue); }
+.kind.go { background: var(--green-bg); color: var(--green); }
+.kind.wait { background: var(--soft); color: #555; }
+.kind.lost { background: var(--red-bg); color: var(--red); }

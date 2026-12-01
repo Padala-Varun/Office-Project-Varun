@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tower detail · LifeLine</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/tower-detail.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="side" id="side"></aside>
+    <main class="main">
+      <div class="top" id="top"></div>
+      <div class="crumb small"><a href="towers.html">Tower Health</a> / <span id="crumb"></span> · <select id="pick"></select></div>
+      <div class="head" id="head"></div>
+      <div class="grid2">
+        <div class="col">
+          <div class="tiles three" id="tiles"></div>
+          <div class="card">
+            <h3>Health history <span class="muted small" style="font-weight:400">last 2 simulated hours · black: battery % · blue: signal (dBm, dotted lines at −100 and −110)</span></h3>
+            <svg id="hist" viewBox="0 0 520 130" class="hist"></svg>
+          </div>
+          <div class="card"><h3 id="whyTitle">Why this priority</h3><div id="why"></div></div>
+          <div class="card" id="truthCard" hidden><h3>Estimate vs actual <span class="muted small" style="font-weight:400">simulator only; a real NOC cannot see this</span></h3><div id="truth"></div></div>
+        </div>
+        <div class="col">
+          <div class="card reroute" id="reroute"></div>
+          <div class="card"><h3>Dispatch</h3><div id="dispatch"></div></div>
+          <div class="card"><h3>Linked tickets</h3><div id="tickets"></div></div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/tower-detail.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ticket · LifeLine</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/ticket-detail.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="side" id="side"></aside>
+    <main class="main">
+      <div class="top" id="top"></div>
+      <div class="crumb small"><a href="tickets.html">Tickets</a> / <span id="crumb"></span></div>
+      <div class="head" id="head"></div>
+      <div class="stepper" id="stepper"></div>
+      <div class="grid2" style="margin-top:12px">
+        <div class="col">
+          <div class="card info-grid" id="info"></div>
+          <div class="card verify" id="verify" hidden></div>
+          <div class="card"><h3>Activity</h3><div id="activity"></div></div>
+          <div class="card">
+            <label class="lbl" for="note">Add update</label>
+            <textarea id="note" placeholder="Write a note for the team…"></textarea>
+            <div class="row-end"><label class="small"><input type="checkbox" id="notify"> Also notify affected customers</label><button class="btn dark sm" id="post">Post update</button></div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card assign" id="assign"></div>
+          <div class="card"><h3 id="whyTitle">Impact</h3><div id="why"></div></div>
+          <div class="card"><h3>Linked reports</h3><div id="reports"></div></div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/ticket-detail.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wifi / Fiber Network · LifeLine</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/wifi.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="side" id="side"></aside>
+    <main class="main">
+      <div class="top" id="top"></div>
+      <div class="sub">Aggregation nodes and the fiber routers behind them</div>
+      <div class="layout">
+        <div class="col">
+          <div class="small b muted">Aggregation nodes · 4</div>
+          <div id="nodes"></div>
+          <div class="card small"><b>Find a router</b><input class="input" id="find" placeholder="Router ID or account number" style="margin-top:6px"><div id="found" class="muted" style="margin-top:6px"></div></div>
+        </div>
+        <div class="col">
+          <div class="card">
+            <h3><span id="nodeTitle"></span><span class="actions" id="nodeActions"></span></h3>
+            <div class="topo" id="topo"></div>
+            <div class="tiles five" id="tiles"></div>
+          </div>
+          <div id="note"></div>
+          <div class="card flush">
+            <h3><span id="routersTitle"></span><button class="btn sm" id="more">Show all 50</button></h3>
+            <table id="routers"></table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/wifi.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+/* Start page */
+.landing { max-width: 1080px; margin: 0 auto; padding: 40px 24px 60px; }
+.logo.big { font-size: 22px; margin: 0 0 26px; }
+.landing h1 { font-size: 32px; line-height: 1.2; margin: 0 0 12px; max-width: 760px; }
+.lead { font-size: 15px; color: #444; max-width: 780px; margin: 0 0 26px; }
+.doors { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+.door { display: block; background: #fff; border: 1.5px solid var(--ink); border-radius: 10px; padding: 18px 20px; text-decoration: none; color: var(--ink); }
+.door:hover { background: var(--soft); }
+.door b { display: block; font-size: 17px; margin-bottom: 4px; }
+.door span { color: var(--muted); }
+.steps { margin: 0; padding-left: 18px; line-height: 1.7; }
+#ids td:first-child { font-weight: 700; font-family: Consolas, monospace; }

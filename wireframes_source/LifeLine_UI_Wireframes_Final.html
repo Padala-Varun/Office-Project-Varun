@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LifeLine UI Wireframes (final)</title>
+<style>
+  @page { size: 297mm 210mm; margin: 0; }
+  :root {
+    --ink:#1b1b1f; --muted:#666a70; --line:#d9d9dc; --soft:#f4f4f5;
+    --red:#c62828; --orange:#cf5a00; --green:#2e7d32; --gray:#7a7a7a; --blue:#1a56db; --violet:#6d28d9;
+  }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body { font-family: "Segoe UI", Inter, Arial, sans-serif; color: var(--ink); font-size: 12px; line-height: 1.35; }
+  .page { width: 297mm; height: 210mm; padding: 26px 40px 18px; display: flex; flex-direction: column; overflow: hidden; page-break-after: always; break-after: page; }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  .ptitle { font-size: 21px; font-weight: 700; margin: 0 0 10px; display: flex; align-items: center; gap: 10px; }
+  .tag { font-size: 10.5px; font-weight: 600; border: 1px solid var(--ink); border-radius: 10px; padding: 1px 8px; }
+  .tag.new { background: var(--ink); color: #fff; }
+  .frame { flex: 1; min-height: 0; display: flex; border: 1px solid #cfcfd2; background: #fafafa; }
+  .notes { font-size: 10.5px; color: #3a3a3f; margin-top: 7px; }
+  .notes b { font-weight: 700; }
+  .foot { display: flex; justify-content: space-between; font-size: 9.5px; color: #85858a; margin-top: 5px; }
+
+  /* staff app shell */
+  .side { width: 164px; flex: none; background: #fff; border-right: 1px solid var(--line); padding: 14px 10px; display: flex; flex-direction: column; }
+  .logo { font-weight: 700; font-size: 15px; margin: 0 0 16px 6px; display: flex; align-items: center; gap: 7px; }
+  .logo i { width: 20px; height: 20px; border: 1.5px solid var(--ink); border-radius: 5px; display: inline-block; position: relative; }
+  .logo i::after { content: ""; position: absolute; left: 8px; top: 4px; width: 2px; height: 11px; background: var(--ink); }
+  .nav a { display: block; padding: 7px 9px; border-radius: 5px; color: #333; font-size: 11.5px; margin-bottom: 2px; }
+  .nav a.on { background: #e7e7ea; font-weight: 600; color: #111; }
+  .nav .n { font-size: 8.5px; border: 1px solid #888; border-radius: 8px; padding: 0 4px; margin-left: 4px; color: #555; }
+  .me { margin-top: auto; font-size: 10.5px; color: var(--muted); border-top: 1px solid var(--line); padding: 9px 6px 0; }
+  .me b { color: var(--ink); display: block; font-size: 11px; }
+  .main { flex: 1; min-width: 0; padding: 12px 16px; display: flex; flex-direction: column; gap: 9px; overflow: hidden; }
+  .top { display: flex; align-items: center; gap: 8px; }
+  .top h3 { font-size: 17px; margin: 0; flex: 1; }
+  .sub { font-size: 11px; color: var(--muted); margin-top: -6px; }
+  .search { border: 1px solid #cfcfd2; border-radius: 6px; padding: 5px 10px; color: #9a9aa0; width: 190px; background: #fff; font-size: 11px; }
+  .chip { border: 1px solid #bbb; border-radius: 14px; padding: 3px 10px; font-size: 10.5px; background: #fff; white-space: nowrap; }
+  .chip.red { border-color: var(--red); color: var(--red); font-weight: 600; }
+  .chip.on { border-color: var(--ink); background: #ececef; font-weight: 600; }
+  .chip.c-red { color: var(--red); border-color: #e3b2b2; }
+  .chip.c-orange { color: var(--orange); border-color: #e8c2a4; }
+  .chip.c-green { color: var(--green); border-color: #b5d3b7; }
+  .chip.c-gray { color: #555; border-style: dashed; }
+  .banner { border: 1px dashed var(--red); border-radius: 6px; padding: 6px 12px; background: #fff; display: flex; justify-content: space-between; align-items: center; font-size: 11px; }
+  .banner b { color: var(--red); }
+  .tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .tile { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; }
+  .tile .k { font-size: 10px; color: var(--muted); }
+  .tile .v { font-size: 19px; font-weight: 700; margin-top: 1px; }
+  .tile .v small { font-size: 11px; font-weight: 500; color: var(--muted); }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 9px 11px; min-width: 0; min-height: 0; }
+  .card h4 { margin: 0 0 7px; font-size: 12.5px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .link { color: var(--blue); text-decoration: underline; font-weight: 400; font-size: 10.5px; }
+  .g2 { display: grid; grid-template-columns: 1.55fr 1fr; gap: 9px; min-height: 0; }
+  .g2e { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; min-height: 0; }
+  .col { display: flex; flex-direction: column; gap: 9px; min-height: 0; min-width: 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+  th { text-align: left; font-weight: 600; background: #f1f1f3; padding: 5px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td { padding: 5px 6px; border-bottom: 1px solid #ededf0; vertical-align: middle; }
+  .st { font-weight: 600; white-space: nowrap; }
+  .st::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; background: currentColor; }
+  .down { color: var(--red); } .deg { color: var(--orange); } .ok { color: var(--green); } .unk { color: var(--gray); } .ver { color: var(--violet); }
+  .st.unk::before { background: transparent; border: 1.5px dashed var(--gray); width: 5px; height: 5px; }
+  .est { font-size: 8.5px; border: 1px dashed #888; border-radius: 8px; padding: 0 5px; color: #555; margin-left: 4px; font-weight: 500; }
+  .dot { border-bottom: 1.5px dotted #555; }
+  td.link, td.b, .dot { white-space: nowrap; }
+  .pri { font-weight: 700; } .p1 { color: var(--red); } .p2 { color: var(--orange); } .p3 { color: #444; }
+  .btn { display: inline-block; border: 1px solid #333; border-radius: 6px; padding: 5px 11px; font-size: 11px; font-weight: 600; background: #fff; white-space: nowrap; text-align: center; }
+  .btn.dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .btn.warn { border-color: var(--orange); color: var(--orange); background: #fff6ee; }
+  .btn.danger { border-color: var(--red); color: #fff; background: var(--red); }
+  .btn.outline-red { border-color: var(--red); color: var(--red); }
+  .btn.sm { padding: 2px 8px; font-size: 10px; }
+  .btn.block { display: block; width: 100%; padding: 8px; }
+  .muted { color: var(--muted); } .small { font-size: 10px; } .b { font-weight: 600; }
+  .qi { border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; margin-bottom: 6px; display: flex; justify-content: space-between; gap: 8px; }
+  .qi .t { font-weight: 600; font-size: 11px; }
+  .qi .s { font-size: 10px; color: var(--muted); margin-top: 1px; }
+  .score { text-align: right; white-space: nowrap; font-weight: 700; font-size: 11px; }
+  .score small { display: block; font-weight: 500; color: var(--muted); font-size: 9.5px; }
+  .map { width: 100%; display: block; border: 1px dashed #c9c9cc; border-radius: 4px; background: #f1f1f1; }
+  .legend { font-size: 9.5px; color: #555; margin-top: 5px; line-height: 1.5; }
+  .alert { display: flex; gap: 10px; padding: 4px 0; border-bottom: 1px solid #f0f0f2; font-size: 10.5px; }
+  .alert .tm { color: var(--muted); width: 34px; flex: none; }
+  .alert .tx { flex: 1; }
+  .alert .lv { font-weight: 600; width: 50px; text-align: right; flex: none; }
+  .kv { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #f0f0f2; font-size: 10.5px; }
+  .kv:last-child { border-bottom: 0; }
+  .info { background: #f1f1f3; border-radius: 6px; padding: 7px 10px; font-size: 10.5px; color: #333; }
+  .callout { border: 1px dashed var(--red); border-radius: 6px; padding: 7px 9px; font-size: 10.5px; background: #fff; }
+  .callout b { color: var(--red); }
+  .bar { height: 7px; background: #e6e6e9; border-radius: 4px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--violet); }
+  .stepper { display: flex; gap: 4px; }
+  .stepper div { flex: 1; border-top: 3px solid #dcdcdf; padding-top: 3px; font-size: 9px; color: #8a8a90; text-align: center; }
+  .stepper div.done { border-color: var(--ink); color: var(--ink); font-weight: 600; }
+  .stepper div.cur { border-color: var(--violet); color: var(--violet); font-weight: 700; }
+  .opt { border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; margin-bottom: 6px; display: flex; gap: 8px; align-items: flex-start; font-size: 10.5px; }
+  .box { width: 13px; height: 13px; border: 1.5px solid #888; border-radius: 3px; flex: none; margin-top: 1px; }
+  .box.on { background: var(--blue); border-color: var(--blue); position: relative; }
+  .box.on::after { content: ""; position: absolute; left: 3px; top: 0px; width: 4px; height: 7px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .act { display: flex; gap: 9px; padding: 4px 0; font-size: 10.5px; }
+  .act .d { width: 8px; height: 8px; border-radius: 50%; background: var(--ink); margin-top: 4px; flex: none; }
+  .act .d.o { background: var(--orange); } .act .d.v { background: var(--violet); }
+  .act .w { color: var(--muted); font-size: 9.5px; }
+  .ta { border: 1px solid #cfcfd2; border-radius: 6px; height: 40px; padding: 6px 9px; color: #9a9aa0; font-size: 10.5px; background: #fff; }
+  .hbar { display: flex; align-items: center; gap: 8px; font-size: 10.5px; margin: 5px 0; }
+  .hbar span { width: 150px; flex: none; }
+  .hbar div { height: 12px; background: #4b4b52; border-radius: 3px; flex: none; }
+  .hbar em { font-style: normal; font-weight: 600; white-space: nowrap; }
+
+  /* phones */
+  .phones { flex: 1; display: flex; justify-content: center; align-items: flex-start; gap: 36px; padding: 14px 0 0; background: #fafafa; }
+  .pcol { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .pcap { font-size: 11.5px; color: #444; font-weight: 600; }
+  .phone { width: 262px; height: 548px; border: 1.5px solid #55555a; border-radius: 22px; background: #fff; display: flex; flex-direction: column; overflow: hidden; }
+  .ph-head { padding: 13px 15px 9px; border-bottom: 1px solid #e6e6e9; display: flex; justify-content: space-between; align-items: center; }
+  .ph-head .k { font-size: 9.5px; color: #666; }
+  .ph-head .h { font-size: 15px; font-weight: 700; }
+  .ph-body { flex: 1; padding: 11px 13px; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+  .ph-tabs { display: flex; justify-content: space-around; border-top: 1px solid #e6e6e9; padding: 10px 0 12px; font-size: 10.5px; color: #85858a; }
+  .ph-tabs b { color: #111; }
+  .lbl { font-size: 10px; font-weight: 600; margin-bottom: 3px; }
+  .input { border: 1px solid #cfcfd2; border-radius: 6px; padding: 6px 9px; color: #8f8f95; background: #fff; font-size: 10.5px; }
+  .input.sel { display: flex; justify-content: space-between; color: #222; }
+  .seg { display: flex; gap: 6px; }
+  .seg span { flex: 1; text-align: center; border: 1px solid #cfcfd2; border-radius: 6px; padding: 6px 3px; font-size: 10.5px; }
+  .seg span.on { border: 1.5px solid #111; font-weight: 700; background: #f3f3f5; }
+  .chips span { display: inline-block; border: 1px solid #cfcfd2; border-radius: 12px; padding: 2px 8px; font-size: 10px; margin: 0 3px 4px 0; }
+  .chips span.on { border-color: #111; font-weight: 700; background: #efeff2; }
+  .duty { font-size: 9.5px; border: 1px solid var(--green); color: var(--green); border-radius: 10px; padding: 1px 7px; font-weight: 600; }
+  .job { border: 1.5px solid #111; border-radius: 8px; padding: 9px; display: flex; flex-direction: column; gap: 6px; }
+  .otp { width: 44px; height: 48px; border: 1px solid #bdbdc2; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; background: #fff; }
+  .otp.cur { border: 2px solid var(--blue); }
+  .mini { border: 1px solid var(--line); border-radius: 7px; padding: 6px 8px; font-size: 10.5px; display: flex; justify-content: space-between; }
+
+  /* cover */
+  .cover { padding: 46px 64px 22px; }
+  .cover h1 { font-size: 38px; margin: 0; }
+  .cover .st1 { font-size: 17px; margin: 6px 0 4px; }
+  .cover .meta { font-size: 12px; color: var(--muted); }
+  .cover .cols { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; margin-top: 24px; }
+  .cover h5 { font-size: 13px; margin: 0 0 8px; }
+  .slist div { display: flex; gap: 8px; padding: 4px 0; font-size: 12px; border-bottom: 1px solid #f0f0f2; }
+  .slist .no { width: 22px; color: var(--muted); }
+  .slist .t2 { font-size: 9.5px; font-weight: 600; border: 1px solid #999; border-radius: 8px; padding: 0 6px; margin-left: auto; color: #555; height: 16px; }
+  .slist .t2.new { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .cover ul { margin: 0; padding-left: 16px; font-size: 11.5px; }
+  .cover li { margin-bottom: 5px; }
+  .leg { display: flex; flex-wrap: wrap; gap: 14px; font-size: 11px; margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<!-- shared schematic city map -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="citymap" viewBox="0 0 600 260">
+      <rect width="600" height="260" fill="#f1f1f1"/>
+      <rect x="545" y="0" width="55" height="260" fill="#e2e8ee"/>
+      <text x="572" y="130" font-size="10" fill="#8a96a3" text-anchor="middle" transform="rotate(90 572 130)" font-family="Arial">Bay of Bengal</text>
+      <g stroke="#d3d3d6" stroke-width="8" stroke-linecap="round">
+        <line x1="10" y1="50" x2="540" y2="50"/><line x1="10" y1="130" x2="540" y2="130"/><line x1="10" y1="215" x2="540" y2="215"/>
+        <line x1="90" y1="10" x2="90" y2="250"/><line x1="230" y1="10" x2="230" y2="250"/><line x1="380" y1="10" x2="380" y2="250"/><line x1="500" y1="10" x2="500" y2="250"/>
+      </g>
+      <g stroke="#dedee1" stroke-width="3"><line x1="90" y1="90" x2="230" y2="90"/><line x1="230" y1="172" x2="380" y2="172"/><line x1="380" y1="90" x2="500" y2="90"/><line x1="160" y1="130" x2="160" y2="215"/><line x1="440" y1="130" x2="440" y2="250"/></g>
+      <rect x="150" y="95" width="385" height="158" fill="#c62828" fill-opacity="0.04" stroke="#c62828" stroke-dasharray="6 4" stroke-width="1.5"/>
+      <text x="158" y="108" font-size="9.5" fill="#c62828" font-family="Arial" font-weight="bold">Cyclone zone South</text>
+      <line x1="380" y1="133" x2="380" y2="212" stroke="#1a56db" stroke-width="5" stroke-dasharray="7 4"/>
+      <text x="386" y="160" font-size="9" fill="#1a56db" font-family="Arial" font-weight="bold">Flooded</text>
+      <g fill="none" stroke="#1b1b1f" stroke-width="1.3" stroke-dasharray="4 3"><line x1="430" y1="180" x2="502" y2="108"/><line x1="430" y1="180" x2="501" y2="228"/></g>
+      <path d="M90 215 H300 V192" fill="none" stroke="#1b1b1f" stroke-width="1.6" stroke-dasharray="2 3"/>
+      <rect x="250" y="206" width="22" height="16" rx="3" fill="#1b1b1f"/><text x="261" y="217.5" font-size="8.5" fill="#fff" text-anchor="middle" font-family="Arial" font-weight="bold">T3</text>
+      <rect x="86" y="58" width="20" height="15" rx="3" fill="#555"/><text x="96" y="68.5" font-size="8" fill="#fff" text-anchor="middle" font-family="Arial" font-weight="bold">G1</text>
+      <g fill="none" stroke="#666" stroke-width="1.2"><circle cx="190" cy="157" r="3.5"/><circle cx="223" cy="158" r="3.5"/><circle cx="216" cy="187" r="3.5"/><circle cx="190" cy="186" r="3.5"/><circle cx="232" cy="174" r="3.5"/><circle cx="200" cy="148" r="3.5"/></g>
+      <g font-family="Arial" font-size="9" fill="#333">
+        <path d="M120 60 l7 12 h-14z" fill="#2e7d32"/><text x="130" y="72">TWR-02</text>
+        <path d="M55 170 l7 12 h-14z" fill="#2e7d32"/><text x="65" y="182">TWR-05</text>
+        <path d="M255 108 l7 12 h-14z" fill="#cf5a00"/><text x="265" y="120">TWR-03</text>
+        <path d="M300 170 l7 12 h-14z" fill="#cf5a00"/><text x="285" y="166" font-weight="bold">TWR-07</text>
+        <path d="M195 225 l7 12 h-14z" fill="#c62828"/><text x="205" y="237">TWR-01</text>
+        <path d="M430 170 l7 12 h-14z" fill="#cf5a00"/><text x="402" y="198" font-weight="bold">TWR-12</text>
+        <path d="M505 95 l7 12 h-14z" fill="#2e7d32"/><text x="505" y="90" text-anchor="middle">TWR-09</text>
+        <path d="M505 222 l7 12 h-14z" fill="#2e7d32"/><text x="505" y="246" text-anchor="middle">TWR-04</text>
+        <path d="M345 230 l7 12 h-14z" fill="#fff" stroke="#7a7a7a" stroke-dasharray="2 2"/><text x="355" y="242" fill="#666">TWR-15</text>
+        <rect x="199" y="164" width="12" height="12" fill="#c62828"/><text x="166" y="200" font-weight="bold">AGG-01</text>
+        <rect x="79" y="94" width="12" height="12" fill="#2e7d32"/><text x="95" y="104">AGG-02</text>
+        <rect x="294" y="34" width="12" height="12" fill="#cf5a00"/><text x="310" y="44">AGG-03</text>
+        <circle cx="324" cy="201" r="7" fill="#fff" stroke="#1b1b1f"/><text x="324" y="204.5" text-anchor="middle" font-weight="bold">H</text>
+        <circle cx="176" cy="226" r="7" fill="#fff" stroke="#1b1b1f"/><text x="176" y="229.5" text-anchor="middle" font-weight="bold">P</text>
+        <circle cx="166" cy="140" r="7" fill="#fff" stroke="#1b1b1f"/><text x="166" y="143.5" text-anchor="middle" font-weight="bold">R</text>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ COVER ============ -->
+<section class="page cover">
+  <h1>LifeLine: UI Wireframes (final)</h1>
+  <div class="st1">Unified Network Assurance and Disaster-Response Command Centre · Groups 14 &amp; 15</div>
+  <div class="meta">Domain: CMTS · Theme: Network Operations &amp; Assurance · Stack: Spring Boot, Angular, PostgreSQL, Leaflet · 1 December 2026</div>
+  <div class="cols">
+    <div>
+      <h5>Screens</h5>
+      <div class="slist">
+        <div><span class="no">01</span>Login (staff and emergency organisations)<span class="t2">updated</span></div>
+        <div><span class="no">02</span>Command Centre dashboard<span class="t2">updated</span></div>
+        <div><span class="no">03</span>Tower health monitor<span class="t2">updated</span></div>
+        <div><span class="no">04</span>Tower detail and coverage re-routing<span class="t2">updated</span></div>
+        <div><span class="no">05</span>Wifi / fiber network (aggregation nodes and routers)<span class="t2">updated</span></div>
+        <div><span class="no">06</span>Unified ticket queue<span class="t2">updated</span></div>
+        <div><span class="no">07</span>Ticket detail, engineer assignment and verification<span class="t2">updated</span></div>
+        <div><span class="no">08</span>Field engineer workspace<span class="t2">updated</span></div>
+        <div><span class="no">09</span>Customer portal (no login)<span class="t2">updated</span></div>
+        <div><span class="no">10</span>Disaster Mode and resources<span class="t2 new">new</span></div>
+        <div><span class="no">11</span>Reports<span class="t2 new">new</span></div>
+        <div><span class="no">12</span>Emergency organisation page<span class="t2 new">new</span></div>
+      </div>
+    </div>
+    <div>
+      <h5>What changed since the first version</h5>
+      <ul>
+        <li>ID-only sign-in: no password and no code; each ID maps to its account's role.</li>
+        <li>No role picker and no admin: the role comes from the account (NOC Operator, Field Engineer, Emergency Organisation). Customers need no login.</li>
+        <li>Backup-power countdown everywhere: Fuel and Time left on towers; Unknown status with Estimated values when a tower goes silent.</li>
+        <li>Priority score 0 to 100 now includes time left on backup and emergency reports.</li>
+        <li>Routers behind a failed node show Unknown, not Offline.</li>
+        <li>Tickets gain the Verifying status: a repair closes only after 10 healthy minutes.</li>
+        <li>Customer portal: customers find their location by search, "Use my location" or a draggable pin; no personal data; Wifi keeps only the account number.</li>
+        <li>New: Disaster Mode with fuel trucks, generators, flooded roads and the dispatch plan; Reports; Emergency organisation page.</li>
+        <li>Everything runs in a laptop browser: no mobile app and no phone layouts.</li>
+      </ul>
+      <h5 style="margin-top:16px">Legend</h5>
+      <div class="leg">
+        <span class="st down">Down</span><span class="st deg">Degraded / on backup</span><span class="st ok">Healthy</span><span class="st unk">Unknown</span><span class="st ver">Verifying</span>
+      </div>
+      <div class="leg"><span>▲ Tower</span><span>■ Fiber node</span><span>H / P / R Hospital, police, relief camp</span><span>T / G Truck, generator</span><span><b style="color:#1a56db">- - -</b> Flooded road</span><span><b>- - -</b> Re-route</span></div>
+    </div>
+  </div>
+  <div class="notes" style="margin-top:auto">Sample values follow the demo scenario in the project document (Tower 7 serving a hospital, the AGG-01 fiber cut, the flooded road to Tower 12). They are illustrative. Requirement IDs (FR-xx.x) refer to the LifeLine merged project document.</div>
+  <div class="foot"><span>LifeLine: Unified Network Assurance and Disaster-Response Command Centre · UI wireframes (final) · Groups 14 &amp; 15</span><span>1</span></div>
+</section>
+
+<!-- ============ 01 LOGIN ============ -->
+<section class="page">
+  <div class="ptitle">01 · Login <span class="tag">updated</span></div>
+  <div class="frame" style="background:#fff">
+    <div style="flex:1;background:#f3f3f5;border-right:1px solid var(--line);padding:46px 56px;display:flex;flex-direction:column">
+      <div class="logo" style="font-size:17px;margin:0"><i></i>LifeLine</div>
+      <div style="margin-top:auto;margin-bottom:auto">
+        <div style="font-size:31px;font-weight:800;line-height:1.15">Unified Network Assurance and Disaster-Response Command Centre</div>
+        <div style="font-size:13px;color:#555;margin-top:14px">One console for tower outages and Wifi / fiber tickets, with critical services first.</div>
+        <ul style="font-size:12px;color:#333;padding-left:18px;margin-top:16px;line-height:1.9">
+          <li>Tower health and backup-power countdown</li>
+          <li>Disaster Mode: fuel trucks, generators, re-routing</li>
+          <li>Wifi / fiber tickets with verified repairs</li>
+        </ul>
+      </div>
+      <div class="small muted">CMTS · Network Operations &amp; Assurance</div>
+    </div>
+    <div style="flex:1;display:flex;align-items:center;justify-content:center">
+      <div style="width:330px;display:flex;flex-direction:column;gap:11px">
+        <div><div style="font-size:22px;font-weight:700">Sign in</div><div class="muted">Staff and emergency organisations · ID only</div></div>
+        <div><div class="lbl">Employee or facility ID</div><div class="input" style="padding:10px 12px;color:#222;font-size:13px">NOC-1024</div></div>
+        <div class="btn dark block" style="padding:10px">Sign in</div>
+        <div class="card" style="padding:0;overflow:hidden">
+          <div style="padding:7px 10px;font-size:11px;font-weight:700">ID mapping: your ID decides your screens</div>
+          <table>
+            <tr><th>Example ID</th><th>Role</th><th>Opens</th></tr>
+            <tr><td class="b">NOC-1024</td><td>NOC Operator</td><td>Command Centre</td></tr>
+            <tr><td class="b">FE-2031</td><td>Field Engineer</td><td>My jobs</td></tr>
+            <tr><td class="b">HOSP-ADY-01</td><td>Emergency Organisation</td><td>Facility page</td></tr>
+          </table>
+          <div class="small muted" style="padding:5px 10px 7px">Police and relief camp IDs (POL-, CAMP-) map to Emergency Organisation too.</div>
+        </div>
+        <div class="info">No password and no code: LifeLine looks up the ID in its account list and maps it to that account's role. Unknown or deactivated IDs are refused. Fine for the laptop demo; a real rollout would add single sign-on.</div>
+        <div style="border-top:1px solid var(--line);padding-top:10px;display:flex;justify-content:space-between"><span class="link">Field engineer workspace →</span><span class="link">Report a problem (customers, no login) →</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="notes"><b>Changed:</b> ID-only sign-in: no password and no code; the ID is mapped to its account's role; no role picker or Customer option. <b>Requirements:</b> FR-01.1, FR-01.2, NFR-02.</div>
+  <div class="foot"><span>LifeLine · UI wireframes (final) · Groups 14 &amp; 15</span><span>2</span></div>
+</section>
+
+<!-- ============ 02 COMMAND CENTRE ============ -->
+<section class="page">
+  <div class="ptitle">02 · Command Centre dashboard <span class="tag">updated</span></div>
+  <div class="frame">
+    <aside class="side"><div class="logo"><i></i>LifeLine</div><nav class="nav"><a class="on">Command Centre</a><a>Disaster Mode<span class="n">new</span></a><a>Tower Health</a><a>Wifi / Fiber Network</a><a>Tickets</a><a>Field Engineers</a><a>Reports<span class="n">new</span></a></nav><div class="me"><b>NOC Operator</b>NOC-1024 · Shift 2</div></aside>
+    <div class="main">
+      <div class="top"><h3>Command Centre</h3><span class="search">Search tower, node, ticket…</span><span class="chip">Sim 02:40 · ×5</span><span class="chip red">Disaster Mode: ON</span></div>
+      <div class="banner"><span><b>Disaster Mode active</b> · Cyclone zone South · 14 towers, 3 fiber nodes, 6 hospitals · auto-prioritisation and escalation on</span><span class="link">Open Disaster Mode →</span></div>
+      <div class="tiles">
+        <div class="tile"><div class="k">Towers down</div><div class="v">3</div></div>
+        <div class="tile"><div class="k">On backup power</div><div class="v">11</div></div>
+        <div class="tile"><div class="k">Fiber nodes down</div><div class="v">1</div></div>
+        <div class="tile"><div class="k">Routers unknown</div><div class="v">50</div></div>
+        <div class="tile"><div class="k">Open tickets</div><div class="v">18</div></div>
+        <div class="tile"><div class="k">Customers impacted</div><div class="v">12,400</div></div>
+      </div>
+      <div class="g2">
+        <div class="card">
+          <h4>Network map <span style="display:flex;gap:4px"><span class="chip on">All</span><span class="chip">Towers</span><span class="chip">Fiber nodes</span><span class="chip">Resources</span><span class="chip">Complaints</span></span></h4>
+          <svg class="map" viewBox="0 0 600 260"><use href="#citymap" width="600" height="260"/></svg>
+          <div class="legend">▲ Tower · ■ Fiber node · H/P/R facility · T truck, G generator · red down · orange on backup / degraded · green healthy · dashed outline unknown · blue dashes flooded road · black dashes re-route · dotted truck route · ○ customer report</div>
+        </div>
+        <div class="card">
+          <h4>Recovery priority queue <span class="link">View all</span></h4>
+          <div class="qi"><div><div class="t">TWR-07 · On battery · 40 min left</div><div class="s">Hospital in coverage · Truck 3 arriving in 25 min</div></div><div class="score p1">70<small>P1</small></div></div>
+          <div class="qi"><div><div class="t">AGG-01 · Node down</div><div class="s">50 routers unknown · hospital broadband · emergency report</div></div><div class="score p1">65<small>P1</small></div></div>
+          <div class="qi"><div><div class="t">TWR-01 · Down · no power</div><div class="s">Police station · 5,200 subscribers · Truck 1 en route</div></div><div class="score p1">62<small>P1</small></div></div>
+          <div class="qi"><div><div class="t">TWR-12 · Cannot reach · 30 min left</div><div class="s">Road flooded · re-route proposed to TWR-09, TWR-04</div></div><div class="score p2">30<small>P2</small></div></div>
+          <div class="qi"><div><div class="t">TWR-03 · On generator · signal low</div><div class="s">2,100 subscribers · 12 hrs 40 min left</div></div><div class="score p3">15<small>P3</small></div></div>
+        </div>
+      </div>
+      <div class="g2">
+        <div class="card">
+          <h4>Live alerts</h4>
+          <div class="alert"><span class="tm">02:38</span><span class="tx">TWR-07 under 45 min of backup power</span><span class="lv down">Critical</span></div>
+          <div class="alert"><span class="tm">02:31</span><span class="tx">AGG-01 repair marked resolved; verifying for 10 min</span><span class="lv ver">Info</span></div>
+          <div class="alert"><span class="tm">02:12</span><span class="tx">Engineer cannot reach TWR-12: road flooded; re-route proposed</span><span class="lv deg">Warning</span></div>
+          <div class="alert"><span class="tm">01:12</span><span class="tx">Emergency report: Hospital, Adyar has no internet (AGG-01)</span><span class="lv down">Critical</span></div>
+          <div class="alert" style="border:0"><span class="tm">01:05</span><span class="tx">AGG-01 uplink lost; fiber cut suspected; 50 routers set to Unknown</span><span class="lv down">Critical</span></div>
+        </div>
+        <div class="card">
+          <h4>Field engineers and resources <span class="link">Assign</span></h4>
+          <div class="kv"><span>Engineer A · Fiber</span><span class="muted">On site · AGG-01</span></div>
+          <div class="kv"><span>Engineer B · Power</span><span class="muted">With Truck 3 → TWR-07</span></div>
+          <div class="kv"><span>Engineer C · Power, RF</span><span class="muted">En route · TWR-01</span></div>
+          <div class="kv"><span>Truck 3 · 400 L diesel</span><span class="muted">En route · ETA 25 min</span></div>
+          <div class="kv"><span>Generator 1</span><span class="muted">Connected · TWR-02</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="notes"><b>Changed:</b> scores on the queue, simulated clock, links to Disaster Mode and Reports, resources beside engineers. <b>Requirements:</b> FR-05.2, FR-11.3, FR-12.1, FR-12.2.</div>
+  <div class="foot"><span>LifeLine · UI wireframes (final) · Groups 14 &amp; 15</span><span>3</span></div>
+</section>
+
+<!-- ============ 03 TOWER HEALTH ============ -->
+<section class="page">
+  <div class="ptitle">03 · Tower health monitor <span class="tag">updated</span></div>
+  <div class="frame">
+    <aside class="side"><div class="logo"><i></i>LifeLine</div><nav class="nav"><a>Command Centre</a><a>Disaster Mode<span class="n">new</span></a><a class="on">Tower Health</a><a>Wifi / Fiber Network</a><a>Tickets</a><a>Field Engineers</a><a>Reports<span class="n">new</span></a></nav><div class="me"><b>NOC Operator</b>NOC-1024 · Shift 2</div></aside>
+    <div class="main">
+      <div class="top"><h3>Tower Health Monitor</h3><span class="chip">Sim 02:40 · ×5</span><span class="btn">Export report</span></div>
+      <div class="sub">Live heartbeat, power, backup time and signal for every tower</div>
+      <div style="display:flex;gap:6px"><span class="chip on">All · 60</span><span class="chip c-red">Down · 3</span><span class="chip c-gray">Unknown · 1</span><span class="chip c-orange">Degraded · 11</span><span class="chip c-green">Healthy · 45</span><span class="chip">On backup · 11</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr 2fr;gap:8px">
+        <div><div class="lbl">Region</div><div class="input sel">Cyclone zone South <span>▾</span></div></div>
+        <div><div class="lbl">Power source</div><div class="input sel">Any <span>▾</span></div></div>
+        <div><div class="lbl">Status</div><div class="input sel">Any <span>▾</span></div></div>
+        <div><div class="lbl">Priority</div><div class="input sel">Any <span>▾</span></div></div>
+        <div><div class="lbl">Search</div><div class="input">Tower ID or location</div></div>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <table>
+          <tr><th>Tower</th><th>Location</th><th>Status</th><th>Power</th><th>Battery</th><th>Fuel</th><th>Time left</th><th>Signal</th><th>Load</th><th>Heartbeat</th><th>Priority</th><th></th></tr>
+          <tr><td class="b">TWR-07</td><td>Adyar</td><td><span class="st deg">Degraded</span></td><td>Battery</td><td>38%</td><td>No DG</td><td class="b down">40 min</td><td>−92 dBm</td><td>71%</td><td>Live</td><td class="pri p1">70 · P1</td><td class="link">View</td></tr>
+          <tr><td class="b">TWR-01</td><td>Besant Nagar</td><td><span class="st down">Down</span></td><td>None</td><td>0%</td><td>0 L</td><td>—</td><td>—</td><td>—</td><td>8 min ago</td><td class="pri p1">62 · P1</td><td class="link">View</td></tr>
+          <tr><td class="b">TWR-15</td><td>Thiruvanmiyur</td><td><span class="st unk">Unknown</span><span class="est">Estimated</span></td><td>Generator?</td><td class="dot">~45%</td><td class="dot">~22 L</td><td class="b"><span class="dot">~1 hr 55 min</span></td><td>—</td><td>—</td><td>6 min ago</td><td class="pri p2">34 · P2</td><td class="link">View</td></tr>
+          <tr><td class="b">TWR-12</td><td>Velachery</td><td><span class="st deg">Degraded</span></td><td>Battery</td><td>26%</td><td>No DG</td><td class="b down">30 min</td><td>−97 dBm</td><td>64%</td><td>Live</td><td class="pri p2">30 · P2</td><td class="link">View</td></tr>
+          <tr><td class="b">TWR-03</td><td>Guindy</td><td><span class="st deg">Degraded</span></td><td>Generator</td><td>90%</td><td>46 L</td><td class="b">12 hrs 40 min</td><td>−104 dBm</td><td>58%</td><td>Live</td><td class="pri p3">15 · P3</td><td class="link">View</td></tr>
+          <tr><td class="b">TWR-09</td><td>Taramani</td><td><span class="st ok">Healthy</span></td><td>Grid</td><td>100%</td><td>60 L</td><td>—</td><td>−81 dBm</td><td>52% <span class="muted">↑ re-route</span></td><td>Live</td><td>—</td><td class="link">View</td></tr>
+          <tr><td class="b">TWR-04</td><td>Kotturpuram</td><td><span class="st ok">Healthy</span></td><td>Grid</td><td>100%</td><td>55 L</td><td>—</td><td>−84 dBm</td><td>47% <span class="muted">↑ re-route</span></td><td>Live</td><td>—</td><td class="link">View</td></tr>
+          <tr><td class="b">TWR-02</td><td>Mylapore</td><td><span class="st ok">Healthy</span></td><td>Generator</td><td>100%</td><td>58 L</td><td>14 hrs 30 min</td><td>−79 dBm</td><td>40%</td><td>Live</td><td>—</td><td class="link">View</td></tr>
+          <tr><td class="b">TWR-05</td><td>Saidapet</td><td><span class="st ok">Healthy</span></td><td>Grid</td><td>100%</td><td>60 L</td><td>—</td><td>−83 dBm</td><td>44%</td><td>Live</td><td>—</td><td class="link">View</td></tr>
+        </table>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><span class="muted small">Showing 1–9 of 60 · sorted by priority, then time left · dotted values are estimates from the last reading</span><span><span class="btn sm">Previous</span> <span class="btn sm">Next</span></span></div>
+    </div>
+  </div>
+  <div class="notes"><b>Changed:</b> added Fuel and Time left; Unknown status with Estimated values (dotted) when a tower goes silent; score next to priority. <b>Requirements:</b> FR-02.1 to FR-02.5.</div>
+  <div class="foot"><span>LifeLine · UI wireframes (final) · Groups 14 &amp; 15</span><span>4</span></div>
+</section>
+
+<!-- ============ 04 TOWER DETAIL ============ -->
+<section class="page">
+  <div class="ptitle">04 · Tower detail and coverage re-routing <span class="tag">updated</span></div>
+  <div class="frame">
+    <aside class="side"><div class="logo"><i></i>LifeLine</div><nav class="nav"><a>Command Centre</a><a>Disaster Mode<span class="n">new</span></a><a class="on">Tower Health</a><a>Wifi / Fiber Network</a><a>Tickets</a><a>Field Engineers</a><a>Reports<span class="n">new</span></a></nav><div class="me"><b>NOC Operator</b>NOC-1024 · Shift 2</div></aside>
+    <div class="main">
+      <div class="small"><span class="link">Tower Health</span> / TWR-12</div>
+      <div class="top"><h3 style="flex:none">TWR-12 · Velachery</h3><span class="chip c-orange">Degraded</span><span class="chip red">Cannot reach</span><span class="chip">P2</span><span style="flex:1"></span><span class="btn">Raise ticket</span><span class="btn dark">Assign engineer</span></div>
+      <div class="g2" style="flex:1">
+        <div class="col">
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+            <div class="tile"><div class="k">Power source</div><div class="v" style="font-size:14px">Battery (grid off)</div></div>
+            <div class="tile"><div class="k">Time left on backup</div><div class="v down" style="font-size:14px">30 min</div></div>
+            <div class="tile"><div class="k">Signal strength</div><div class="v" style="font-size:14px">−97 dBm</div></div>
+            <div class="tile"><div class="k">Backhaul link</div><div class="v" style="font-size:14px">Up</div></div>
+            <div class="tile"><div class="k">Subscribers served</div><div class="v" style="font-size:14px">2,000</div></div>
+            <div class="tile"><div class="k">Generator</div><div class="v" style="font-size:14px">None on site</div></div>
+          </div>
+          <div class="card">
+            <h4>Health history <span style="display:flex;gap:4px"><span class="chip on">24 h</span><span class="chip">7 d</span></span></h4>
+            <svg viewBox="0 0 420 110" style="width:100%;height:112px;border:1px dashed #ccc;border-radius:4px;background:#fafafa">
+              <line x1="230" y1="8" x2="230" y2="102" stroke="#c62828" stroke-dasharray="4 3"/><text x="236" y="18" font-size="9" fill="#c62828" font-family="Arial">Grid off 00:30</text>
+              <polyline points="10,22 60,22 110,22 160,22 230,22 280,40 330,58 380,74 410,82" fill="none" stroke="#1b1b1f" stroke-width="1.8"/>
+              <polyline points="10,40 60,42 110,38 160,41 230,44 280,48 330,52 380,55 410,57" fill="none" stroke="#888" stroke-width="1.4" stroke-dasharray="4 3"/>
+              <text x="12" y="104" font-size="9" fill="#666" font-family="Arial">— Battery %   - - Signal</text>
+              <text x="350" y="104" font-size="9" fill="#666" font-family="Arial">now 02:40</text>
+            </svg>
+          </div>
+          <div class="card">
+            <h4>Why P2 · priority score 30 / 100</h4>
+            <div class="kv"><span>Critical sites in coverage (hospital, police, relief camp)</span><b>+0</b></div>
+            <div class="kv"><span>Subscribers affected (2,000 of 5,000)</span><b>+10</b></div>
+            <div class="kv"><span>Time left on backup (30 min, under 45 min)</span><b>+20</b></div>
+            <div class="kv"><span>Outage duration (not down yet)</span><b>+0</b></div>
+            <div class="kv"><span>No neighbour fully covering the area (TWR-09, TWR-04 overlap)</span><b>+0</b></div>
+            <div class="kv"><span>Emergency organisation report</span><b>+0</b></div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card" style="border:1.5px solid #1b1b1f">
+            <h4>Coverage re-routing</h4>
+            <div class="small" style="margin-bottom:8px;color:#444">Suggested because the road to TWR-12 is flooded and no truck can arrive before its backup runs out.</div>
+            <div class="opt"><span class="box on"></span><div><b>TWR-09</b> · 1.2 km · <span class="ok b">Healthy</span><div class="muted small">Spare capacity 35%</div></div></div>
+            <div class="opt"><span class="box on"></span><div><b>TWR-04</b> · 1.8 km · <span class="ok b">Healthy</span><div class="muted small">Spare capacity 20%</div></div></div>
+            <div class="opt" style="opacity:.6"><span class="box"></span><div><b>TWR-11</b> · 1.5 km · <span class="deg b">Degraded</span><div class="muted small">Not eligible: on battery</div></div></div>
+            <div class="info" style="margin:4px 0 8px">Estimated coverage restored: <b>85%</b> of 2,000 subscribers</div>
+            <div class="btn dark block">Re-route coverage</div>
+            <div style="text-align:center;margin-top:6px"><span class="link">Roll back re-route</span></div>
+          </div>
+          <div class="card">
+            <h4>Linked tickets</h4>
+            <div class="kv"><span><b>TKT-0012</b> · Tower on backup power</span><span class="deg b">Open</span></div>
+            <div class="kv"><span><b>TKT-0014</b> · Site unreachable: road flooded (child)</span><span class="muted">Open</span></div>
+            <div class="small muted" style="margin-top:4px">+ 9 customer reports grouped under TKT-0012</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="notes"><b>Changed:</b> time left and emergency reports added to the score breakdown; reason shown for the re-routing suggestion. <b>Requirements:</b> FR-04.1, FR-04.2, FR-07.3, FR-07.4.</div>
+  <div class="foot"><span>LifeLine · UI wireframes (final) · Groups 14 &amp; 15</span><span>5</span></div>
+</section>
+
+<!-- ============ 05 WIFI ============ -->
+<section class="page">
+  <div class="ptitle">05 · Wifi / fiber network (aggregation nodes and routers) <span class="tag">updated</span></div>
+  <div class="frame">
+    <aside class="side"><div class="logo"><i></i>LifeLine</div><nav class="nav"><a>Command Centre</a><a>Disaster Mode<span class="n">new</span></a><a>Tower Health</a><a class="on">Wifi / Fiber Network</a><a>Tickets</a><a>Field Engineers</a><a>Reports<span class="n">new</span></a></nav><div class="me"><b>NOC Operator</b>NOC-1024 · Shift 2</div></aside>
+    <div class="main">
+      <div class="top"><h3>Wifi / Fiber Network</h3><span class="search">Router ID, account, node…</span><span class="chip">Sim 02:40 · ×5</span></div>
+      <div class="sub">Aggregation nodes and the fiber routers behind them</div>
+      <div style="display:grid;grid-template-columns:250px 1fr;gap:9px;flex:1;min-height:0">
+        <div class="col">
+          <div class="small b muted">Aggregation nodes · 8</div>
+          <div class="card" style="border:1.5px solid #1b1b1f"><div style="display:flex;justify-content:space-between"><b>AGG-01</b><span class="st down">Down</span></div><div class="small muted">Besant Nagar · uplink lost · 50 routers</div></div>
+          <div class="card"><div style="display:flex;justify-content:space-between"><b>AGG-03</b><span class="st deg">Degraded</span></div><div class="small muted">Guindy · latency 180 ms · on battery 3 hrs 10 min</div></div>
+          <div class="card"><div style="display:flex;justify-content:space-between"><b>AGG-02</b><span class="st ok">Healthy</span></div><div class="small muted">Saidapet · 50 routers · 1 weak signal</div></div>
+          <div class="card"><div style="display:flex;justify-content:space-between"><b>AGG-04</b><span class="st ok">Healthy</span></div><div class="small muted">Mylapore · 50 routers</div></div>
+          <div class="small link">+ 4 more nodes</div>
+        </div>
+        <div class="col">
+          <div class="card">
+            <h4>AGG-01 · topology <span style="display:flex;gap:6px"><span class="btn sm" style="opacity:.55">Raise node ticket (TKT-0003 open)</span><span class="btn sm">Notify affected customers</span></span></h4>
+            <div style="border:1px dashed #ccc;border-radius:5px;padding:12px;display:flex;align-items:center;gap:0;background:#fafafa">
+              <span class="btn" style="font-weight:600">Core / OLT</span>
+              <span style="flex:1;border-top:2px dashed var(--red);position:relative;text-align:center"><span style="position:absolute;top:-15px;left:0;right:0;font-size:9.5px;color:var(--red);font-weight:600">cut?</span></span>
+              <span class="btn" style="border-color:var(--red);color:var(--red)">AGG-01</span>
+              <span style="flex:1;border-top:1.5px solid #bbb"></span>
+              <span class="btn" style="font-weight:500">Splitters · 6</span>
+              <span style="flex:1;border-top:1.5px solid #bbb"></span>
+              <span class="btn" style="font-weight:500;border-style:dashed;color:#666">Routers · 50 unknown</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:8px">
+              <div class="tile"><div class="k">Routers unknown</div><div class="v" style="font-size:15px">50 / 50</div></div>
+              <div class="tile"><div class="k">Customers affected</div><div class="v" style="font-size:15px">50</div></div>
+              <div class="tile"><div class="k">Uplink</div><div class="v down" style="font-size:15px">Down</div></div>
+              <div class="tile"><div class="k">Grouped complaints</div><div class="v" style="font-size:15px">37</div></div>
+              <div class="tile"><div class="k">Critical sites</div><div class="v" style="font-size:12px;margin-top:4px">Hospital broadband</div></div>
+            </div>
+          </div>
+          <div class="info"><b>Router state is Unknown while AGG-01 is down:</b> LifeLine cannot see past a failed node. Router tickets are suppressed, and complaints from these accounts link to the parent ticket TKT-0003.</div>
+          <div class="card" style="padding:0;overflow:hidden">
+            <div style="padding:8px 11px;font-weight:700;font-size:12.5px">Routers on AGG-01</div>
+            <table>
+              <tr><th>Router</th><th>Account</th><th>Status</th><th>Optical power</th><th>Last seen</th><th>Ticket</th></tr>
+              <tr><td class="b">RTR-0101</td><td>ACC-••••4821</td><td><span class="st unk">Unknown</span></td><td>—</td><td>01:05</td><td class="link">TKT-0003 (parent)</td></tr>
+              <tr><td class="b">RTR-0102</td><td>ACC-••••1937 <span class="muted">· hospital</span></td><td><span class="st unk">Unknown</span></td><td>—</td><td>01:05</td><td class="link">TKT-0003 (parent)</td></tr>
+              <tr><td class="b">RTR-0103</td><td>ACC-••••5504</td><td><span class="st unk">Unknown</span></td><td>—</td><td>01:05</td><td class="link">TKT-0003 (parent)</td></tr>
+              <tr><td class="b">RTR-0104</td><td>ACC-••••7712</td><td><span class="st unk">Unknown</span></td><td>—</td><td>01:05</td><td class="link">TKT-0003 (parent)</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="notes"><b>Changed:</b> routers behind a failed node show Unknown, not Offline; one parent ticket per node; account numbers masked. <b>Requirements:</b> FR-03.1 to FR-03.4, FR-11.4.</div>
+  <div class="foot"><span>LifeLine · UI wireframes (final) · Groups 14 &amp; 15</span><span>6</span></div>
+</section>
+
+<!-- ============ 06 TICKETS ============ -->
+<section class="page">
+  <div class="ptitle">06 · Unified ticket queue <span class="tag">updated</span></div>
+  <div class="frame">
+    <aside class="side"><div class="logo"><i></i>LifeLine</div><nav class="nav"><a>Command Centre</a><a>Disaster Mode<span class="n">new</span></a><a>Tower Health</a><a>Wifi / Fiber Network</a><a class="on">Tickets</a><a>Field Engineers</a><a>Reports<span class="n">new</span></a></nav><div class="me"><b>NOC Operator</b>NOC-1024 · Shift 2</div></aside>
+    <div class="main">
+      <div class="top"><h3>Tickets</h3><span class="chip">Sim 02:40 · ×5</span><span class="btn dark">+ New ticket</span></div>
+      <div class="sub">Tower, fiber, router, complaint and emergency tickets in one queue, sorted by score</div>
+      <div style="display:flex;gap:18px;border-bottom:1px solid var(--line);font-size:11.5px"><span style="border-bottom:2px solid #111;padding:4px 2px;font-weight:700">All · 18</span><span style="padding:4px 2px">Tower · 7</span><span style="padding:4px 2px">Wifi / Fiber · 4</span><span style="padding:4px 2px">Complaints · 5 (46 grouped)</span><span style="padding:4px 2px">Emergency · 2</span></div>
+      <div style="display:flex;gap:8px;align-items:flex-end">
+        <div style="width:170px"><div class="lbl">Status</div><div class="input sel">Open, In progress, Verifying <span>▾</span></div></div>
+        <div style="width:130px"><div class="lbl">Assignee</div><div class="input sel">Anyone <span>▾</span></div></div>
+        <div style="width:270px"><div class="lbl">Source</div><div class="input sel">Auto / Customer / Engineer / Emergency Org <span>▾</span></div></div>
+        <div style="font-size:10.5px;padding-bottom:6px"><span class="box on" style="display:inline-block;vertical-align:-2px;margin-right:5px"></span>Group complaints under parent outage</div>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <table>
+          <tr><th>Ticket</th><th>Type</th><th>Asset</th><th>Issue</th><th>Score</th><th>Priority</th><th>Status</th><th>Assignee</th><th>SLA left</th><th>Source</th></tr>
+          <tr><td class="link">TKT-0001</td><td>Tower</td><td>TWR-07</td><td>On battery · 40 min left · hospital</td><td class="b">70</td><td class="pri p1">P1</td><td class="deg b">In progress</td><td>Truck 3, Engineer B</td><td>3h 10m</td><td>Auto</td></tr>
+          <tr><td class="link">TKT-0003</td><td>Fiber node</td><td>AGG-01</td><td>Uplink down · 50 routers unknown</td><td class="b">65</td><td class="pri p1">P1</td><td class="ver b">Verifying 6/10 min</td><td>Engineer A</td><td>2h 05m</td><td>Auto</td></tr>
+          <tr><td class="link">TKT-0002</td><td>Tower</td><td>TWR-01</td><td>Down · no power · police station</td><td class="b">62</td><td class="pri p1">P1</td><td class="b">Assigned</td><td>Engineer C</td><td class="down b">0h 50m · escalated</td><td>Auto</td></tr>
+          <tr><td class="link">TKT-0009</td><td>Emergency</td><td>AGG-01 area</td><td>"No internet" · Hospital, Adyar</td><td>—</td><td class="pri p1">P1</td><td class="muted">Linked → TKT-0003</td><td>—</td><td>—</td><td>Emergency Org</td></tr>
+          <tr><td class="link">TKT-0012</td><td>Tower</td><td>TWR-12</td><td>On backup · cannot reach · re-route proposed</td><td class="b">30</td><td class="pri p2">P2</td><td class="b">Open</td><td>Unassigned</td><td>6h 20m</td><td>Auto</td></tr>
+          <tr><td class="link">TKT-0014</td><td>Tower</td><td>TWR-12</td><td>Site unreachable: road flooded (child of 0012)</td><td>—</td><td class="pri p2">P2</td><td class="b">Open</td><td>NOC</td><td>—</td><td>Engineer</td></tr>
+          <tr><td class="link">TKT-0021</td><td>Router</td><td>RTR-0412</td><td>Offline · single customer (node healthy)</td><td class="b">6</td><td class="pri p3">P3</td><td class="b">Open</td><td>Unassigned</td><td>21h</td><td>Auto</td></tr>
+          <tr><td class="link">TKT-0023</td><td>Complaint</td><td>AGG-01 area</td><td>"No internet" · 37 grouped</td><td>—</td><td>—</td><td class="muted">Linked → TKT-0003</td><td>—</td><td>—</td><td>Customer</td></tr>
+          <tr><td class="link">TKT-0025</td><td>Complaint</td><td>TWR-12 area</td><td>"No signal" · 9 grouped</td><td>—</td><td>—</td><td class="muted">Linked → TKT-0012</td><td>—</td><td>—</td><td>Customer</td></tr>
+        </table>
+      </div>
+      <div class="muted small">Status flow: Open → Assigned → In progress → Resolved → <span class="ver b">Verifying</span> → Closed (or Reopened). SLA: P1 4 h, P2 8 h, P3 24 h; tickets with under 25% of SLA left escalate.</div>
+    </div>
+  </div>
+  <div class="notes"><b>Changed:</b> Score column, Verifying status, Emergency Org source, escalation shown in SLA. <b>Requirements:</b> FR-05.1, FR-10.4, FR-10.6, FR-11.1, FR-11.2.</div>
+  <div class="foot"><span>LifeLine · UI wireframes (final) · Groups 14 &amp; 15</span><span>7</span></div>
+</section>
+
+<!-- ============ 07 TICKET DETAIL ============ -->
+<section class="page">
+  <div class="ptitle">07 · Ticket detail, engineer assignment and verification <span class="tag">updated</span></div>
+  <div class="frame">
+    <aside class="side"><div class="logo"><i></i>LifeLine</div><nav class="nav"><a>Command Centre</a><a>Disaster Mode<span class="n">new</span></a><a>Tower Health</a><a>Wifi / Fiber Network</a><a class="on">Tickets</a><a>Field Engineers</a><a>Reports<span class="n">new</span></a></nav><div class="me"><b>NOC Operator</b>NOC-1024 · Shift 2</div></aside>
+    <div class="main">
+      <div class="small"><span class="link">Tickets</span> / TKT-0003</div>
+      <div class="top"><h3 style="flex:none">TKT-0003 · Uplink down: AGG-01</h3><span class="chip">P1 · 65</span><span class="chip" style="border-color:var(--violet);color:var(--violet);font-weight:600">Verifying</span><span style="flex:1"></span><span class="btn">Escalate</span><span class="btn outline-red">Reopen</span></div>
+      <div class="stepper"><div class="done">Open</div><div class="done">Assigned</div><div class="done">In progress</div><div class="done">Resolved</div><div class="cur">Verifying</div><div>Closed</div></div>
+      <div class="g2" style="flex:1">
+        <div class="col">
+          <div class="card" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px 12px;font-size:10.5px">
+            <div><div class="muted small">Type</div><b>Fiber node</b></div><div><div class="muted small">Asset</div><span class="link">AGG-01</span></div><div><div class="muted small">Source</div><b>Auto (uplink lost)</b></div>
+            <div><div class="muted small">Created</div><b>01:05</b></div><div><div class="muted small">Assignee</div><b>Engineer A (Fiber)</b></div><div><div class="muted small">SLA remaining</div><b>2h 05m</b></div>
+          </div>
+          <div class="card" style="border-color:var(--violet)">
+            <h4 style="margin-bottom:5px"><span class="ver">Verifying repair: 6 of 10 simulated minutes healthy</span></h4>
+            <div class="bar"><i style="width:60%"></i></div>
+            <div class="small" style="margin-top:5px">Heartbeat ✓ · Uplink ✓ · Routers back online 48 / 50. Closes automatically after 10 healthy minutes; reopens and alerts the engineer if the node fails again.</div>
+          </div>
+          <div class="card">
+            <h4>Activity</h4>
+            <div class="act"><span class="d v"></span><div><b>Verification started</b>: repair marked resolved<div class="w">02:31 · System</div></div></div>
+            <div class="act"><span class="d"></span><div><b>Marked resolved</b>: fiber spliced at the cabinet, photo attached<div class="w">02:31 · Engineer A (field engineer page)</div></div></div>
+            <div class="act"><span class="d"></span><div><b>Reached site</b><div class="w">01:52 · Engineer A</div></div></div>
+            <div class="act"><span class="d"></span><div><b>Notified affected customers</b>: outage notice shown in the portal<div class="w">01:10 · NOC operator</div></div></div>
+            <div class="act"><span class="d"></span><div><b>Assigned</b> to Engineer A (Fiber skill, 2.4 km, no active job)<div class="w">01:08 · NOC operator</div></div></div>
+            <div class="act"><span class="d o"></span><div><b>Ticket auto-created</b>: uplink lost, 50 routers set to Unknown; 37 complaints grouped since<div class="w">01:05 · System</div></div></div>
+          </div>
+          <div class="card">
+            <div class="lbl">Add update</div>
+            <div class="ta">Write a note for the team…</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:10.5px"><span><span class="box" style="display:inline-block;vertical-align:-2px;margin-right:5px"></span>Also notify affected customers</span><span class="btn dark sm">Post update</span></div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card" style="border:1.5px solid #1b1b1f">
+            <h4>Assign field engineer</h4>
+            <div class="small muted" style="margin:-3px 0 7px">Filtered by skill (Fiber), ranked by current jobs, then travel time</div>
+            <div class="qi"><div><div class="t">Engineer A</div><div class="s">2.4 km · Fiber · assigned</div></div><span class="ok b small">Current</span></div>
+            <div class="qi"><div><div class="t">Engineer D</div><div class="s">4.1 km · Fiber · available</div></div><span class="btn sm">Assign</span></div>
+            <div class="qi"><div><div class="t">Engineer F</div><div class="s">6.0 km · Fiber, RF · busy (1 job)</div></div><span class="btn sm">Assign</span></div>
+            <div class="small muted">An engineer holds one active job at a time; a second claim on this ticket is refused.</div>
+          </div>
+          <div class="card">
+            <h4>Impact · why P1</h4>
+            <div class="kv"><span>Critical site: hospital broadband (Adyar)</span><b>+25</b></div>
+            <div class="kv"><span>Customers affected (50)</span><b>+0</b></div>
+            <div class="kv"><span>Node down</span><b>+20</b></div>
+            <div class="kv"><span>Outage duration (1 h 35 min)</span><b>+10</b></div>
+            <div class="kv"><span>No neighbour coverage (applies to towers only)</span><b>+0</b></div>
+            <div class="kv"><span>Emergency organisation report</span><b>+10</b></div>
+            <div class="kv"><span><b>Score</b></span><b>65 · P1</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="notes"><b>Changed:</b> "Mark resolved" now starts automatic verification; result and progress shown; assignment ranking explained; score breakdown. <b>Requirements:</b> FR-04.2, FR-08.2, FR-08.3, FR-09.1 to FR-09.3, FR-11.5.</div>
+  <div class="foot"><span>LifeLine · UI wireframes (final) · Groups 14 &amp; 15</span><span>8</span></div>
+</section>
+
+<!-- ============ 08 FIELD ENGINEER ============ -->
+<section class="page">
+  <div class="ptitle">08 · Field engineer workspace <span class="tag">updated</span></div>
+  <div class="frame">
+    <aside class="side"><div class="logo"><i></i>LifeLine</div><nav class="nav"><a class="on">My jobs</a><a>Map</a><a>Readings</a><a>Profile</a></nav><div class="me"><b>Field Engineer</b>Engineer E · Power, RF</div></aside>
+    <div class="main">
+      <div class="top"><h3>My jobs</h3><span class="duty">On duty</span><span class="chip">2 jobs waiting</span></div>
+      <div class="g2" style="flex:1">
+        <div class="col">
+          <div class="card" style="border:1.5px solid #1b1b1f">
+            <div style="display:flex;justify-content:space-between;font-size:10px;font-weight:700"><span>CURRENT JOB · TKT-0012</span><span class="p2">P2 · 30</span></div>
+            <div style="font-size:15px;font-weight:700;margin-top:3px">TWR-12 · On battery, 30 min left</div>
+            <div class="small muted">Velachery · 3.6 km by road · task: restore power on site</div>
+            <svg viewBox="350 128 195 79" style="width:100%;height:185px;border:1px dashed #ccc;border-radius:5px;margin-top:8px;display:block"><use href="#citymap" width="600" height="260"/><path d="M354 172 H373" stroke="#1b1b1f" stroke-width="1.6" stroke-dasharray="2 3" fill="none"/><circle cx="354" cy="172" r="3.5" fill="#1b1b1f"/><path d="M376 167 l8 11 M384 167 l-8 11" stroke="#c62828" stroke-width="2.2"/><text x="358" y="186" font-size="7" fill="#c62828" font-family="Arial" font-weight="bold">Route blocked</text></svg>
+            <div style="display:flex;gap:7px;margin-top:9px"><span class="btn" style="flex:1">Navigate</span><span class="btn" style="flex:1">Reached site</span><span class="btn warn" style="flex:1;border-width:2px">Can't reach site</span><span class="btn" style="flex:1">Mark repair resolved</span></div>
+            <div class="small muted" style="margin-top:6px">Mark repair resolved starts a 10-minute automatic health check before the ticket closes.</div>
+          </div>
+          <div class="card" style="padding:0;overflow:hidden">
+            <div style="padding:8px 11px;font-weight:700;font-size:12.5px">Up next</div>
+            <table>
+              <tr><th>Ticket</th><th>Site</th><th>Job</th><th>Priority</th><th>Distance</th></tr>
+              <tr><td class="link">TKT-0016</td><td class="b">TWR-15</td><td>Silent tower: take a manual reading</td><td class="pri p2">P2</td><td>1.1 km</td></tr>
+              <tr><td class="link">TKT-0019</td><td class="b">TWR-18</td><td>On generator: check the fuel level</td><td class="pri p3">P3</td><td>4.0 km</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card" style="border:1.5px solid var(--orange)">
+            <h4>Can't reach site · TKT-0012 <span class="muted small" style="font-weight:400">panel opened from the job</span></h4>
+            <div class="lbl">What is blocking you?</div><div class="chips"><span class="on">Road flooded</span><span>Road blocked</span><span>Unsafe</span><span>Other</span></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px">
+              <div><div class="lbl">Where?</div><div class="input sel">Velachery Main Road bridge <span>▾</span></div></div>
+              <div><div class="lbl">Photo (optional)</div><div class="input" style="text-align:center">+ Add photo</div></div>
+            </div>
+            <div class="lbl" style="margin-top:7px">Note</div><div class="ta">Water above knee level; no other route…</div>
+            <div class="info" style="margin-top:7px">Sends the blocker to the NOC, marks the road as blocked, raises a "Site unreachable" child ticket, and starts re-planning and re-routing.</div>
+            <div style="text-align:right;margin-top:7px"><span class="btn dark">Send to NOC</span></div>
+          </div>
+          <div class="card">
+            <h4>Manual reading · TWR-15 <span class="muted small" style="font-weight:400">tower silent for 6 min</span></h4>
+            <div class="info">Estimated now: battery ~45%, fuel ~22 L, ~1 hr 55 min left.</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:7px">
+              <div><div class="lbl">Battery %</div><div class="input" style="color:#222">40</div></div>
+              <div><div class="lbl">Fuel (litres)</div><div class="input" style="color:#222">18</div></div>
+              <div><div class="lbl">Reading time</div><div class="input" style="color:#222">Now</div></div>
+            </div>
+            <div class="lbl" style="margin-top:7px">Power source on site</div><div class="seg"><span>Grid</span><span class="on">Generator</span><span>Battery</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span class="small muted">Replaces the estimate until the tower reports again.</span><span class="btn dark">Save reading</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="notes"><b>Changed:</b> laptop layout instead of the phone mock-up (no mobile app); "Can't reach site" and manual reading open as panels beside the job; "Mark repair resolved" starts verification. <b>Requirements:</b> FR-02.4, FR-07.1, FR-08.1, FR-09.1.</div>
+  <div class="foot"><span>LifeLine · UI wireframes (final) · Groups 14 &amp; 15</span><span>9</span></div>
+</section>
+
+<!-- ============ 09 CUSTOMER PORTAL ============ -->
+<section class="page">
+  <div class="ptitle">09 · Customer portal (no login) <span class="tag">updated</span></div>
+  <div class="frame" style="flex-direction:column;background:#fafafa">
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 18px;background:#fff;border-bottom:1px solid var(--line)">
+      <div class="logo" style="margin:0"><i></i>LifeLine Support</div><span class="muted">· Report a network problem</span><span style="flex:1"></span>
+      <span style="display:flex;gap:16px;font-size:11.5px"><b style="border-bottom:2px solid #111;padding-bottom:2px">Report a problem</b><span>Track a report</span><span>Outages near you</span></span>
+      <span class="chip">No login needed</span>
+    </div>
+    <div style="flex:1;display:grid;grid-template-columns:1.15fr 1fr 0.95fr;gap:12px;padding:14px 18px;min-height:0">
+      <div class="card" style="display:flex;flex-direction:column;gap:8px">
+        <h4 style="margin:0">Report a problem · Mobile network</h4>
+        <div class="seg"><span class="on">Mobile network</span><span>Wifi broadband</span></div>
+        <div><div class="lbl">Where are you? Search, use your location, or drag the pin</div>
+          <div style="display:flex;gap:6px;margin-bottom:6px"><div class="input" style="flex:1;color:#222">Velachery <span class="muted">· area, pincode or landmark</span></div><span class="btn sm" style="padding:5px 9px">Use my location</span></div>
+          <svg viewBox="332 130 226 74" style="width:100%;height:124px;border:1px dashed #ccc;border-radius:5px;display:block"><use href="#citymap" width="600" height="260"/><circle cx="472" cy="168" r="13" fill="#1a56db" fill-opacity="0.12" stroke="#1a56db" stroke-dasharray="2 2" stroke-width="0.8"/><path d="M472 168 c-5 -6 -8 -9 -8 -13 a8 8 0 1 1 16 0 c0 4 -3 7 -8 13z" fill="#1a56db"/><circle cx="472" cy="155" r="3" fill="#fff"/><text x="484" y="150" font-size="7" fill="#1a56db" font-family="Arial" font-weight="bold">drag me</text></svg>
+          <div class="small" style="margin-top:4px"><b>Velachery</b> · served by TWR-12 · <span class="muted">only this ~500 m area is stored</span></div>
+          <div class="callout" style="margin-top:5px;padding:5px 8px"><b>Known outage here:</b> re-routing in progress (TKT-0012). Your report is added to it.</div></div>
+        <div><div class="lbl">What's wrong?</div><div class="input sel">No signal <span>▾</span></div></div>
+        <div><div class="lbl">Where is this?</div><div class="chips"><span class="on">Home</span><span>Hospital</span><span>Relief camp</span><span>Police</span><span>Road</span><span>Other</span></div></div>
+        <div><div class="lbl">People affected (optional)</div><div class="seg"><span>1</span><span class="on">2 to 10</span><span>10+</span></div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto"><span class="small muted">No name, phone number or email needed.</span><span class="btn dark">Submit report</span></div>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;gap:8px">
+        <h4 style="margin:0">Report a problem · Wifi broadband</h4>
+        <div class="seg"><span>Mobile network</span><span class="on">Wifi broadband</span></div>
+        <div><div class="lbl">Account number</div><div class="input" style="color:#222">ACC-20934821</div><div class="small muted" style="margin-top:2px">Used only to find your router; nothing else is stored</div></div>
+        <div class="callout"><b>Known outage in your area</b><br>Fiber node AGG-01 is down. Engineers are on site. Your report is added to the outage; no new ticket is needed.</div>
+        <div><div class="lbl">What's wrong?</div><div class="input sel">No internet <span>▾</span></div></div>
+        <div><div class="lbl">Note (optional, 200 characters)</div><div class="ta">Don't include names or phone numbers</div></div>
+        <div style="text-align:right;margin-top:auto"><span class="btn dark">Add my report</span></div>
+      </div>
+      <div class="col">
+        <div class="card">
+          <h4>Track a report</h4>
+          <div class="lbl">Reference code</div><div class="input" style="color:#222">LL-7F3K</div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;margin-top:9px"><b>No signal · Velachery area</b><span class="muted small">02:05</span></div>
+          <div class="stepper" style="margin-top:7px"><div class="done">Received</div><div class="done">Assigned</div><div class="cur">In progress</div><div>Resolved</div></div>
+          <div class="small muted" style="margin-top:6px">Linked to outage TKT-0012. Coverage is being moved to nearby towers.</div>
+        </div>
+        <div class="card">
+          <h4>Outages near you</h4>
+          <div class="mini" style="margin-bottom:6px"><span><b>Mobile</b> · Velachery<br><span class="muted small">Re-routing in progress</span></span><span class="deg b small">Active</span></div>
+          <div class="mini"><span><b>Wifi</b> · Besant Nagar<br><span class="muted small">Repair being verified</span></span><span class="ver b small">Verifying</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="notes"><b>Changed:</b> laptop layout instead of the phone mock-up; customers find their location by searching an area, pincode or landmark, by "Use my location", or by dragging the pin, and only a point rounded to about 500 m is stored; no personal data; Wifi reports keep only the account number; known-outage notice; tracking by reference code. <b>Requirements:</b> FR-10.1 to FR-10.5, FR-10.7.</div>
+  <div class="foot"><span>LifeLine · UI wireframes (final) · Groups 14 &amp; 15</span><span>10</span></div>
+</section>
+
+<!-- ============ 10 DISASTER MODE ============ -->
+<section class="page">
+  <div class="ptitle">10 · Disaster Mode and resources <span class="tag new">new</span></div>
+  <div class="frame">
+    <aside class="side"><div class="logo"><i></i>LifeLine</div><nav class="nav"><a>Command Centre</a><a class="on">Disaster Mode<span class="n">new</span></a><a>Tower Health</a><a>Wifi / Fiber Network</a><a>Tickets</a><a>Field Engineers</a><a>Reports<span class="n">new</span></a></nav><div class="me"><b>NOC Operator</b>NOC-1024 · Shift 2</div></aside>
+    <div class="main">
+      <div class="top"><h3>Disaster Mode · Cyclone zone South</h3><span class="chip">Sim 02:40 · ×5</span><span class="btn">Edit region</span><span class="btn outline-red">Turn off Disaster Mode</span></div>
+      <div class="sub">Active since 00:30 · 14 towers, 3 fiber nodes, 6 hospitals inside the region · 2 roads flooded</div>
+      <div class="g2">
+        <div class="card">
+          <h4>Region, roads and resources <span style="display:flex;gap:4px"><span class="chip">Draw region</span><span class="chip on">Flood road</span><span class="chip">Clear road</span></span></h4>
+          <svg class="map" viewBox="0 0 600 260"><use href="#citymap" width="600" height="260"/></svg>
+          <div class="legend">Click a road to flood or clear it; the plan updates within 2 seconds. Dotted line: Truck 3 route to TWR-07.</div>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden">
+          <div style="padding:8px 11px;font-weight:700;font-size:12.5px">Resources · 4 trucks, 2 generators</div>
+          <table>
+            <tr><th>Resource</th><th>Status</th><th>Task</th></tr>
+            <tr><td class="b">Truck 3 · 400 L</td><td class="deg b">En route</td><td>TWR-07 · ETA 25 min</td></tr>
+            <tr><td class="b">Truck 1 · 400 L</td><td class="deg b">En route</td><td>TWR-01 · ETA 14 min</td></tr>
+            <tr><td class="b">Truck 4 · 300 L</td><td class="b">Refuelling</td><td>TWR-03 · 10 min left</td></tr>
+            <tr><td class="b">Truck 2 · 400 L</td><td class="b">Planned</td><td>TWR-15 · awaiting approval</td></tr>
+            <tr><td class="b">Generator 1</td><td class="b">Connected</td><td>TWR-02</td></tr>
+            <tr><td class="b">Generator 2</td><td class="b">Planned</td><td>AGG-03 · awaiting approval</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div style="padding:8px 11px;font-weight:700;font-size:12.5px;display:flex;justify-content:space-between"><span>Dispatch plan · re-planned 02:40</span><span class="muted small" style="font-weight:400">Highest score first; a resource is assigned only if it arrives before backup runs out (travel + 10 min hook-up + 5 min buffer)</span></div>
+        <table>
+          <tr><th>#</th><th>Site</th><th>Serves</th><th>Score</th><th>Time left</th><th>Resource</th><th>ETA</th><th>Reason</th><th>Action</th></tr>
+          <tr><td>1</td><td class="b">TWR-07</td><td>Hospital · 8,000 subscribers</td><td class="pri p1">70</td><td class="down b">40 min</td><td>Truck 3</td><td>25 min</td><td>Serves a hospital; arrives with 15 min to spare</td><td class="ok b">Approved ✓</td></tr>
+          <tr><td>2</td><td class="b">TWR-01</td><td>Police · 5,200 subscribers</td><td class="pri p1">62</td><td class="down b">Down</td><td>Truck 1</td><td>14 min</td><td>Restores a police station; nearest free truck</td><td class="ok b">Approved ✓</td></tr>
+          <tr><td>3</td><td class="b">TWR-15</td><td>3,400 subscribers</td><td class="pri p2">34</td><td><span class="dot">~1 hr 55 min</span></td><td>Truck 2</td><td>18 min</td><td>Silent tower; estimate says under 2 hrs left; nearest free truck</td><td><span class="btn sm dark">Approve</span> <span class="btn sm">Override</span></td></tr>
+          <tr><td>4</td><td class="b">TWR-12</td><td>2,000 subscribers</td><td class="pri p2">30</td><td class="down b">30 min</td><td class="muted">None</td><td class="down b">No route</td><td>Road flooded; cannot save in time → re-route to TWR-09, TWR-04</td><td><span class="link">Open re-route</span></td></tr>
+          <tr><td>5</td><td class="b">AGG-03</td><td>Relief camp broadband</td><td class="pri p2">30</td><td>3 hrs 10 min</td><td>Generator 2</td><td>32 min</td><td>Node on battery serves a relief camp; needs a generator</td><td><span class="btn sm dark">Approve</span> <span class="btn sm">Override</span></td></tr>
+        </table>
+        <div class="small muted" style="padding:6px 11px">Queued: TWR-18 (score 22, 3 hrs 40 min left) waits for the next free truck. Ties in score go to the site with less time left.</div>
+      </div>
+    </div>
+  </div>
+  <div class="notes"><b>New screen:</b> draw or edit the disaster region, flood or clear roads, see every truck and generator, and approve or override the dispatch plan with reasons. <b>Requirements:</b> FR-06.1 to FR-06.5, FR-07.1, FR-07.2.</div>
+  <div class="foot"><span>LifeLine · UI wireframes (final) · Groups 14 &amp; 15</span><span>11</span></div>
+</section>
+
+<!-- ============ 11 REPORTS ============ -->
+<section class="page">
+  <div class="ptitle">11 · Reports <span class="tag new">new</span></div>
+  <div class="frame">
+    <aside class="side"><div class="logo"><i></i>LifeLine</div><nav class="nav"><a>Command Centre</a><a>Disaster Mode<span class="n">new</span></a><a>Tower Health</a><a>Wifi / Fiber Network</a><a>Tickets</a><a>Field Engineers</a><a class="on">Reports<span class="n">new</span></a></nav><div class="me"><b>NOC Operator</b>NOC-1024 · Shift 2</div></aside>
+    <div class="main">
+      <div class="top"><h3>Reports</h3><div class="input sel" style="width:300px">Disaster: Cyclone zone South · 30 Nov 00:30 to now <span>▾</span></div><span class="btn">Export CSV</span><span class="btn">Print</span></div>
+      <div class="tiles">
+        <div class="tile"><div class="k">Hospitals connected</div><div class="v">6 <small>of 6</small></div></div>
+        <div class="tile"><div class="k">Critical facilities online</div><div class="v">17 <small>of 18 · 94%</small></div></div>
+        <div class="tile"><div class="k">Sites saved</div><div class="v">21 <small>of 24</small></div></div>
+        <div class="tile"><div class="k">Mean time to repair</div><div class="v">2h 10m</div></div>
+        <div class="tile"><div class="k">SLA compliance</div><div class="v">91%</div></div>
+        <div class="tile"><div class="k">Verified first time</div><div class="v">88%</div></div>
+      </div>
+      <div class="g2e">
+        <div class="card">
+          <h4>Tickets by source</h4>
+          <div class="hbar"><span>Auto (monitoring)</span><div style="width:200px"></div><em>42</em></div>
+          <div class="hbar"><span>Customer (after grouping)</span><div style="width:43px"></div><em>9</em></div>
+          <div class="hbar"><span>Engineer</span><div style="width:29px"></div><em>6</em></div>
+          <div class="hbar"><span>Emergency Org</span><div style="width:10px"></div><em>2</em></div>
+          <div class="small muted">Monitoring found 42 faults before any customer reported them; 46 complaints were grouped under existing outages.</div>
+        </div>
+        <div class="card">
+          <h4>Mean time to repair by priority</h4>
+          <div class="hbar"><span>P1 (SLA 4 h)</span><div style="width:47px"></div><em>1h 40m</em></div>
+          <div class="hbar"><span>P2 (SLA 8 h)</span><div style="width:88px"></div><em>3h 05m</em></div>
+          <div class="hbar"><span>P3 (SLA 24 h)</span><div style="width:180px"></div><em>6h 20m</em></div>
+          <div class="small muted">Bars scaled to the longest value (6h 20m).</div>
+        </div>
+      </div>
+      <div class="g2">
+        <div class="card" style="padding:0;overflow:hidden">
+          <div style="padding:8px 11px;font-weight:700;font-size:12.5px">Sites lost and what happened</div>
+          <table>
+            <tr><th>Site</th><th>Down at</th><th>Cause</th><th>Fallback</th><th>Back at</th></tr>
+            <tr><td class="b">TWR-12</td><td>03:10</td><td>Battery empty; road flooded</td><td>Re-routed to TWR-09, TWR-04 (85%)</td><td>05:40</td></tr>
+            <tr><td class="b">TWR-19</td><td>02:55</td><td>Backhaul cut</td><td>Re-routed to TWR-17 (60%)</td><td>04:20</td></tr>
+            <tr><td class="b">AGG-06</td><td>03:30</td><td>Battery empty</td><td>None (fiber)</td><td>06:05</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <h4>LifeLine vs fail-first (optional replay)</h4>
+          <div class="kv"><span>Critical facilities kept online</span><b>17 vs 13</b></div>
+          <div class="kv"><span>Hospitals kept online</span><b>6 vs 4</b></div>
+          <div class="kv"><span>Truck trips</span><b>14 vs 16</b></div>
+          <div class="small muted" style="margin-top:4px">Same scenario and seed, replayed with trucks sent to whichever site fails first.</div>
+        </div>
+      </div>
+      <div class="g2e">
+        <div class="card">
+          <h4>Critical facilities kept online, by type</h4>
+          <div class="kv"><span>Hospitals</span><b>6 of 6</b></div>
+          <div class="kv"><span>Police stations</span><b>5 of 5</b></div>
+          <div class="kv"><span>Relief camps</span><b>6 of 7 <span class="muted" style="font-weight:400">(1 lost 03:30 to 06:05, AGG-06)</span></b></div>
+        </div>
+        <div class="card">
+          <h4>Repairs and verification</h4>
+          <div class="kv"><span>Tickets closed as verified</span><b>38</b></div>
+          <div class="kv"><span>Reopened after a failed check</span><b>5</b></div>
+          <div class="kv"><span>Duplicate tickets</span><b>0</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="notes"><b>New screen</b> (sample values): outcome of a disaster or a period, exported as CSV or printed for management and the disaster authority. <b>Requirements:</b> FR-12.3, FR-12.4.</div>
+  <div class="foot"><span>LifeLine · UI wireframes (final) · Groups 14 &amp; 15</span><span>12</span></div>
+</section>
+
+<!-- ============ 12 EMERGENCY ORG ============ -->
+<section class="page">
+  <div class="ptitle">12 · Emergency organisation page <span class="tag new">new</span></div>
+  <div class="frame" style="flex-direction:column;background:#fafafa">
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 18px;background:#fff;border-bottom:1px solid var(--line)">
+      <div class="logo" style="margin:0"><i></i>LifeLine</div><span class="muted">· Emergency organisation</span><span style="flex:1"></span><span class="chip">Hospital, Adyar · HOSP-ADY-01</span><span class="link">Sign out</span>
+    </div>
+    <div style="flex:1;display:grid;grid-template-columns:1.2fr 1fr;gap:12px;padding:14px 18px;min-height:0">
+      <div class="col">
+        <div class="card">
+          <h4>Network at your facility</h4>
+          <div class="qi"><div><div class="t">Mobile · TWR-07 · <span class="deg">on battery, 40 min left</span></div><div class="s">Truck 3 arriving in 25 min · your site is top priority (P1)</div></div><span class="deg b small">At risk</span></div>
+          <div class="qi"><div><div class="t">Mobile backup · TWR-09</div><div class="s">Can take over your area if TWR-07 fails</div></div><span class="ok b small">Ready</span></div>
+          <div class="qi"><div><div class="t">Broadband · AGG-01</div><div class="s">Fiber repaired; being verified (6 of 10 min healthy)</div></div><span class="ver b small">Verifying</span></div>
+        </div>
+        <div class="card" style="border:1.5px solid var(--red);text-align:center;padding:18px">
+          <div class="btn danger" style="font-size:15px;padding:14px 26px">We have no network: raise an emergency</div>
+          <div class="small" style="margin-top:9px;color:#444">Raises a P1 report for your facility, adds +10 to the score of the sites serving you, and alerts the NOC at once.</div>
+          <div class="chips" style="margin-top:10px"><span class="on">No mobile signal</span><span>No internet</span><span>Cannot call 112</span><span>Other</span></div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card">
+          <h4>Your facility on the map</h4>
+          <svg viewBox="240 152 240 76" style="width:100%;height:150px;border:1px dashed #ccc;border-radius:5px;display:block"><use href="#citymap" width="600" height="260"/><circle cx="324" cy="201" r="13" fill="none" stroke="#c62828" stroke-width="2"/></svg>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden">
+          <div style="padding:8px 11px;font-weight:700;font-size:12.5px">Your reports</div>
+          <table>
+            <tr><th>Report</th><th>Time</th><th>Issue</th><th>Status</th></tr>
+            <tr><td class="b">EMR-0009</td><td>01:12</td><td>No internet in the ICU block (AGG-01)</td><td class="ver b">Verifying</td></tr>
+            <tr><td class="b">EMR-0002</td><td>29 Nov</td><td>Weak mobile signal in wards (TWR-07)</td><td class="muted b">Closed</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="notes"><b>New screen:</b> for hospitals, police stations and relief camps registered in LifeLine; facility login, one-click emergency, live status of the sites serving them. <b>Requirements:</b> FR-01.1, FR-04.3, FR-10.6.</div>
+  <div class="foot"><span>LifeLine · UI wireframes (final) · Groups 14 &amp; 15</span><span>13</span></div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,14 @@
+/* Field engineer workspace (laptop) */
+.duty { border-color: var(--green); color: var(--green); font-weight: 600; }
+.job { border: 1.5px solid var(--ink); display: flex; flex-direction: column; gap: 9px; }
+.job .jh { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; }
+.job .jt { font-size: 17px; font-weight: 700; }
+.btnrow { display: flex; gap: 8px; }
+.btnrow .btn { flex: 1; }
+.panel { display: flex; flex-direction: column; gap: 8px; }
+.panel .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.panel .three { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.panel .right { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.panel.off { opacity: .5; pointer-events: none; }
+#cantPanel { border: 1.5px solid var(--orange); }
+.full { width: 100%; }

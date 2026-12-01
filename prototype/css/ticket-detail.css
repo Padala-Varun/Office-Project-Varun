@@ -1,0 +1,14 @@
+/* Ticket detail, engineer assignment and verification */
+.crumb { margin: -4px 0 8px; }
+.head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.head h2 { margin: 0; font-size: 20px; flex: 1; }
+.info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 16px; }
+.info-grid .k { font-size: 11.5px; color: var(--muted); }
+.verify { border-color: var(--violet); }
+.verify h3 { color: var(--violet); }
+.act { display: flex; gap: 10px; padding: 5px 0; }
+.act .d { width: 9px; height: 9px; border-radius: 50%; background: var(--ink); margin-top: 5px; flex: none; }
+.act .w { color: var(--muted); font-size: 11.5px; }
+.row-end { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+.assign { border: 1.5px solid var(--ink); }
+#activity { max-height: 330px; overflow: auto; }
