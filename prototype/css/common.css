@@ -134,3 +134,4 @@ textarea { resize: vertical; min-height: 56px; }
 
 /* the hidden attribute always wins over .btn display rules */
 [hidden] { display: none !important; }
+.nav a.ping { background: var(--orange-bg); color: var(--orange); font-weight: 700; }

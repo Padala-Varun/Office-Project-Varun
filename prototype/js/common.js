@@ -218,7 +218,7 @@
   function mutate(fn) { var s = load(); var before = JSON.stringify(s); fn(s, now(s)); var after = JSON.stringify(s); if (after !== before) save(s); return s; }
   function now(s) { s = s || S; return s.clock.sim + (Date.now() - s.clock.real) / 1000 * s.clock.speed; }
   function setClock(s, sim, speed) { s.clock = { sim: sim, real: Date.now(), speed: speed == null ? s.clock.speed : speed }; }
-  function alert(s, t, level, text, link) { s.alerts.unshift({ t: t, level: level, text: text, link: link || null }); if (s.alerts.length > 80) s.alerts.length = 80; }
+  function alert(s, t, level, text, link, src) { s.alerts.unshift({ t: t, level: level, text: text, link: link || null, src: src || null }); if (s.alerts.length > 80) s.alerts.length = 80; }
   function inRegion(s, site) { return !!(s.disaster.on && s.disaster.region && inRect(s.disaster.region, site)); }
 
   /* =========================================================
@@ -808,7 +808,7 @@
       var site = siteOfTicket(k);
       var from = s.engNode[k.assignee], p = site ? dijkstra(s, from, site.node) : null, seg = p && p.segs.length ? p.segs[p.segs.length - 1] : null;
       if (seg && !s.blocked[seg]) { s.blocked[seg] = true; replanAround(s, t, seg); }
-      alert(s, t, 'Warning', engName(k.assignee) + ' cannot reach ' + k.asset + ': ' + (seg ? roadName(seg) + ' · ' : '') + reason.toLowerCase(), 'ticket-detail.html?id=' + k.id);
+      alert(s, t, 'Warning', engName(k.assignee) + ' cannot reach ' + k.asset + ': ' + (seg ? roadName(seg) + ' · ' : '') + reason.toLowerCase(), 'ticket-detail.html?id=' + k.id, 'engineer');
       var child = newTicket(s, t, { type: k.type, asset: k.asset, fault: 'UNREACHABLE', source: 'Engineer', parent: k.id, who: engName(k.assignee), note: reason + (where ? ' at ' + where : ''), created: 'Site unreachable reported from the field engineer workspace' + (note ? ': ' + mask(note) : '') });
       act(k, t, engName(k.assignee), 'Cannot reach site (' + reason + '); child ticket ' + child.id + '; job released');
       k.assignee = null; k.status = 'OPEN';
@@ -877,7 +877,11 @@
       s.complaints.push({ ref: ref, service: c.service, gx: c.x == null ? null : Math.round(c.x / 12.5) * 12.5, gy: c.y == null ? null : Math.round(c.y / 12.5) * 12.5,
         tower: tower ? tower.id : null, node: node, account: r ? r.account.slice(0, 4) + '••••' + r.account.slice(-4) : null, issue: c.issue, place: c.place || '', people: c.people || '', note: mask(c.note), at: t, ticket: parent.id, status: 'Received', simulated: false });
       act(parent, t, 'Customer portal', 'Customer report ' + ref + ': ' + c.issue);
-      out = { ref: ref, ticket: parent.id, grouped: parent.fault !== 'CUSTOMER' };
+      var where = tower ? nearPlace(c.x, c.y) + ' (' + tower.id + ')' : SITES[node].area + ' (' + node + ', Wifi)';
+      var grouped = parent.fault !== 'CUSTOMER';
+      var n = s.complaints.filter(function (x) { return x.ticket === parent.id && !x.simulated; }).length;
+      alert(s, t, grouped ? 'Info' : 'Warning', 'Customer report ' + ref + ': ' + c.issue + ' · ' + where + (grouped ? ' → added to ' + parent.id + ' (known fault)' : ' → no known fault, ' + parent.id + (n > 1 ? ' now has ' + n + ' reports' : ' opened')), 'ticket-detail.html?id=' + parent.id, 'customer');
+      out = { ref: ref, ticket: parent.id, grouped: grouped };
     });
     return out;
   };
@@ -889,7 +893,7 @@
       var parent = openTicket(s, asset, 'UPLINK') || openTicket(s, asset, 'POWER') || openTicket(s, asset, 'HEARTBEAT') || openTicket(s, asset, 'SIGNAL');
       var k = newTicket(s, t, { type: 'Emergency', asset: asset, fault: 'EMERGENCY', source: 'Emergency Org', parent: parent ? parent.id : null, note: issue, who: f.name, created: 'One-click emergency report from ' + f.name });
       k.facility = facId; k.emr = 'EMR-' + pad(s.seq.emr++, 4); k.account = accountId;
-      alert(s, t, 'Critical', 'Emergency report: ' + f.name + ' · ' + issue + ' (' + asset + ')', 'ticket-detail.html?id=' + k.id);
+      alert(s, t, 'Critical', 'Emergency report: ' + f.name + ' · ' + issue + ' (' + asset + ')', 'ticket-detail.html?id=' + k.id, 'emergency');
       if (parent) act(parent, t, f.name, 'Emergency report ' + k.emr + ' linked (+10 score)');
       out = { emr: k.emr, ticket: k.id, asset: asset };
     });
@@ -950,7 +954,20 @@
     return s;
   }
 
-  var renderFn = null;
+  var renderFn = null, watchAlerts = false, seenAlert = null;
+  var SRC_NAME = { customer: 'Customer report', emergency: 'Emergency report', engineer: 'From the field' };
+  function notifyNew() {
+    if (!watchAlerts) return;
+    var key = function (a) { return a.t + '|' + a.text; }, top = S.alerts.length ? key(S.alerts[0]) : '';
+    if (seenAlert === null || top === seenAlert) { seenAlert = top; return; }
+    var fresh = [];
+    for (var i = 0; i < S.alerts.length && i < 30 && key(S.alerts[i]) !== seenAlert; i++) if (S.alerts[i].src) fresh.push(S.alerts[i]);
+    seenAlert = top;
+    if (!fresh.length) return;
+    toast((fresh.length > 1 ? fresh.length + ' new reports · latest: ' : '') + SRC_NAME[fresh[0].src] + ' · ' + fresh[0].text.replace(/^(Customer|Emergency) report:?\s*/, ''), 6000);
+    var nav = document.querySelector('.nav a[href="dashboard.html"]');
+    if (nav) { nav.classList.add('ping'); setTimeout(function () { nav.classList.remove('ping'); }, 6000); }
+  }
   function boot(opts) {
     load();
     if (qs('as')) login(qs('as'));   // demo shortcut: ?as=NOC-1024 signs in with that ID (login is ID-only anyway)
@@ -967,12 +984,13 @@
     if (opts.demo !== false) demoPanel();
     toastEl();
     renderFn = opts.render || function () {};
+    watchAlerts = opts.shell === 'noc';
     leaderTick(); safeRender();
     setInterval(function () { leaderTick(); safeRender(); }, 1000);
     window.addEventListener('storage', function (e) { if (e.key === STORE_KEY) { load(); safeRender(); } });
     return sess;
   }
-  function safeRender() { try { renderFn(S, now(S)); updateChrome(); } catch (e) { console.error(e); } }
+  function safeRender() { try { renderFn(S, now(S)); updateChrome(); notifyNew(); } catch (e) { console.error(e); } }
 
   function nocShell(active, title, sess) {
     var nav = [['dashboard.html', 'Command Centre', 'dashboard'], ['disaster.html', 'Disaster Mode', 'disaster'], ['towers.html', 'Tower Health', 'towers'], ['wifi.html', 'Wifi / Fiber Network', 'wifi'], ['tickets.html', 'Tickets', 'tickets'], ['reports.html', 'Reports', 'reports']];
@@ -1058,7 +1076,7 @@
   }
   var toastTimer = null;
   function toastEl() { if (!document.getElementById('toast') && document.body) { var t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); } }
-  function toast(msg) { if (!msg) return; toastEl(); var t = document.getElementById('toast'); if (!t) return; t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600); }
+  function toast(msg, ms) { if (!msg) return; toastEl(); var t = document.getElementById('toast'); if (!t) return; t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, ms || 2600); }
 
   /* =========================================================
      11. Map drawing (inline SVG, no map service)

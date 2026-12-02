@@ -2,7 +2,7 @@
 (function () {
   const $ = id => document.getElementById(id);
   const setHTML = (el, html) => { if (el._h !== html) { el.innerHTML = html; el._h = html; } };
-  const QUEUE_FAULTS = ['POWER', 'UPLINK', 'HEARTBEAT', 'SIGNAL', 'LATENCY', 'ROUTER', 'WEAK', 'EMERGENCY'];
+  const QUEUE_FAULTS = ['POWER', 'UPLINK', 'HEARTBEAT', 'SIGNAL', 'LATENCY', 'ROUTER', 'WEAK', 'EMERGENCY', 'CUSTOMER'];
 
   function render(s, t) {
     const st = id => LL.status(s, id, t);
@@ -48,6 +48,10 @@
       if (opts.length) dec.push(`<a class="dec" href="tower-detail.html?id=${d.id}#reroute"><span class="w"><b>Re-route ${d.id}</b> → ${opts.map(o => o.id).join(', ')}</span><span class="go">Review</span></a>`);
     });
     s.tickets.filter(c => c.fault === 'UNREACHABLE' && c.status !== 'CLOSED').forEach(c => dec.push(`<a class="dec" href="ticket-detail.html?id=${c.id}"><span class="w"><b>Engineer cannot reach ${c.asset}</b> · ${LL.esc(c.note)}</span><span class="go">Open</span></a>`));
+    s.tickets.filter(k => k.fault === 'CUSTOMER' && k.status === 'OPEN' && !k.assignee).forEach(k => {
+      const n = s.complaints.filter(c => c.ticket === k.id).length;
+      dec.push(`<a class="dec" href="ticket-detail.html?id=${k.id}"><span class="w"><b>Customer report${n > 1 ? 's (' + n + ')' : ''}</b> · ${LL.esc(k.note)} near ${k.asset} · no fault detected</span><span class="go">Check</span></a>`);
+    });
     const toApprove = LL.plan(s, t).filter(r => r.kind === 'PLAN').length;
     if (toApprove) dec.push(`<a class="dec" href="disaster.html"><span class="w"><b>${toApprove} dispatch task${toApprove > 1 ? 's' : ''}</b> wait${toApprove > 1 ? '' : 's'} for approval</span><span class="go">Approve</span></a>`);
     if (sug) dec.push(`<a class="dec" href="disaster.html"><span class="w"><b>Disaster region suggested</b> · ${sug.count} sites lost grid power</span><span class="go">Review</span></a>`);
