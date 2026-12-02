@@ -124,9 +124,13 @@ textarea { resize: vertical; min-height: 56px; }
 #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 9px 16px; border-radius: 8px; font-size: 13px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 50; max-width: 70vw; }
 #toast.show { opacity: 1; }
 .demo { position: fixed; right: 18px; bottom: 18px; z-index: 40; width: 250px; background: #fff; border: 1.5px solid var(--ink); border-radius: 10px; box-shadow: 0 6px 24px rgba(0,0,0,.12); font-size: 12px; }
-.demo summary { padding: 8px 12px; font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
+.demo summary { padding: 8px 12px; font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 8px; }
+.demo summary .lbl-open { display: none; color: var(--red); }
+.demo[open] summary .lbl-open { display: inline; }
+.demo[open] summary .lbl-closed { display: none; }
+.demo[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 8px; }
 .demo summary::-webkit-details-marker { display: none; }
-.demo .body { padding: 0 12px 12px; display: flex; flex-direction: column; gap: 6px; }
+.demo .body { padding: 0 12px 12px; display: flex; flex-direction: column; gap: 6px; max-height: calc(100vh - 90px); overflow-y: auto; }
 .demo .body button { text-align: left; border: 1px solid #c9c9ce; border-radius: 6px; padding: 6px 9px; background: #fff; }
 .demo .body button:hover { background: var(--soft); }
 .demo .body .hint { color: var(--muted); font-size: 11px; }

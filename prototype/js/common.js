@@ -1028,8 +1028,7 @@
     if (document.getElementById('demoPanel')) return;
     var d = document.createElement('details');
     d.className = 'demo'; d.id = 'demoPanel';
-    try { if (localStorage.getItem('lifeline-demo-open') === '1') d.open = true; } catch (e) {}
-    d.innerHTML = '<summary>Demo controls <span class="muted">simulator</span></summary><div class="body">' +
+    d.innerHTML = '<summary><span>Demo controls</span><span class="muted lbl-closed">simulator ▲</span><span class="lbl-open">Close ✕</span></summary><div class="body">' +
       '<button data-demo="reset">Reset: calm city</button>' +
       '<div class="hint">The story</div>' +
       '<button data-demo="storm">1 · Cyclone hits (grid fails)</button>' +
@@ -1051,7 +1050,9 @@
       '<button data-demo="engineer">Open engineer login (new window)</button>' +
       '<div class="hint">Everything is simulated in this browser; no server or database.</div></div>';
     document.body.appendChild(d);
-    d.addEventListener('toggle', function () { try { localStorage.setItem('lifeline-demo-open', d.open ? '1' : '0'); } catch (e) {} });
+    // Closes with its own button, the Escape key, or a click anywhere outside it
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') d.open = false; });
+    document.addEventListener('click', function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
     d.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-demo]'); if (!b) return;
       var a = b.dataset.demo;
@@ -1071,6 +1072,7 @@
       else if (a === 'grid') A.gridRestore();
       else if (a === 'customer') window.open('customer.html', 'll-customer', 'width=1300,height=850');
       else if (a === 'engineer') window.open('login.html?id=FE-2035', 'll-engineer', 'width=1300,height=850');
+      d.open = false;   // close after each step so the result is visible
       load(); safeRender();
     });
   }
