@@ -1,0 +1,19 @@
+/* Disaster Mode */
+.status-card { margin-bottom: 16px; }
+.status-card.on { border: 2px solid #f5c2c2; background: #fffafa; }
+.status-card .row select { width: 240px; }
+#statusText { margin-bottom: 10px; font-size: 15px; }
+#suggestion .note { margin: 12px 0 0; }
+.road { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); margin: 0; font-size: 14px; font-weight: 400; color: var(--ink); cursor: pointer; }
+.road:last-child { border-bottom: 0; }
+.road input { width: auto; }
+.road.flooded { color: #1d4ed8; font-weight: 600; }
+.plan-card { margin: 16px 0; }
+.plan-card h2 { display: flex; justify-content: space-between; align-items: center; padding-right: 18px; }
+.rule { padding: 0 18px; }
+.kind { font-weight: 700; font-size: 12px; padding: 2px 10px; border-radius: 12px; white-space: nowrap; }
+.k-planned { background: #e8eefc; color: var(--brand); }
+.k-queued { background: #eef0f3; color: #4b5563; }
+.k-cannot-reach, .k-cannot-save { background: #fdeaea; color: var(--red); }
+.k-dispatched { background: #e7f4e8; color: var(--green); }
+@media (max-width: 800px) { .status-card .row select { width: 100%; } }

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Towers · LifeLine</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/towers.css">
+</head>
+<body>
+  <header id="header"></header>
+  <main>
+    <div class="page-head"><div><h1>Tower health</h1><div class="muted">Power, backup time, signal and load for every tower · click a row for details</div></div></div>
+    <div class="filters">
+      <select id="fStatus"><option value="">All statuses</option><option>Down</option><option>Unknown</option><option>Degraded</option><option>Healthy</option></select>
+      <select id="fPower"><option value="">Any power source</option><option>Grid</option><option>Battery</option><option>Generator</option><option>None</option></select>
+      <input id="q" placeholder="Search tower or area">
+    </div>
+    <div class="card flush"><table id="table"></table></div>
+    <p class="small muted">Rules: on battery or generator, signal below −100 dBm, or load above 90% = <b>Degraded</b>. No power or signal below −110 dBm = <b>Down</b>. No heartbeat = <b>Unknown</b> (values are estimates).</p>
+  </main>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/towers.js"></script>
+</body>
+</html>

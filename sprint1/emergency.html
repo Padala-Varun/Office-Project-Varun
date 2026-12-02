@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My facility · LifeLine</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/emergency.css">
+</head>
+<body>
+  <header id="header"></header>
+  <main>
+    <div class="page-head"><div><h1 id="facName"></h1><div class="muted" id="facType"></div></div></div>
+    <div class="grid cols-2">
+      <div class="grid">
+        <div class="card"><h2>Network at your facility</h2><div id="status"></div></div>
+        <div class="card sos">
+          <h2>Raise an emergency</h2>
+          <label for="issue">What is the problem?</label>
+          <select id="issue"><option>No mobile signal</option><option>No internet</option><option>Cannot call 112</option></select>
+          <button class="btn danger big" id="raise">We have no network: raise an emergency</button>
+          <p class="small muted">This creates a P1 ticket for the NOC at once and adds +10 to the priority of the site that serves you.</p>
+          <div id="done"></div>
+        </div>
+      </div>
+      <div class="card flush"><h2>Your emergency reports</h2><table id="reports"></table></div>
+    </div>
+  </main>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/emergency.js"></script>
+</body>
+</html>

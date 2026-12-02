@@ -1,0 +1,6 @@
+/* Emergency organisation */
+.sos { border: 2px solid #f5c2c2; }
+.big { width: 100%; padding: 14px; font-size: 16px; font-weight: 600; margin-top: 14px; }
+.line { padding: 10px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 10px; }
+.line:last-child { border-bottom: 0; }
+#done { margin-top: 12px; }

@@ -1,0 +1,12 @@
+/* Customer portal */
+.tabs { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-bottom: 6px; }
+.tabs button { flex: 1; border: 0; background: #fff; padding: 10px; font: inherit; cursor: pointer; }
+.tabs button.on { background: var(--brand); color: #fff; font-weight: 600; }
+.submit-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; }
+#result { margin-top: 14px; }
+.code { font-size: 26px; font-weight: 700; letter-spacing: 2px; margin: 4px 0; }
+.track-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 10px 0; }
+.track-steps div { text-align: center; font-size: 12px; padding: 6px 2px; border-radius: 6px; background: #eef0f3; color: var(--muted); }
+.track-steps div.done { background: #e7f4e8; color: var(--green); font-weight: 600; }
+#trackResult { margin-top: 10px; }
+.row input { flex: 1; width: auto; }

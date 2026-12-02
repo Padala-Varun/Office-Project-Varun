@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tickets · LifeLine</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/tickets.css">
+</head>
+<body>
+  <header id="header"></header>
+  <main>
+    <div class="page-head"><div><h1>Tickets</h1><div class="muted">One list for towers, fiber, routers, customer reports and emergencies · highest priority first</div></div></div>
+    <div class="filters">
+      <select id="fStatus"><option value="active">Active (not closed)</option><option value="">All</option><option>Open</option><option>Assigned</option><option>In progress</option><option>Resolved</option><option>Closed</option><option>Reopened</option></select>
+      <select id="fType"><option value="">All types</option><option>Tower</option><option>Fiber node</option><option>Router</option><option>Complaint</option><option>Emergency</option></select>
+      <input id="q" placeholder="Search ticket, asset or issue">
+    </div>
+    <div class="card flush"><table id="table"></table></div>
+    <p class="small muted">Flow: Open → Assigned → In progress → Resolved (engineer) → Closed (NOC verifies). SLA: P1 4 h · P2 8 h · P3 24 h.</p>
+  </main>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/tickets.js"></script>
+</body>
+</html>

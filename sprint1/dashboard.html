@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · LifeLine</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <header id="header"></header>
+  <main>
+    <div class="page-head"><div><h1>NOC Dashboard</h1><div class="muted">Network status, what needs a decision, and the latest alerts</div></div></div>
+    <div id="banner"></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="grid cols-main">
+      <div class="card">
+        <h2>Network map</h2>
+        <svg class="map" id="map" viewBox="0 0 600 260"></svg>
+        <div class="legend">
+          <span><i class="dot" style="background:#2e7d32"></i>Healthy</span><span><i class="dot" style="background:#d97706"></i>Degraded</span>
+          <span><i class="dot" style="background:#c62828"></i>Down</span><span><i class="dot" style="background:#9ca3af"></i>Unknown</span>
+          <span>● tower · ■ fiber node · H / P / R hospital, police, relief camp · click a site to open it</span>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card"><h2>Needs your attention</h2><div id="attention"></div></div>
+        <div class="card"><h2>Top priority tickets <a class="small" href="tickets.html">View all</a></h2><div id="top"></div></div>
+      </div>
+    </div>
+    <div class="card alerts-card"><h2>Latest alerts</h2><div id="alerts"></div></div>
+  </main>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+/* Field engineer workspace */
+.job { border: 2px solid var(--brand); }
+.job .title { font-size: 18px; font-weight: 700; margin: 4px 0; }
+.job .buttons { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.job input { margin-top: 10px; }
+#cantCard.off { opacity: .5; pointer-events: none; }

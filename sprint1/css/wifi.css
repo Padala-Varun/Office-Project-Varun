@@ -1,0 +1,15 @@
+/* Wifi / Fiber network */
+.layout { display: grid; grid-template-columns: 280px 1fr; gap: 16px; }
+.node { display: block; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; cursor: pointer; color: var(--ink); }
+.node:hover { border-color: #b9c3d3; text-decoration: none; }
+.node.selected { border: 2px solid var(--brand); }
+.node .top { display: flex; justify-content: space-between; font-weight: 700; }
+.find h2 { margin-bottom: 8px; }
+#found { margin-top: 8px; }
+.chain { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 12px 0 16px; font-size: 13px; }
+.chain span.box { border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; background: #fafbfc; }
+.chain span.box.bad { border-color: #f5c2c2; background: #fdeaea; color: var(--red); font-weight: 600; }
+.chain i { color: var(--muted); font-style: normal; }
+.chain i.cut { color: var(--red); font-weight: 700; }
+.routers { margin-top: 16px; }
+@media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }

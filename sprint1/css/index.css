@@ -1,0 +1,9 @@
+/* Start page */
+.hero { text-align: center; padding: 28px 0 22px; }
+.hero h1 { font-size: 34px; }
+.hero .lead { font-size: 17px; margin: 6px 0; }
+.doors { margin-bottom: 16px; }
+.door { color: var(--ink); border-width: 2px; }
+.door:hover { border-color: var(--brand); text-decoration: none; }
+.door h2 { color: var(--brand); }
+.steps { padding-left: 20px; line-height: 1.8; }

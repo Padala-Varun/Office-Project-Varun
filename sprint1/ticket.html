@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ticket · LifeLine</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/ticket.css">
+</head>
+<body>
+  <header id="header"></header>
+  <main>
+    <div class="small"><a href="tickets.html">Tickets</a> / <span id="crumb"></span></div>
+    <div class="page-head"><div id="title"></div><div class="row" id="actions"></div></div>
+    <div class="steps" id="steps"></div>
+    <div id="blocked"></div>
+    <div class="grid cols-2">
+      <div class="grid">
+        <div class="card"><h2>Details</h2><div id="details"></div></div>
+        <div class="card"><h2>Activity</h2><div id="activity"></div></div>
+        <div class="card">
+          <h2>Add an update</h2>
+          <textarea id="note" placeholder="Write a note for the team"></textarea>
+          <label class="check"><input type="checkbox" id="notify"> Also notify affected customers</label>
+          <button class="btn primary" id="post">Post update</button>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card"><h2>Assign field engineer</h2><div id="assign"></div></div>
+        <div class="card"><h2 id="whyTitle">Why this priority</h2><div id="why"></div></div>
+        <div class="card"><h2>Customer reports on this ticket</h2><div id="reports"></div></div>
+      </div>
+    </div>
+  </main>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/ticket.js"></script>
+</body>
+</html>

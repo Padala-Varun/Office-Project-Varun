@@ -1,0 +1,8 @@
+/* Sign in */
+.login-box { max-width: 520px; margin: 30px auto; }
+.login-box input { font-size: 16px; padding: 11px 12px; }
+.full { width: 100%; margin-top: 12px; padding: 11px; font-size: 15px; }
+.error { color: var(--red); font-size: 13px; min-height: 18px; margin-top: 6px; }
+.map-title { margin-top: 26px; }
+#mapping tr[data-id] { cursor: pointer; }
+#mapping tr[data-id]:hover td { background: #f8fafc; }

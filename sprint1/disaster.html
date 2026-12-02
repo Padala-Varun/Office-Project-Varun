@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Disaster Mode · LifeLine</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/disaster.css">
+</head>
+<body>
+  <header id="header"></header>
+  <main>
+    <div class="page-head"><div><h1>Disaster Mode</h1><div class="muted">Choose the affected region, mark flooded roads, and send fuel trucks and generators</div></div></div>
+
+    <div class="card status-card" id="statusCard">
+      <div id="statusText"></div>
+      <div class="row">
+        <select id="region"></select>
+        <button class="btn primary" id="turnOn">Turn on Disaster Mode</button>
+        <button class="btn danger" id="turnOff">Turn off</button>
+      </div>
+      <div id="suggestion"></div>
+    </div>
+
+    <div class="grid cols-main">
+      <div class="card">
+        <h2>Region map</h2>
+        <svg class="map" id="map" viewBox="0 0 600 260"></svg>
+        <div class="legend"><span>Red box: disaster region</span><span>Orange box: LifeLine suggestion</span><span>Blue dashes: flooded road</span><span>Dashed line: users re-routed</span></div>
+      </div>
+      <div class="card">
+        <h2>Roads</h2>
+        <p class="small muted">Tick a road when it is flooded. Trucks cannot use it and the plan changes.</p>
+        <div id="roads"></div>
+      </div>
+    </div>
+
+    <div class="card flush plan-card">
+      <h2>Dispatch plan <button class="btn primary small" id="approveAll">Approve all</button></h2>
+      <p class="small muted rule">Rule: only sites inside the region · highest priority first · a truck is planned only if it arrives before backup power runs out (travel time + 15 min to connect).</p>
+      <table id="plan"></table>
+    </div>
+
+    <div class="card flush">
+      <h2>Trucks and generators</h2>
+      <table id="resources"></table>
+    </div>
+  </main>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/disaster.js"></script>
+</body>
+</html>

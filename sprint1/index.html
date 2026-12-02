@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LifeLine · Sprint 1</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+  <header id="header"></header>
+  <main>
+    <section class="hero">
+      <h1>LifeLine</h1>
+      <p class="lead">Unified Network Assurance and Disaster-Response Command Centre</p>
+      <p class="muted">CMTS · Network Operations &amp; Assurance · Groups 14 &amp; 15 · <b>Sprint 1</b></p>
+    </section>
+
+    <div class="grid cols-2 doors">
+      <a class="card door" href="login.html">
+        <h2>Staff and emergency login</h2>
+        <p class="muted">NOC Operator, Field Engineer or Emergency Organisation. Sign in with your ID only.</p>
+      </a>
+      <a class="card door" href="customer.html">
+        <h2>Customer: report a problem</h2>
+        <p class="muted">Report a mobile or Wifi problem without logging in, and track it with a reference code.</p>
+      </a>
+    </div>
+
+    <div class="grid cols-2">
+      <div class="card">
+        <h2>Demo IDs</h2>
+        <table id="ids"></table>
+      </div>
+      <div class="card">
+        <h2>The demo scenario</h2>
+        <p>A cyclone has just hit the south coast of Chennai. 9 sites are on backup power, TWR-01 is down, AGG-01 has a fiber cut, TWR-05's signal is falling and TWR-15 stopped reporting.</p>
+        <ol class="steps">
+          <li>Sign in as <b>NOC-1024</b> and look at the Dashboard.</li>
+          <li>Turn on <b>Disaster Mode</b> and approve the truck plan.</li>
+          <li>Flood the Velachery bridge and <b>re-route</b> TWR-12's users.</li>
+          <li>In a second window, a <b>customer</b> reports a problem.</li>
+          <li>An <b>engineer</b> claims and fixes a job; the NOC verifies and closes it.</li>
+          <li>A <b>hospital</b> raises an emergency; check <b>Reports</b>.</li>
+        </ol>
+        <p class="small muted">Everything runs in this browser. Changes are saved in localStorage, so open the second window in the <b>same browser</b>.</p>
+        <button class="btn" id="reset">Reset demo data</button>
+      </div>
+    </div>
+  </main>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>
