@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LifeLine Prototype User Guide</title>
+<style>
+  @page { size: A4; margin: 14mm 14mm 17mm; }
+  :root { --ink: #1b1b1f; --muted: #5f636a; --line: #d9d9de; --soft: #f3f3f6; --mk: #d6336c; --blue: #1a56db; --blue-bg: #eaf1fd; --orange: #c25400; --orange-bg: #fff3e8; --green: #2e7d32; --green-bg: #eaf5eb; --red: #c62828; --red-bg: #fdecec; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; font-size: 9.8pt; line-height: 1.45; color: var(--ink); background: #fff; }
+  h1 { font-size: 19pt; margin: 0 0 4mm; letter-spacing: -.01em; }
+  h2 { font-size: 13pt; margin: 6mm 0 2.5mm; break-after: avoid; }
+  h3 { font-size: 10.8pt; margin: 4.5mm 0 1.5mm; break-after: avoid; }
+  p { margin: 0 0 2.4mm; }
+  ul, ol { margin: 0 0 2.4mm; padding-left: 5.5mm; }
+  li { margin-bottom: .8mm; }
+  a { color: var(--blue); text-decoration: none; }
+  b, strong { font-weight: 650; }
+  .chapter { break-before: page; }
+  .num { color: var(--mk); margin-right: 2mm; }
+  .lead { font-size: 10.6pt; color: #333; }
+  .muted { color: var(--muted); }
+  .small { font-size: 8.6pt; }
+  .k { display: inline-block; border: 1px solid #b9b9c0; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font-size: 8.6pt; background: #fff; white-space: nowrap; }
+  .btnlike { display: inline-block; border: 1px solid #9a9aa2; border-radius: 5px; padding: 0 6px; font-size: 8.8pt; background: #fff; white-space: nowrap; font-weight: 600; }
+  .id { font-family: Consolas, monospace; font-size: 9pt; background: var(--soft); padding: 0 3px; border-radius: 3px; white-space: nowrap; }
+
+  /* tables */
+  table.t { width: 100%; border-collapse: collapse; margin: 1.5mm 0 3.5mm; font-size: 8.9pt; }
+  table.t th, table.t td { border: 1px solid var(--line); padding: 1.3mm 2mm; text-align: left; vertical-align: top; }
+  table.t th { background: var(--soft); font-weight: 650; }
+  table.t tr { break-inside: avoid; }
+  table.t td:first-child { font-weight: 600; }
+  table.t.plain td:first-child { font-weight: 400; }
+  table.t.tight { font-size: 8pt; line-height: 1.35; }
+  table.t.tight th, table.t.tight td { padding: .8mm 1.4mm; }
+
+  /* boxes */
+  .box { border-radius: 6px; padding: 2.6mm 3.4mm; margin: 2.5mm 0 3.5mm; break-inside: avoid; }
+  .tip { background: var(--blue-bg); border-left: 4px solid var(--blue); }
+  .warn { background: var(--orange-bg); border-left: 4px solid var(--orange); }
+  .good { background: var(--green-bg); border-left: 4px solid var(--green); }
+  .box b:first-child { display: block; margin-bottom: .6mm; }
+
+  /* status pills */
+  .st { display: inline-flex; align-items: center; gap: 4px; font-weight: 650; white-space: nowrap; }
+  .st::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .st.ok { color: var(--green); } .st.deg { color: var(--orange); } .st.down { color: var(--red); } .st.unk { color: #666; }
+  .st.unk::before { background: #fff; border: 1.5px dashed #777; }
+  .p1 { color: var(--red); font-weight: 650; } .p2 { color: var(--orange); font-weight: 650; } .p3 { color: #555; font-weight: 650; }
+
+  /* screenshots with numbered markers */
+  figure { margin: 2mm 0 3mm; break-inside: avoid; }
+  .shot { position: relative; line-height: 0; margin: 0 auto; max-width: 100%; }
+  .shot img { width: 100%; border: 1px solid #c9c9cf; border-radius: 4px; display: block; }
+  .mk-box { position: absolute; border: 1.6px solid var(--mk); border-radius: 3px; pointer-events: none; }
+  .mk { position: absolute; width: 17px; height: 17px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--mk); color: #fff; font-size: 9.5px; font-weight: 700; line-height: 17px; text-align: center; box-shadow: 0 0 0 1.6px #fff; font-family: Arial, sans-serif; }
+  figcaption { font-size: 8.4pt; color: var(--muted); margin-top: 1.2mm; line-height: 1.35; }
+  ol.legend { list-style: none; padding: 0; margin: 1mm 0 3mm; columns: 2; column-gap: 6mm; }
+  ol.legend li { break-inside: avoid; display: flex; gap: 2mm; margin-bottom: 1.4mm; }
+  ol.legend li i { flex: none; font-style: normal; width: 15px; height: 15px; border-radius: 50%; background: var(--mk); color: #fff; font-size: 8.4px; font-weight: 700; text-align: center; line-height: 15px; margin-top: 1px; }
+  ol.legend.one { columns: 1; }
+  .pageinfo { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3mm; margin: 0 0 3mm; }
+  .pageinfo div { background: var(--soft); border-radius: 5px; padding: 2mm 2.6mm; font-size: 8.8pt; }
+  .pageinfo div b { display: block; font-size: 7.8pt; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; font-weight: 650; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .side-fig { display: grid; grid-template-columns: 50mm 1fr; gap: 4mm; align-items: start; }
+
+  /* steps */
+  ol.steps { counter-reset: s; list-style: none; padding: 0; }
+  ol.steps > li { counter-increment: s; position: relative; padding-left: 8mm; margin-bottom: 1.8mm; break-inside: avoid; }
+  ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: .2mm; width: 5.2mm; height: 5.2mm; border-radius: 50%; background: var(--ink); color: #fff; font-size: 8pt; font-weight: 700; text-align: center; line-height: 5.2mm; }
+  .see { color: var(--muted); font-size: 8.8pt; }
+  .see::before { content: "→ You see: "; font-weight: 650; color: var(--green); }
+
+  /* cover */
+  .cover { height: 262mm; display: flex; flex-direction: column; overflow: hidden; }
+  .brand { display: flex; align-items: center; gap: 3mm; font-weight: 700; font-size: 15pt; }
+  .brand i { width: 9mm; height: 9mm; border: 2px solid var(--ink); border-radius: 50%; display: inline-block; position: relative; }
+  .brand i::after { content: ""; position: absolute; left: 50%; top: 22%; bottom: 22%; border-left: 2px solid var(--ink); }
+  .cover h1 { font-size: 30pt; margin: 22mm 0 3mm; line-height: 1.1; }
+  .cover .sub { font-size: 13pt; color: #444; margin-bottom: 9mm; }
+  .cover .meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin-bottom: 8mm; }
+  .cover .meta div { border-top: 2px solid var(--ink); padding-top: 1.5mm; font-size: 9pt; }
+  .cover .meta b { display: block; font-size: 7.8pt; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  .cover .pic { flex: 1; min-height: 0; display: flex; align-items: flex-end; justify-content: center; }
+  .cover .pic img { max-width: 100%; max-height: 118mm; border: 1px solid #ccc; border-radius: 5px; }
+
+  /* contents */
+  .toc { columns: 2; column-gap: 8mm; font-size: 9.6pt; }
+  .toc div { break-inside: avoid; margin-bottom: 2.6mm; }
+  .toc div b { display: block; margin-bottom: .6mm; }
+  .toc a { color: var(--ink); }
+  .toc .s { padding-left: 5mm; color: #333; font-size: 9pt; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<!-- ============================== COVER ============================== -->
+<section class="cover">
+  <div class="brand"><i></i>LifeLine</div>
+  <h1>Prototype user guide</h1>
+  <div class="sub">Every page, every button, what it does, where you see the result, and how to run the demo.</div>
+  <div class="meta">
+    <div><b>Project</b>LifeLine · Unified Network Assurance and Disaster-Response Command Centre</div>
+    <div><b>Unit and theme</b>CMTS · Network Operations &amp; Assurance · Groups 14 &amp; 15</div>
+    <div><b>Version</b>HTML / CSS / JS prototype · 2 December 2026</div>
+  </div>
+  <div class="box tip"><b>How to read this guide</b>Section 1 gets you started in five minutes. Section 2 explains the words and colours used on every screen. Section 3 lists every Demo controls button. Section 4 goes through the 13 pages one by one, with numbered screenshots. Section 5 is a "cause and effect" table, section 6 has step-by-step walkthroughs, section 7 lists the rules and numbers, and section 8 answers common problems.</div>
+  <div class="pic"><img src="img/dashboard.jpg" alt="Command Centre"></div>
+</section>
+
+<!-- ============================== CONTENTS ============================== -->
+<section class="chapter">
+  <h1>Contents</h1>
+  <div class="toc">
+    <div><b><a href="#s1">1 · Before you start</a></b><div class="s">1.1 What this prototype is<br>1.2 How to open it<br>1.3 One browser, many windows<br>1.4 Sign-in IDs<br>1.5 Parts shared by every staff screen</div></div>
+    <div><b><a href="#s2">2 · Reading the screens</a></b><div class="s">2.1 Sites and resources<br>2.2 Status colours<br>2.3 Map symbols<br>2.4 Priority score (P1, P2, P3)<br>2.5 Ticket types<br>2.6 Ticket life cycle and SLA<br>2.7 Alerts and pop-up notices</div></div>
+    <div><b><a href="#s3">3 · Demo controls (the simulator)</a></b></div>
+    <div><b><a href="#s4">4 · Page by page</a></b><div class="s">
+      <a href="#p-index">4.1 Start page</a><br><a href="#p-login">4.2 Sign in</a><br><a href="#p-dash">4.3 Command Centre</a><br><a href="#p-dis">4.4 Disaster Mode</a><br><a href="#p-towers">4.5 Tower Health</a><br><a href="#p-td">4.6 Tower detail</a><br><a href="#p-wifi">4.7 Wifi / Fiber Network</a><br><a href="#p-tickets">4.8 Tickets</a><br><a href="#p-ticket">4.9 Ticket detail</a><br><a href="#p-eng">4.10 Field engineer workspace</a><br><a href="#p-cust">4.11 Customer portal</a><br><a href="#p-emr">4.12 Emergency organisation</a><br><a href="#p-rep">4.13 Reports</a></div></div>
+    <div><b><a href="#s5">5 · Cause and effect: what changes where</a></b></div>
+    <div><b><a href="#s6">6 · How to do it: step-by-step walkthroughs</a></b><div class="s">6.1 The full demo (about 10 minutes)<br>6.2 Turn on Disaster Mode for a region<br>6.3 Approve, override and follow trucks<br>6.4 A truck cannot reach a site: re-route coverage<br>6.5 An engineer cannot reach the site<br>6.6 A customer reports a problem<br>6.7 Fix a fault end to end (and the fake-fix check)<br>6.8 A tower stops reporting: manual reading<br>6.9 Signal, load, latency and router faults<br>6.10 An emergency organisation raises an emergency<br>6.11 Wrap up: storm passes, reports</div></div>
+    <div><b><a href="#s7">7 · Rules and numbers</a></b></div>
+    <div><b><a href="#s8">8 · Problems and fixes (FAQ)</a></b></div>
+    <div><b><a href="#s9">9 · Prototype vs the final build</a></b></div>
+  </div>
+</section>
+
+<!-- ============================== 1 ============================== -->
+<section class="chapter" id="s1">
+  <h1><span class="num">1</span>Before you start</h1>
+
+  <h2>1.1 What this prototype is</h2>
+  <p>LifeLine is a command centre for a telecom network operations centre (NOC). It watches mobile towers and Wifi / fiber equipment, turns every fault into one ticket, ranks work by how many people (and which hospitals, police stations and relief camps) are affected, and in a disaster plans fuel trucks and generators around flooded roads.</p>
+  <p>This prototype is built with <b>HTML, CSS and JavaScript only</b>. There is <b>no server and no database</b>. A small simulator inside the browser plays the towers, fiber nodes, routers, trucks, engineers and customers. Everything you do is saved in the browser's own storage, so every window you open in the same browser shows the same live situation.</p>
+  <div class="box warn"><b>Everything is simulated</b>The city, towers, numbers and people are made up for the demo. Ticket numbers and times can differ from the screenshots in this guide, because they depend on what you click and when.</div>
+
+  <h2>1.2 How to open it</h2>
+  <ol class="steps">
+    <li>Open <span class="id">prototype/index.html</span> in Chrome or Edge (double-click it), or open your deployed link.</li>
+    <li>Click <b>Staff and emergency login</b> and type an ID from the table in 1.4, for example <span class="id">NOC-1024</span>. There is no password.</li>
+    <li>Open <b>Demo controls</b> (bottom-right corner) to make things happen: a cyclone, a fiber cut, a flood.</li>
+    <li>Set the clock (top of the screen) to <b>×30</b> while you demo, and <b>Pause</b> while you talk.</li>
+  </ol>
+
+  <h2>1.3 One browser, many windows</h2>
+  <p>The NOC, the engineer, the customer and the emergency organisation each need their own window. Because there is no server, the windows share data <b>only inside one browser on one laptop</b>.</p>
+  <table class="t">
+    <tr><th style="width:55%">Where the second window is open</th><th>Does the NOC see what happens there?</th></tr>
+    <tr><td class="plain" style="font-weight:400">Another normal window or tab of the <b>same browser</b> on the same laptop</td><td><span class="st ok">Yes, within about a second</span></td></tr>
+    <tr><td style="font-weight:400">A phone, another laptop, or a different browser (Edge vs Chrome)</td><td><span class="st down">No, never</span></td></tr>
+    <tr><td style="font-weight:400">An incognito / private window</td><td><span class="st down">No</span> (it has its own separate storage)</td></tr>
+  </table>
+  <div class="box tip"><b>Best demo layout</b>Put two windows side by side on one laptop. Left: the NOC (signed in as <span class="id">NOC-1024</span>). Right: the customer portal, the engineer or the emergency organisation. Demo controls → <b>Open customer portal (new window)</b> and <b>Open engineer login (new window)</b> open the right-hand window for you. Sign-in is per window, so each window can be a different person.</div>
+
+  <h2>1.4 Sign-in IDs</h2>
+  <p>Sign-in is by <b>ID only</b>. The ID decides the role and which screens open. Unknown IDs are refused. Customers do not sign in at all.</p>
+  <table class="t">
+    <tr><th>ID</th><th>Role</th><th>Who</th><th>Opens</th></tr>
+    <tr><td>NOC-1024, NOC-1025</td><td>NOC Operator</td><td>Network operations centre staff</td><td>Command Centre and all NOC pages</td></tr>
+    <tr><td>FE-2031</td><td>Field Engineer</td><td>Engineer A · skill: Fiber</td><td>My jobs (engineer workspace)</td></tr>
+    <tr><td>FE-2032</td><td>Field Engineer</td><td>Engineer B · skill: Power</td><td>My jobs</td></tr>
+    <tr><td>FE-2033</td><td>Field Engineer</td><td>Engineer C · skills: Power, RF</td><td>My jobs</td></tr>
+    <tr><td>FE-2034</td><td>Field Engineer</td><td>Engineer D · skill: Fiber</td><td>My jobs</td></tr>
+    <tr><td>FE-2035</td><td>Field Engineer</td><td>Engineer E · skills: Power, RF</td><td>My jobs</td></tr>
+    <tr><td>HOSP-ADY-01</td><td>Emergency Organisation</td><td>Hospital, Adyar</td><td>Facility page</td></tr>
+    <tr><td>POL-BSN-01</td><td>Emergency Organisation</td><td>Police station, Besant Nagar</td><td>Facility page</td></tr>
+    <tr><td>CAMP-GDY-01</td><td>Emergency Organisation</td><td>Relief camp, Guindy</td><td>Facility page</td></tr>
+    <tr><td>(none)</td><td>Customer</td><td>Anyone</td><td>Customer portal, no login</td></tr>
+  </table>
+  <p class="small muted">Skills matter: a Fiber job (fiber cut, latency, router) can only be taken by Engineer A or D; an RF job (signal) by Engineer C or E; a Power job by Engineer B, C or E.</p>
+
+  <h2>1.5 Parts shared by every staff screen</h2>
+  <table class="t">
+    <tr><th style="width:24%">Part</th><th style="width:22%">Where</th><th>What it does</th></tr>
+    <tr><td>Menu</td><td>Left side (NOC pages)</td><td>Command Centre, Disaster Mode, Tower Health, Wifi / Fiber Network, Tickets, Reports. Your name, ID and <span class="btnlike">Sign out</span> are at the bottom.</td></tr>
+    <tr><td>Simulation clock</td><td>Top right</td><td>Shows simulated time, e.g. <i>Sim 00:25</i> (after 24 hours it shows <i>Day 2</i>). <span class="btnlike">Pause</span> stops time. <span class="btnlike">×30</span>: 1 simulated minute every 2 seconds. <span class="btnlike">×120</span>: 2 simulated minutes every second. Batteries drain, trucks drive and repairs verify according to this clock.</td></tr>
+    <tr><td>Disaster Mode chip</td><td>Top right (NOC pages)</td><td>Shows <i>Disaster Mode: off</i> or <i>ON · region name</i> in red. Click it to open the Disaster Mode page.</td></tr>
+    <tr><td>Demo controls</td><td>Bottom right</td><td>The simulator panel (section 3). Click the bar to open. It closes with <span class="btnlike">Close ✕</span>, the <span class="k">Esc</span> key, a click outside, or by itself after you press a step.</td></tr>
+    <tr><td>Messages (toasts)</td><td>Bottom centre</td><td>A short black message confirms what you just did, e.g. "Dispatch approved for TWR-07".</td></tr>
+    <tr><td>Pop-up notices</td><td>Bottom centre, NOC pages</td><td>When a <b>customer</b>, an <b>emergency organisation</b> or an <b>engineer</b> sends something from another window, the NOC gets a 6-second notice and the <i>Command Centre</i> menu item glows orange.</td></tr>
+  </table>
+</section>
+
+<!-- ============================== 2 ============================== -->
+<section class="chapter" id="s2">
+  <h1><span class="num">2</span>Reading the screens</h1>
+
+  <h2>2.1 Sites and resources</h2>
+  <table class="t">
+    <tr><th style="width:24%">Thing</th><th style="width:18%">Example</th><th>What it is</th></tr>
+    <tr><td>Mobile tower</td><td>TWR-07 Adyar</td><td>11 towers. Each serves a number of subscribers, has a battery, may have a diesel generator, and covers a circle of the city. Some serve a hospital, police station or relief camp.</td></tr>
+    <tr><td>Fiber node (aggregation node)</td><td>AGG-01</td><td>4 nodes. Each one connects 50 Wifi / broadband routers to the core network.</td></tr>
+    <tr><td>Router</td><td>RTR-0412</td><td>A customer's Wifi router (200 in total). Identified by router ID or account number, e.g. ACC-20901107.</td></tr>
+    <tr><td>Critical facility</td><td>H1 Hospital, Adyar</td><td>3 hospitals (H), 2 police stations (P), 2 relief camps (R). The towers and nodes that serve them get a higher priority.</td></tr>
+    <tr><td>Fuel truck + genset</td><td>Truck 1 to 4 (T1 to T4)</td><td>Drives to a site on backup power and connects fuel and a generator (about 25 more hours of power). Speed 25 km/h.</td></tr>
+    <tr><td>Portable generator</td><td>Generator 1, 2 (G1, G2)</td><td>Same job as a truck, a little slower (20 km/h).</td></tr>
+    <tr><td>Field engineer</td><td>Engineer A to E</td><td>Repairs faults on site. Each has skills (Power, RF, Fiber) and can hold one job at a time.</td></tr>
+  </table>
+
+  <h2>2.2 Status colours</h2>
+  <table class="t">
+    <tr><th style="width:17%">Status</th><th>Meaning for a tower</th><th>Meaning for a fiber node</th></tr>
+    <tr><td><span class="st ok">Healthy</span></td><td>On grid power, signal −100 dBm or better, load 90% or less.</td><td>Uplink up, on grid power, latency 150 ms or less.</td></tr>
+    <tr><td><span class="st deg">Degraded</span></td><td>Still working but at risk: on battery or generator, <b>low signal</b> (below −100 dBm), or <b>congested</b> (load above 90%). The reason is shown under the status.</td><td>On backup power, or <b>high latency</b> (above 150 ms).</td></tr>
+    <tr><td><span class="st down">Down</span></td><td>Not working: backup power ran out, or <b>no usable signal</b> (below −110 dBm).</td><td>Uplink cut (fiber cut) or backup power ran out.</td></tr>
+    <tr><td><span class="st unk">Unknown</span></td><td>The tower stopped sending heartbeats. LifeLine shows <b>estimates</b>, marked "~" and "Estimated".</td><td>(Routers behind a Down node are Unknown, because LifeLine cannot see past a failed node.)</td></tr>
+  </table>
+  <p class="small">Router statuses: <span class="st ok">Online</span> · <span class="st deg">Weak signal</span> (optical power below −27 dBm) · <span class="st down">Offline</span> · <span class="st unk">Unknown</span> (its node is down).</p>
+
+  <h2>2.3 Map symbols</h2>
+  <table class="t plain">
+    <tr><th style="width:36%">Symbol</th><th>Meaning</th></tr>
+    <tr><td>▲ triangle</td><td>Tower, coloured by status. "↓" after the name means its signal is falling.</td></tr>
+    <tr><td>■ square</td><td>Fiber node, coloured by status.</td></tr>
+    <tr><td>Ⓗ Ⓟ Ⓡ circles</td><td>Hospital, police station, relief camp.</td></tr>
+    <tr><td>Black label T1 to T4, G1, G2</td><td>Truck or generator that is busy (driving or connected). Grey label = free, waiting at its depot.</td></tr>
+    <tr><td>Dotted black line</td><td>The road route a truck is driving.</td></tr>
+    <tr><td>Thick blue dashed road, "Flooded"</td><td>A blocked road. Routes avoid it.</td></tr>
+    <tr><td>Black dashed line between towers</td><td>Coverage re-route in use (users moved to the neighbour tower).</td></tr>
+    <tr><td>Grey dotted line between towers</td><td>Re-route <b>suggested</b>, waiting for the NOC.</td></tr>
+    <tr><td>Small grey circle ○</td><td>A customer report (shown at its rounded ~500 m location).</td></tr>
+    <tr><td>Red dashed box</td><td>The active disaster region.</td></tr>
+    <tr><td>Orange dashed box</td><td>The region LifeLine suggests.</td></tr>
+    <tr><td>Blue dashed box</td><td>A region you are choosing on the Disaster Mode page (not active yet).</td></tr>
+  </table>
+  <p class="small muted">Click a tower on any NOC map to open its Tower detail page; click a fiber node to open it on the Wifi / Fiber page. Customers and emergency organisations see a public map without trucks.</p>
+
+  <h2>2.4 Priority score (P1, P2, P3)</h2>
+  <p>Every site with a problem gets a score from 0 to 100. Higher score = fix first. The score is always explained on the page ("Why P1"), line by line.</p>
+  <table class="t">
+    <tr><th style="width:30%">Part of the score</th><th style="width:16%">Points</th><th>How it is counted</th></tr>
+    <tr><td>Critical sites served</td><td>up to 40</td><td>Hospital 25, relief camp 20, police station 15 (added, capped at 40).</td></tr>
+    <tr><td>People affected</td><td>up to 25</td><td>25 × subscribers ÷ 5,000 (a fiber node counts 50 customers).</td></tr>
+    <tr><td>Urgency</td><td>up to 20</td><td>Down or Unknown: 20. On backup: under 45 min left 20, under 2 hours 12, otherwise 5. Signal below −110 dBm: 20, below −100: 8. Other degraded (congestion, latency): 8.</td></tr>
+    <tr><td>Outage duration</td><td>up to 10</td><td>1 point for every 6 minutes down.</td></tr>
+    <tr><td>No neighbour covering</td><td>5</td><td>No healthy neighbour tower covers the area.</td></tr>
+    <tr><td>Emergency report</td><td>10</td><td>An emergency organisation reported a problem at this site.</td></tr>
+  </table>
+  <p><span class="p1">P1</span> = 60 or more · <span class="p2">P2</span> = 30 to 59 · <span class="p3">P3</span> = under 30. An emergency report ticket always shows 100 / P1. <b>Escalate</b> raises a ticket one level (P3 → P2 → P1).</p>
+
+  <h2>2.5 Ticket types</h2>
+  <p>LifeLine opens <b>one ticket per fault</b>, never one per alarm, and groups customer reports under it.</p>
+  <table class="t">
+    <tr><th style="width:15%">Type</th><th style="width:28%">Opened when</th><th style="width:13%">Skill</th><th>Closes when</th></tr>
+    <tr><td>Power</td><td>A site loses grid power</td><td>Power</td><td>Grid returns (closes by itself), or a power repair is verified</td></tr>
+    <tr><td>Uplink</td><td>Fiber cut on a node (50 routers become Unknown)</td><td>Fiber</td><td>Engineer splices the fiber and it stays healthy for 10 min</td></tr>
+    <tr><td>Heartbeat</td><td>A tower stops reporting</td><td>RF or Power</td><td>The tower reports again after a repair</td></tr>
+    <tr><td>Signal</td><td>Tower signal below −100 dBm</td><td>RF</td><td>Antenna fixed and signal −100 dBm or better for 10 min</td></tr>
+    <tr><td>Latency</td><td>Node latency above 150 ms</td><td>Fiber</td><td>Latency back to normal for 10 min</td></tr>
+    <tr><td>Router</td><td>One router offline while its node is fine</td><td>Fiber</td><td>Router back online for 10 min</td></tr>
+    <tr><td>Weak</td><td>Router optical power below −27 dBm</td><td>Fiber</td><td>Signal fixed for 10 min</td></tr>
+    <tr><td>Site unreachable</td><td>An engineer presses <i>Can't reach site</i> (child of the job's ticket)</td><td>NOC</td><td>Its parent closes, or the NOC presses Mark resolved</td></tr>
+    <tr><td>Customer</td><td>A customer reports a problem and no known fault explains it (one per tower or router)</td><td>NOC</td><td>The NOC checks and presses Mark resolved</td></tr>
+    <tr><td>Emergency</td><td>An emergency organisation presses its emergency button (child of the site's fault ticket)</td><td>NOC</td><td>Its parent closes, or the NOC presses Mark resolved</td></tr>
+  </table>
+
+  <h2>2.6 Ticket life cycle and SLA</h2>
+  <p><b>Open</b> → <b>Assigned</b> (NOC assigns, or an engineer claims) → <b>In progress</b> (engineer pressed <i>Reached site</i>) → <b>Verifying</b> (someone pressed <i>Mark resolved</i>; LifeLine watches the equipment for 10 simulated minutes) → <b>Closed</b>. If the fault is still there during verification, the ticket becomes <b>Reopened</b> and an alert is raised. When a ticket closes, its child tickets close too and its grouped customer reports are marked Resolved.</p>
+  <p><b>SLA</b> (time allowed to fix): <span class="p1">P1</span> 4 hours · <span class="p2">P2</span> 8 hours · <span class="p3">P3</span> 24 hours, counted from when the ticket was opened. With less than a quarter of the time left, the ticket list shows it in orange as "escalated"; after that it shows "Breached".</p>
+
+  <h2>2.7 Alerts and pop-up notices</h2>
+  <p>Alerts appear in <b>Live alerts</b> on the Command Centre, newest first, with a level: <span class="p1">Critical</span> (act now), <span class="p2">Warning</span> (watch), <b style="color:#6d28d9">Info</b> (for the record). Underlined alerts are links: click to open the tower, ticket or page they are about. Reports sent by people (customers, emergency organisations, engineers) also pop up as a notice on every NOC page.</p>
+</section>
+
+<!-- ============================== 3 ============================== -->
+<section class="chapter" id="s3">
+  <h1><span class="num">3</span>Demo controls (the simulator)</h1>
+  <p>Demo controls play "the real world": weather, broken equipment, crowds. In the final product these events would come from real network equipment. Every NOC, engineer and emergency page has the panel in the bottom-right corner. The NOC's own decisions (turn on Disaster Mode, approve trucks, re-route) are also on the normal pages; the panel just has shortcuts for a fast demo.</p>
+  <div class="side-fig">
+    <figure><div class="shot"><img src="img/panel.jpg" alt="Demo controls panel"></div><figcaption>Demo controls, opened. Press the bar or "Close ✕" to close.</figcaption></figure>
+    <div>
+      <table class="t tight">
+        <tr><th style="width:32%">Button</th><th>What happens</th><th style="width:24%">Where to look</th></tr>
+        <tr><td>Reset: calm city</td><td>Asks to confirm, then starts over: all sites on grid power, no tickets, Disaster Mode off, clock 00:00.</td><td>Everywhere</td></tr>
+        <tr><td>1 · Cyclone hits (grid fails)</td><td>9 sites on the south coast lose grid power (7 towers, AGG-01, AGG-03) and run on battery / generator. One Power ticket each. LifeLine suggests a disaster region. Disaster Mode stays <b>off</b>.</td><td>Command Centre banner and map; Disaster Mode page</td></tr>
+        <tr><td>2 · NOC: Disaster Mode on suggested region</td><td>Same as accepting the suggestion on the Disaster Mode page. A dispatch plan is built.</td><td>Disaster Mode page</td></tr>
+        <tr><td>3 · NOC: approve the dispatch plan</td><td>Approves every planned truck / generator (same as <i>Approve all</i>). They start driving.</td><td>Maps, Resources table</td></tr>
+        <tr><td>4 · Fiber cut on AGG-01</td><td>AGG-01 goes Down, its 50 routers become Unknown, one Uplink ticket opens, customer reports group under it.</td><td>Wifi / Fiber page, Tickets</td></tr>
+        <tr><td>5 · Flood Velachery bridge</td><td>Bridge blocked. Trucks re-route; the truck going to TWR-12 is cancelled (no road); TWR-12 shows "Cannot save → re-route".</td><td>Disaster Mode; Command Centre decision box</td></tr>
+        <tr><td>6 · TWR-15 stops reporting</td><td>TWR-15 becomes Unknown; values become estimates; Heartbeat ticket.</td><td>Tower Health, Tower detail</td></tr>
+        <tr><td>TWR-05 signal degrading</td><td>Signal falls 8 dB every 10 min: early warning → Degraded below −100 → Down below −110 with a re-route suggestion to TWR-02.</td><td>Tower detail TWR-05, alerts</td></tr>
+        <tr><td>TWR-04 overloaded (crowd)</td><td>+1,800 users near TWR-04; load above 90% → "Congested"; no longer offered as a re-route backup.</td><td>Tower Health (Load)</td></tr>
+        <tr><td>AGG-02 high latency</td><td>Latency 180 ms → Degraded, Latency ticket (Fiber).</td><td>Wifi / Fiber page</td></tr>
+        <tr><td>RTR-0207 weak optical signal</td><td>Router at −28.4 dBm → "Weak signal", Weak ticket.</td><td>Wifi / Fiber AGG-02</td></tr>
+        <tr><td>RTR-0412 offline</td><td>One customer router offline → Router ticket.</td><td>Wifi / Fiber AGG-04</td></tr>
+        <tr><td>Next repair is a fake fix</td><td>The next <i>Mark resolved</i> does not really fix anything, so verification fails and the ticket reopens. Press again to cancel.</td><td>Ticket detail</td></tr>
+        <tr><td>Storm passes: grid restored</td><td>Grid power returns everywhere; Power tickets close; trucks go home; re-routes are rolled back. Disaster Mode stays on until the NOC turns it off.</td><td>Everywhere</td></tr>
+        <tr><td>Open customer portal / engineer login (new window)</td><td>Opens a second window in the same browser (the engineer login has FE-2035 filled in; change it if the job needs another skill).</td><td>New window</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 4 ============================== -->
+<section class="chapter" id="s4">
+  <h1><span class="num">4</span>Page by page</h1>
+  <p>Each page below has: who uses it, how to get there, a screenshot with numbered parts, and a table of everything you can do on it. Pink numbers on the screenshots match the numbered list under them.</p>
+
+  <h2 id="p-index">4.1 Start page <span class="muted small">index.html</span></h2>
+  <div class="pageinfo"><div><b>Who</b>Anyone (the presenter)</div><div><b>Open it</b>Double-click index.html, or your deployed link</div><div><b>Purpose</b>Entry point, demo IDs, reset</div></div>
+  <figure data-shot="index"><div class="shot"><img src="img/index.jpg" alt="Start page"></div></figure>
+  <ol class="legend">
+    <li><i>1</i><span><b>Staff and emergency login</b>: opens the sign-in page.</span></li>
+    <li><i>2</i><span><b>Customer portal</b>: report a problem without logging in.</span></li>
+    <li><i>3</i><span><b>Demo IDs</b>: every ID you can sign in with, its role and account.</span></li>
+    <li><i>4</i><span><b>Suggested demo</b>: the short demo story, in order.</span></li>
+    <li><i>5</i><span><b>Reset demo</b>: back to a calm city (asks first). The line before it shows the current sim time, Disaster Mode and open tickets.</span></li>
+  </ol>
+
+  <h2 id="p-login" class="chapter">4.2 Sign in <span class="muted small">login.html</span></h2>
+  <div class="pageinfo"><div><b>Who</b>NOC operators, field engineers, emergency organisations</div><div><b>Open it</b>Start page → Staff and emergency login</div><div><b>Purpose</b>ID-only sign-in; the ID decides the role</div></div>
+  <figure data-shot="login"><div class="shot"><img src="img/login.jpg" alt="Sign in"></div></figure>
+  <ol class="legend">
+    <li><i>1</i><span><b>ID box</b>: type your ID (capitals not needed).</span></li>
+    <li><i>2</i><span><b>Sign in</b>: or press <span class="k">Enter</span>. NOC → Command Centre, engineer → My jobs, emergency organisation → Facility page.</span></li>
+    <li><i>3</i><span><b>ID mapping table</b>: click a row to fill the ID box.</span></li>
+    <li><i>4</i><span><b>Note</b>: why there is no password in the demo (a real rollout adds single sign-on).</span></li>
+    <li><i>5</i><span><b>Report a problem</b>: link for customers (no login).</span></li>
+  </ol>
+  <table class="t">
+    <tr><th style="width:30%">If you…</th><th>What happens</th></tr>
+    <tr><td>Type an unknown ID</td><td>"Unknown ID" message; nothing opens.</td></tr>
+    <tr><td>Open a page your role cannot use</td><td>You are sent back to sign in (e.g. an engineer opening the Command Centre).</td></tr>
+    <tr><td>Click Sign out (any page)</td><td>You go back to sign in. Sign-in is per window, so other windows stay signed in.</td></tr>
+  </table>
+</section>
+
+<section class="chapter">
+  <h2 id="p-dash" style="margin-top:0">4.3 Command Centre <span class="muted small">dashboard.html</span></h2>
+  <div class="pageinfo"><div><b>Who</b>NOC operator</div><div><b>Open it</b>Sign in as NOC-1024 (it opens first)</div><div><b>Purpose</b>The whole situation on one screen, and what needs a decision</div></div>
+  <figure data-shot="dashboard" data-mh="138"><div class="shot"><img src="img/dashboard.jpg" alt="Command Centre"></div><figcaption>Shown during the cyclone: fiber cut on AGG-01, Velachery bridge flooded, TWR-15 silent, and one customer and one emergency report.</figcaption></figure>
+</section>
+<section>
+  <ol class="legend">
+    <li><i>1</i><span><b>Menu</b>: the six NOC pages.</span></li>
+    <li><i>2</i><span><b>Clock</b>: Pause, ×30, ×120.</span></li>
+    <li><i>3</i><span><b>Disaster Mode chip</b>: off, or ON with the region name; click to open Disaster Mode.</span></li>
+    <li><i>4</i><span><b>Banner</b>: Disaster Mode state. An orange second banner appears when LifeLine suggests a disaster region.</span></li>
+    <li><i>5</i><span><b>KPI tiles</b>: Towers down (Down + Unknown), On backup power, Signal / load issues (degraded while on grid), Fiber nodes down, Routers unknown, Open tickets, Customers impacted (subscribers of down towers minus those re-routed, + 50 per down node, + offline routers).</span></li>
+    <li><i>6</i><span><b>Network map</b>: live city map (symbols in 2.3). Click a tower or node to open it.</span></li>
+    <li><i>7</i><span><b>Waiting for your decision</b>: one line per thing only the NOC can decide, each with a one-click link (see the table below).</span></li>
+    <li><i>8</i><span><b>Recovery priority queue</b>: open fault tickets, highest score first. Click one to open the ticket. Badges: orange <i>Re-route suggested → …</i> (opens the tower's re-route panel), green <i>Re-routed · 94%</i>, grey <i>no healthy neighbour in range</i>.</span></li>
+    <li><i>9</i><span><b>Live alerts</b>: newest first, with level. Underlined lines are links.</span></li>
+    <li><i>10</i><span><b>Field engineers and resources</b>: each engineer (Available / Assigned / On site) and each truck or generator (Free / En route with ETA / Connected).</span></li>
+    <li><i>11</i><span><b>Demo controls</b>: the simulator (section 3).</span></li>
+    <li><i>12</i><span><b>You</b>: signed-in name and ID, and Sign out.</span></li>
+  </ol>
+  <h3>"Waiting for your decision": what each line means</h3>
+  <table class="t">
+    <tr><th style="width:30%">Line</th><th>Why it is there</th><th style="width:28%">Click goes to</th></tr>
+    <tr><td>Re-route TWR-12 → TWR-04, TWR-09</td><td>A tower is down, unknown, or cannot be saved in time, and healthy neighbours can take its users.</td><td>Tower detail, re-route panel</td></tr>
+    <tr><td>Engineer cannot reach TWR-12</td><td>An engineer pressed <i>Can't reach site</i>.</td><td>The "Site unreachable" ticket</td></tr>
+    <tr><td>Customer report · no fault detected</td><td>A customer reported a problem that no known fault explains.</td><td>The customer ticket</td></tr>
+    <tr><td>N dispatch tasks wait for approval</td><td>The dispatch plan has trucks ready to send.</td><td>Disaster Mode page</td></tr>
+    <tr><td>Disaster region suggested</td><td>5 or more sites lost grid power within 15 minutes.</td><td>Disaster Mode page</td></tr>
+  </table>
+</section>
+
+<section class="chapter">
+  <h2 id="p-dis" style="margin-top:0">4.4 Disaster Mode <span class="muted small">disaster.html</span></h2>
+  <div class="pageinfo"><div><b>Who</b>NOC operator</div><div><b>Open it</b>Menu → Disaster Mode, or the red/grey chip at the top</div><div><b>Purpose</b>Choose the disaster region, flood roads, plan and approve trucks</div></div>
+  <p>The cyclone (simulated) cuts power; <b>the NOC decides</b> whether to turn on Disaster Mode and for which area. Only sites <b>inside the region</b> get dispatch planning and automatic escalation.</p>
+  <h3>Part 1 · Choosing the region</h3>
+  <figure data-shot="disaster1"><div class="shot"><img src="img/disaster1.jpg" alt="Disaster Mode: choosing a region"></div><figcaption>After the cyclone, before Disaster Mode. The NOC picked "Velachery – Adyar" (blue); LifeLine's suggestion is in orange.</figcaption></figure>
+  <ol class="legend">
+    <li><i>1</i><span><b>Disaster Mode bar</b>: off (how many sites lost grid power), or ON with region, start time, sites and hospitals inside, and <span class="btnlike">Turn off Disaster Mode</span>.</span></li>
+    <li><i>2</i><span><b>LifeLine suggestion</b>: appears when 5+ sites lose grid power within 15 min. <span class="btnlike">Turn on Disaster Mode for it</span> (or <i>Widen to the suggested region</i> when already on) and <span class="btnlike">Dismiss</span>.</span></li>
+    <li><i>3</i><span><b>Ready-made area</b>: Chennai South (coast), Velachery – Adyar, Guindy – Saidapet, Whole city.</span></li>
+    <li><i>4</i><span><b>Draw on map</b>: press, then drag a box on the map.</span></li>
+    <li><i>5</i><span><b>Use LifeLine suggestion</b>: selects the orange region.</span></li>
+    <li><i>6</i><span><b>Selected region</b>: name, sites and hospitals inside, how many on backup; <span class="btnlike">Cancel</span> clears it.</span></li>
+    <li><i>7</i><span><b>Turn on Disaster Mode</b> (or <i>Apply new region</i> when already on).</span></li>
+    <li><i>8</i><span><b>Map</b>: red = active region, blue = your selection, orange = suggestion.</span></li>
+  </ol>
+</section>
+<section class="chapter">
+  <h3 style="margin-top:0">Part 2 · Roads, resources and the dispatch plan</h3>
+  <figure data-shot="disaster2" data-mh="140"><div class="shot"><img src="img/disaster2.jpg" alt="Disaster Mode: dispatch plan"></div><figcaption>Disaster Mode on, trucks approved, Velachery bridge flooded.</figcaption></figure>
+  <ol class="legend">
+    <li><i>1</i><span><b>Disaster Mode bar</b> (ON).</span></li>
+    <li><i>2</i><span><b>Map with roads</b>: click any road to mark it flooded; click again to clear.</span></li>
+    <li><i>3</i><span><b>Flooded roads</b>, each with <span class="btnlike">Clear</span>.</span></li>
+    <li><i>4</i><span><b>Resources</b>: 4 trucks, 2 generators: Free / En route (ETA) / Connected.</span></li>
+    <li><i>5</i><span><b>Dispatch plan</b>: one row per site that needs power, highest score first.</span></li>
+    <li><i>6</i><span><b>Resource choice</b>: change the truck LifeLine picked (override), or <i>Auto</i>.</span></li>
+    <li><i>7</i><span><b>Approve</b>: sends that truck now.</span></li>
+    <li><i>8</i><span><b>Cannot save</b>: no truck can arrive in time, or no open road. <i>Re-route</i> opens the tower's re-route panel.</span></li>
+    <li><i>9</i><span><b>Approve all</b>: sends every planned row.</span></li>
+  </ol>
+  <table class="t">
+    <tr><th style="width:18%">Plan row</th><th>Meaning</th></tr>
+    <tr><td>Planned</td><td>A free truck can arrive before backup runs out (travel + 15 min). Waiting for your <i>Approve</i>.</td></tr>
+    <tr><td>Queued</td><td>All trucks are busy; it gets the next free one.</td></tr>
+    <tr><td>Cannot save</td><td>No truck can arrive in time, or the site is cut off by flooded roads. The reason says which neighbours can take over (re-route).</td></tr>
+    <tr><td>En route / Connected</td><td>An approved truck is driving (ETA) or has arrived (adds 100 L fuel and a generator, about 25 more hours).</td></tr>
+  </table>
+  <p class="small">An orange line under the plan lists sites on backup power that are <b>outside</b> your region: widen the region to plan for them.</p>
+</section>
+
+<section class="chapter">
+  <h2 id="p-towers" style="margin-top:0">4.5 Tower Health <span class="muted small">towers.html</span></h2>
+  <div class="pageinfo"><div><b>Who</b>NOC operator</div><div><b>Open it</b>Menu → Tower Health</div><div><b>Purpose</b>Every tower in one table: power, backup time, signal, load, heartbeat, priority</div></div>
+  <figure data-shot="towers" data-mh="112"><div class="shot"><img src="img/towers.jpg" alt="Tower Health"></div></figure>
+  <ol class="legend">
+    <li><i>1</i><span><b>Status filter chips</b> with counts: All, Down, Unknown, Degraded, Healthy, On backup.</span></li>
+    <li><i>2</i><span><b>Region</b>: inside or outside the disaster region.</span></li>
+    <li><i>3</i><span><b>Power source</b>: Grid, Generator, Battery, None.</span></li>
+    <li><i>4</i><span><b>Search</b> by tower ID or area.</span></li>
+    <li><i>5</i><span><b>Export CSV</b>: downloads the table (with signal, load and reason).</span></li>
+    <li><i>6</i><span><b>Table</b>: problem towers first, by score. Click a row to open the tower.</span></li>
+  </ol>
+  <table class="t">
+    <tr><th style="width:20%">Column</th><th>How to read it</th></tr>
+    <tr><td>Status</td><td>Colour plus the reason under it (On battery, Low signal, Congested…). "Estimated" = the tower stopped reporting.</td></tr>
+    <tr><td>Battery / Fuel</td><td>Battery % of the charge it had when the power cut started; fuel in litres ("No DG" = no diesel generator). "~" = estimate.</td></tr>
+    <tr><td>Time left</td><td>How long backup power lasts. Red under 45 min.</td></tr>
+    <tr><td>Signal</td><td>dBm. Orange below −100, red below −110. "↓" = falling.</td></tr>
+    <tr><td>Load</td><td>Users ÷ capacity. Orange above 90%. "↑ re-route" = users moved in from a neighbour; "crowd" = extra crowd.</td></tr>
+    <tr><td>Heartbeat</td><td>"Live", or how long ago it stopped / went down.</td></tr>
+    <tr><td>Priority</td><td>Score · P1/P2/P3 (only for towers with a problem).</td></tr>
+  </table>
+</section>
+
+<section class="chapter">
+  <h2 id="p-td" style="margin-top:0">4.6 Tower detail <span class="muted small">tower-detail.html?id=TWR-12</span></h2>
+  <div class="pageinfo"><div><b>Who</b>NOC operator</div><div><b>Open it</b>Click a tower on any map, table, alert or queue badge</div><div><b>Purpose</b>One tower: why it is ranked, re-route its users, its truck and tickets</div></div>
+  <figure data-shot="tower12"><div class="shot"><img src="img/tower12.jpg" alt="Tower detail TWR-12"></div><figcaption>TWR-12 after the bridge flooded: the truck cannot reach it, so LifeLine suggests moving its users to TWR-04 and TWR-09.</figcaption></figure>
+  <ol class="legend">
+    <li><i>1</i><span><b>Tower picker</b>: jump to another tower.</span></li>
+    <li><i>2</i><span><b>Header</b>: status, reasons, "Cannot reach" / "Cannot save in time", "Re-routed", priority.</span></li>
+    <li><i>3</i><span><b>Tiles</b>: power source, time left, signal (with trend), load, subscribers, generator fuel.</span></li>
+    <li><i>4</i><span><b>Health history</b>: last 2 hours. Black = battery %, blue = signal, dotted lines at −100 and −110 dBm, red line = when grid power went off.</span></li>
+    <li><i>5</i><span><b>Why P1 / P2</b>: the score, line by line.</span></li>
+    <li><i>6</i><span><b>Coverage re-routing</b>: neighbours that can take the users (tick / untick), estimated % of users kept connected, <span class="btnlike">Re-route coverage</span>, later <span class="btnlike">Roll back re-route</span>. Orange "Suggested" when the tower is down, unknown or cannot be saved.</span></li>
+    <li><i>7</i><span><b>Dispatch</b>: the truck for this tower (planned, en route, connected) with a link to the plan.</span></li>
+    <li><i>8</i><span><b>Linked tickets</b> for this tower, plus how many customer reports are grouped.</span></li>
+  </ol>
+</section>
+<section class="chapter">
+  <h3 style="margin-top:0">Signal and load on the tower page</h3>
+  <figure data-shot="tower05"><div class="shot"><img src="img/tower05.jpg" alt="Tower detail TWR-05 signal"></div><figcaption>TWR-05, 30 minutes after "signal degrading" started: −104 dBm, Degraded, an RF ticket is open.</figcaption></figure>
+  <ol class="legend">
+    <li><i>1</i><span><b>Header</b>: Degraded, reason "Low signal", priority.</span></li>
+    <li><i>2</i><span><b>Signal</b>: now, how fast it falls, and when it will cross −100 / −110 dBm.</span></li>
+    <li><i>3</i><span><b>Load</b>: % of capacity and users (limit 90%).</span></li>
+    <li><i>4</i><span><b>History</b>: the blue signal line dropping towards the dotted limits.</span></li>
+    <li><i>5</i><span><b>Re-routing</b>: "not needed now" while the tower is still on air; it turns orange "Suggested" when the tower goes Down.</span></li>
+  </ol>
+  <div class="box tip"><b>Neighbour eligibility</b>A neighbour is offered only if it is <b>Healthy</b> (on grid, good signal, not congested) and its coverage reaches this tower. It is filled at most to <b>90%</b> of its capacity, so re-routing never makes it congested. A neighbour that is not eligible shows why, e.g. "on battery" or "no spare capacity".</div>
+  <div class="box warn"><b>Estimate vs actual (silent towers only)</b>When a tower stops reporting, an extra card compares LifeLine's estimate with the "real" value inside the simulator. A real NOC cannot see the real value; it is there to show why a field reading matters.</div>
+</section>
+
+<section class="chapter">
+  <h2 id="p-wifi" style="margin-top:0">4.7 Wifi / Fiber Network <span class="muted small">wifi.html</span></h2>
+  <div class="pageinfo"><div><b>Who</b>NOC operator</div><div><b>Open it</b>Menu → Wifi / Fiber Network, or click a node on a map</div><div><b>Purpose</b>Fiber nodes, their topology and their 50 routers each</div></div>
+  <figure data-shot="wifi"><div class="shot"><img src="img/wifi.jpg" alt="Wifi / Fiber Network"></div><figcaption>AGG-01 after the fiber cut: the node is down, so all 50 routers are Unknown and grouped under one ticket.</figcaption></figure>
+  <ol class="legend">
+    <li><i>1</i><span><b>Node list</b>: status, power, latency. Click to select.</span></li>
+    <li><i>2</i><span><b>Find a router</b>: type 3+ characters of a router ID or account number.</span></li>
+    <li><i>3</i><span><b>Node actions</b>: <span class="btnlike">Inject fiber cut (demo)</span> on a healthy node, <span class="btnlike">Open TKT-…</span>, <span class="btnlike">Notify affected customers</span>.</span></li>
+    <li><i>4</i><span><b>Topology</b>: Core / OLT → node → splitters → routers. A red break = cut uplink.</span></li>
+    <li><i>5</i><span><b>Tiles</b>: routers unknown / offline / weak, customers affected, uplink · power · latency, grouped complaints, critical sites.</span></li>
+    <li><i>6</i><span><b>Explanation</b> (when the node is down or slow): why routers are Unknown and where complaints go.</span></li>
+    <li><i>7</i><span><b>Routers table</b>: problems first; status, optical power, ticket (parent ticket for Unknown routers).</span></li>
+    <li><i>8</i><span><b>Show all 50</b> / Show fewer.</span></li>
+  </ol>
+  <table class="t">
+    <tr><th style="width:30%">Action</th><th>What happens</th></tr>
+    <tr><td>Notify affected customers</td><td>The ticket is marked "Customers notified". Customers tracking a report on that ticket see "Notice from the NOC: the outage is confirmed and engineers are working on it".</td></tr>
+    <tr><td>Inject fiber cut (demo)</td><td>Same as the Demo controls fiber cut, on the selected node.</td></tr>
+  </table>
+</section>
+
+<section class="chapter">
+  <h2 id="p-tickets" style="margin-top:0">4.8 Tickets <span class="muted small">tickets.html</span></h2>
+  <div class="pageinfo"><div><b>Who</b>NOC operator</div><div><b>Open it</b>Menu → Tickets, or "View all" on the queue</div><div><b>Purpose</b>Every ticket in one list: tower, fiber, router, complaint, emergency</div></div>
+  <figure data-shot="tickets"><div class="shot"><img src="img/tickets.jpg" alt="Tickets"></div></figure>
+  <ol class="legend">
+    <li><i>1</i><span><b>Tabs</b> with counts: All, Tower, Wifi / Fiber, Complaints, Emergency.</span></li>
+    <li><i>2</i><span><b>Status</b>: Active (not closed), All, Verifying, Closed.</span></li>
+    <li><i>3</i><span><b>Source</b>: Auto (from equipment), Customer, Engineer, Emergency Org.</span></li>
+    <li><i>4</i><span><b>Assignee</b>: anyone, unassigned, or one engineer.</span></li>
+    <li><i>5</i><span><b>Search</b> by ticket, asset or issue.</span></li>
+    <li><i>6</i><span><b>Group customer reports</b>: ticked = a "+N customer reports" badge on the outage; unticked = every report listed under its outage.</span></li>
+    <li><i>7</i><span><b>Table</b>: open tickets first, highest score first. Click a row to open it. "→ TKT-…" shows a parent ticket. SLA left turns orange ("escalated") under 25%, then "Breached".</span></li>
+  </ol>
+</section>
+
+<section class="chapter">
+  <h2 id="p-ticket" style="margin-top:0">4.9 Ticket detail <span class="muted small">ticket-detail.html?id=TKT-0010</span></h2>
+  <div class="pageinfo"><div><b>Who</b>NOC operator</div><div><b>Open it</b>Click any ticket (queue, list, alert, tower page)</div><div><b>Purpose</b>Follow one fault from open to verified, assign the engineer, update customers</div></div>
+  <figure data-shot="ticket" data-mh="86"><div class="shot"><img src="img/ticket.jpg" alt="Ticket detail"></div><figcaption>The AGG-01 fiber-cut ticket: a hospital report raised it to P1.</figcaption></figure>
+</section>
+<section>
+  <ol class="legend">
+    <li><i>1</i><span><b>Priority</b> and status.</span></li>
+    <li><i>2</i><span><b>Escalate</b>: raises priority one level and alerts the team.</span></li>
+    <li><i>3</i><span><b>Mark resolved</b>: starts the 10-minute verification (use it when fixed remotely, or after checking a customer / unreachable ticket).</span></li>
+    <li><i>4</i><span><b>Progress bar</b>: Open → Assigned → In progress → Resolved → Verifying → Closed.</span></li>
+    <li><i>5</i><span><b>Details</b>: type, asset (link), source, created, assignee, SLA left, parent and child tickets, customers notified.</span></li>
+    <li><i>6</i><span><b>Activity</b>: everything that happened, newest first, with who and when.</span></li>
+    <li><i>7</i><span><b>Add update</b>: a note for the team (shown in Activity).</span></li>
+    <li><i>8</i><span><b>Also notify affected customers</b>: customers tracking their report see the notice.</span></li>
+    <li><i>9</i><span><b>Post update</b>.</span></li>
+    <li><i>10</i><span><b>Assign field engineer</b>: only engineers with the needed skill, free ones first, then by road distance. "no open road" = cut off (cannot be assigned until the road is cleared).</span></li>
+    <li><i>11</i><span><b>Impact · why P1</b>: the score, line by line.</span></li>
+    <li><i>12</i><span><b>Linked reports</b>: customer reports and emergency reports grouped on this ticket.</span></li>
+  </ol>
+  <table class="t">
+    <tr><th style="width:26%">Action</th><th>What happens</th><th style="width:28%">Where it shows</th></tr>
+    <tr><td>Assign</td><td>Ticket → Assigned; it becomes the engineer's current job.</td><td>Engineer's My jobs; Command Centre people list</td></tr>
+    <tr><td>Escalate</td><td>Priority up one level, "Escalated by NOC" in the score, Warning alert.</td><td>Queue order, alerts</td></tr>
+    <tr><td>Mark resolved</td><td>Ticket → Verifying; after 10 healthy minutes → Closed (children and grouped reports close too). If the fault is still there → Reopened + alert.</td><td>Progress bar, verification bar, alerts, customer tracking</td></tr>
+    <tr><td>Reopen</td><td>(Verifying or Closed tickets) back to Reopened.</td><td>Tickets list, queue</td></tr>
+    <tr><td>Post update (+ notify)</td><td>Note added to Activity; with the tick, customers see the outage notice.</td><td>Activity; customer portal tracking</td></tr>
+  </table>
+</section>
+
+<section class="chapter">
+  <h2 id="p-eng" style="margin-top:0">4.10 Field engineer workspace <span class="muted small">engineer.html</span></h2>
+  <div class="pageinfo"><div><b>Who</b>Field engineers (FE-2031 to FE-2035)</div><div><b>Open it</b>Sign in with an FE ID (or Demo controls → Open engineer login)</div><div><b>Purpose</b>See the current job and route, claim jobs, report progress or blockers</div></div>
+  <figure data-shot="engineer" data-mh="100"><div class="shot"><img src="img/engineer.jpg" alt="Field engineer workspace"></div><figcaption>Engineer A (Fiber) assigned to the AGG-01 fiber cut.</figcaption></figure>
+  <ol class="legend">
+    <li><i>1</i><span><b>Current job</b>: ticket, status, priority, site, distance and ETA by road, and the task.</span></li>
+    <li><i>2</i><span><b>Map</b>: the job site circled and the blue route (avoids flooded roads).</span></li>
+    <li><i>3</i><span><b>Navigate</b>: shows the route.</span></li>
+    <li><i>4</i><span><b>Reached site</b>: job → In progress.</span></li>
+    <li><i>5</i><span><b>Can't reach site</b>: jumps to the blocker form (9).</span></li>
+    <li><i>6</i><span><b>Mark repair resolved</b>: fixes the fault and starts the 10-minute check.</span></li>
+    <li><i>7</i><span><b>What did you fix?</b>: optional note saved in the ticket.</span></li>
+    <li><i>8</i><span><b>Available jobs</b>: open jobs matching your skills, by priority, with distance; <span class="btnlike">Claim</span> (only when you have no current job).</span></li>
+    <li><i>9</i><span><b>Can't reach site</b> form: reason (Road flooded, Road blocked, Unsafe, Other), where, optional photo and note, <span class="btnlike">Send to NOC</span>.</span></li>
+    <li><i>10</i><span><b>Manual reading</b>: pick a tower (silent towers first).</span></li>
+    <li><i>11</i><span><b>Save reading</b>: battery % and fuel litres replace the estimate.</span></li>
+  </ol>
+  <table class="t">
+    <tr><th style="width:24%">Engineer does</th><th>What happens</th><th style="width:30%">What the NOC sees</th></tr>
+    <tr><td>Claim</td><td>Job assigned to you.</td><td>Ticket Assigned · people list "Assigned"</td></tr>
+    <tr><td>Reached site</td><td>Status In progress; your position moves to the site.</td><td>"On site" in people list; progress bar</td></tr>
+    <tr><td>Mark repair resolved</td><td>Fault fixed (unless "fake fix" is on), 10-minute check starts.</td><td>Verifying bar, then Closed (or Reopened)</td></tr>
+    <tr><td>Send to NOC (can't reach)</td><td>The road on your route is marked blocked; a "Site unreachable" child ticket opens; your job is released (ticket back to Open); trucks re-plan.</td><td>Pop-up notice, Warning alert, decision line "Engineer cannot reach …", flooded road on maps</td></tr>
+    <tr><td>Save reading</td><td>The estimate for that tower restarts from your numbers.</td><td>Tower Health / detail values; ticket activity</td></tr>
+  </table>
+</section>
+
+<section class="chapter">
+  <h2 id="p-cust" style="margin-top:0">4.11 Customer portal <span class="muted small">customer.html</span></h2>
+  <div class="pageinfo"><div><b>Who</b>Any customer, no login</div><div><b>Open it</b>Start page → Customer portal, or Demo controls → Open customer portal</div><div><b>Purpose</b>Report a mobile or Wifi problem with no personal data, and track it</div></div>
+  <figure data-shot="customer"><div class="shot"><img src="img/customer.jpg" alt="Customer portal, mobile report"></div><figcaption>A mobile report from Velachery after pressing "Use my location" and "Submit report".</figcaption></figure>
+  <ol class="legend">
+    <li><i>1</i><span><b>Service</b>: Mobile network or Wifi broadband.</span></li>
+    <li><i>2</i><span><b>Place search</b>: area, pincode or landmark (try "Velachery" or 600042); pick a suggestion or press Enter.</span></li>
+    <li><i>3</i><span><b>Use my location</b>: in the demo it places you in Velachery.</span></li>
+    <li><i>4</i><span><b>Map</b>: click to place the pin, or drag the pin.</span></li>
+    <li><i>5</i><span><b>Location summary</b>: area and serving tower; only a ~500 m point is stored. A known-outage message appears here if there is one.</span></li>
+    <li><i>6</i><span><b>What's wrong?</b>: No signal, Calls dropping, No mobile data, Cannot reach 112, Slow data.</span></li>
+    <li><i>7</i><span><b>People affected</b> (optional).</span></li>
+    <li><i>8</i><span><b>Where are you?</b>: Home, Hospital, Relief camp, Police station, Road, Other.</span></li>
+    <li><i>9</i><span><b>Note</b>: max 200 characters; phone numbers and emails are removed automatically.</span></li>
+    <li><i>10</i><span><b>Submit report</b>.</span></li>
+    <li><i>11</i><span><b>Report received</b>: reference code (e.g. LL-7F3K) and whether it joined a known outage.</span></li>
+    <li><i>12</i><span><b>Track a report</b>: Received → Assigned → In progress → Resolved, plus NOC notices.</span></li>
+    <li><i>13</i><span><b>Outages near you</b>: current mobile and Wifi outages.</span></li>
+  </ol>
+</section>
+<section class="chapter">
+  <h3 style="margin-top:0">Wifi report</h3>
+  <figure data-shot="customerWifi"><div class="shot"><img src="img/customerWifi.jpg" alt="Customer portal, Wifi report"></div></figure>
+  <ol class="legend">
+    <li><i>1</i><span><b>Wifi broadband</b> selected.</span></li>
+    <li><i>2</i><span><b>Account number</b> from the bill (the only thing asked).</span></li>
+    <li><i>3</i><span><b>Account check</b>: which fiber node the router is on.</span></li>
+    <li><i>4</i><span><b>Known problem</b> message (node down, router offline, weak signal, slow area), if any.</span></li>
+    <li><i>5</i><span><b>What's wrong?</b>: No internet, Slow internet, Keeps disconnecting.</span></li>
+    <li><i>6</i><span><b>Demo accounts</b>: click to fill a working account number.</span></li>
+    <li><i>7</i><span><b>Add my report</b>.</span></li>
+  </ol>
+  <h3>What happens to a customer report</h3>
+  <table class="t">
+    <tr><th style="width:38%">Situation</th><th>Result</th></tr>
+    <tr><td>Mobile: the serving tower is Down, Unknown or re-routed (or has a signal ticket)</td><td>Added to that tower's existing ticket. Customer sees "Added to a known outage". NOC gets an Info alert and pop-up.</td></tr>
+    <tr><td>Wifi: node down / router offline / weak / node slow</td><td>Added to that Uplink / Router / Weak / Latency ticket.</td></tr>
+    <tr><td>No known fault explains it</td><td>A <b>Customer</b> ticket opens (one per tower or router; more reports join it). NOC gets a Warning alert, pop-up, and a "Customer report · no fault detected" decision line.</td></tr>
+    <tr><td>5 or more such reports near one tower within 15 minutes</td><td>Critical alert "Customer-reported outage near TWR-…".</td></tr>
+  </table>
+  <div class="box good"><b>Privacy</b>No name, phone or email is asked. Mobile reports store only a point rounded to about 500 m. Wifi reports store only the account number, shown masked (ACC-••••1234) to staff.</div>
+</section>
+
+<section class="chapter">
+  <h2 id="p-emr" style="margin-top:0">4.12 Emergency organisation <span class="muted small">emergency.html</span></h2>
+  <div class="pageinfo"><div><b>Who</b>Hospitals, police stations, relief camps</div><div><b>Open it</b>Sign in as HOSP-ADY-01, POL-BSN-01 or CAMP-GDY-01</div><div><b>Purpose</b>See the network at the facility and raise an emergency in one click</div></div>
+  <figure data-shot="emergency"><div class="shot"><img src="img/emergency.jpg" alt="Emergency organisation"></div><figcaption>Hospital, Adyar after pressing the emergency button for "No internet".</figcaption></figure>
+  <ol class="legend">
+    <li><i>1</i><span><b>Network at your facility</b>: the tower (power, time left, truck ETA, priority), backup towers nearby, and the broadband node.</span></li>
+    <li><i>2</i><span><b>Issue</b>: No mobile signal, No internet, Cannot call 112, Other.</span></li>
+    <li><i>3</i><span><b>We have no network: raise an emergency</b>.</span></li>
+    <li><i>4</i><span><b>Confirmation</b> with the emergency code (EMR-0001…).</span></li>
+    <li><i>5</i><span><b>Map</b> around the facility (no trucks shown).</span></li>
+    <li><i>6</i><span><b>Your reports</b>: code, time, issue, site, live status.</span></li>
+  </ol>
+  <table class="t">
+    <tr><th style="width:30%">Pressing the button does</th><th>Where the NOC sees it</th></tr>
+    <tr><td>Opens an Emergency ticket (P1) linked to the site's fault ticket. "No internet" → the fiber node; other issues → the tower.</td><td>Queue (top), Tickets → Emergency tab, parent's Linked reports</td></tr>
+    <tr><td>Adds +10 to the score of the serving site</td><td>Why P1 / Impact</td></tr>
+    <tr><td>Raises a Critical alert</td><td>Live alerts and a pop-up notice on every NOC page</td></tr>
+  </table>
+</section>
+
+<section class="chapter">
+  <h2 id="p-rep" style="margin-top:0">4.13 Reports <span class="muted small">reports.html</span></h2>
+  <div class="pageinfo"><div><b>Who</b>NOC operator, managers</div><div><b>Open it</b>Menu → Reports</div><div><b>Purpose</b>The outcome of the disaster, computed live</div></div>
+  <figure data-shot="reports"><div class="shot"><img src="img/reports.jpg" alt="Reports"></div></figure>
+  <ol class="legend">
+    <li><i>1</i><span><b>Scope</b>: the disaster region and period (live).</span></li>
+    <li><i>2</i><span><b>Export tickets (CSV)</b>.</span></li>
+    <li><i>3</i><span><b>Print</b> (or save as PDF from the print window).</span></li>
+    <li><i>4</i><span><b>KPI tiles</b>: hospitals connected, critical facilities online, sites kept on air, mean time to repair, SLA compliance, verified first time.</span></li>
+    <li><i>5</i><span><b>Tickets by source</b> and how many customer reports were grouped instead of opening tickets.</span></li>
+    <li><i>6</i><span><b>Mean time to repair by priority</b> against SLA.</span></li>
+    <li><i>7</i><span><b>Critical facilities by type</b>, including those kept online by re-routing.</span></li>
+    <li><i>8</i><span><b>Repairs and verification</b>: closed, reopened, verifying, duplicates, truck trips.</span></li>
+    <li><i>9</i><span><b>Sites that lost power or went down</b>: status, backup left, resource, fallback.</span></li>
+  </ol>
+</section>
+
+<!-- ============================== 5 ============================== -->
+<section class="chapter" id="s5">
+  <h1><span class="num">5</span>Cause and effect: what changes where</h1>
+  <p>Use this table when someone asks "if I click this, where do I see it?"</p>
+  <table class="t">
+    <tr><th style="width:27%">Action (who, where)</th><th style="width:38%">What changes</th><th>Where you see it</th></tr>
+    <tr><td>Cyclone hits (Demo controls)</td><td>9 sites on backup power; countdowns; 9 Power tickets; region suggestion</td><td>Map orange; KPI "On backup power"; alerts; orange banner; Disaster Mode suggestion; Tower Health</td></tr>
+    <tr><td>Turn on Disaster Mode (NOC, Disaster Mode page)</td><td>Region active; dispatch plan built for sites inside</td><td>Red chip at top; red box on maps; plan table; decision line "N dispatch tasks"</td></tr>
+    <tr><td>Approve / Approve all (NOC)</td><td>Trucks drive; on arrival +100 L fuel and generator</td><td>Truck labels move on maps; Resources table; "connected" Info alert; tower time left jumps up</td></tr>
+    <tr><td>Change resource in a plan row (NOC)</td><td>That site uses the chosen truck</td><td>Plan row ETA and reason</td></tr>
+    <tr><td>Click a road (NOC, Disaster Mode map)</td><td>Road flooded; trucks re-route or cancel; plan re-built</td><td>Blue "Flooded" road; alerts; "Cannot save" rows; engineer routes</td></tr>
+    <tr><td>Re-route coverage (NOC, Tower detail)</td><td>Users move to neighbours (up to 90% load)</td><td>Black dashed lines on maps; neighbours' load "↑ re-route"; queue "Re-routed · %"; customer portal "coverage moved"; Reports</td></tr>
+    <tr><td>Roll back re-route (NOC)</td><td>Users go back</td><td>Lines and load return to normal</td></tr>
+    <tr><td>Fiber cut (Demo / Wifi page)</td><td>Node Down; 50 routers Unknown; one Uplink ticket</td><td>Wifi page; queue; KPI "Routers unknown"; simulated reports on map</td></tr>
+    <tr><td>Tower stops reporting (Demo)</td><td>Status Unknown; values estimated; Heartbeat ticket</td><td>White dashed triangle; "~" values; Estimate vs actual card</td></tr>
+    <tr><td>Signal degrading (Demo)</td><td>Early warning → Degraded (−100) → Down (−110); Signal ticket; re-route suggestion</td><td>"↓" on maps; signal tile and blue chart line; alerts; queue badge</td></tr>
+    <tr><td>Overload / crowd (Demo)</td><td>Load above 90% → Congested; removed from re-route backups</td><td>Load column; tower header; alert; neighbour "not eligible"</td></tr>
+    <tr><td>Latency / weak router / router offline (Demo)</td><td>Latency, Weak or Router ticket (Fiber)</td><td>Wifi page tiles and router table; tickets</td></tr>
+    <tr><td>Assign (NOC) or Claim (engineer)</td><td>Ticket Assigned to that engineer</td><td>Engineer's current job; people list; ticket activity</td></tr>
+    <tr><td>Reached site (engineer)</td><td>Ticket In progress</td><td>Progress bar; "On site"; customer tracking "In progress"</td></tr>
+    <tr><td>Mark resolved (engineer or NOC)</td><td>Fault fixed; 10-minute verification</td><td>Verifying bar; then Closed + Info alert; customer reports Resolved</td></tr>
+    <tr><td>Fake fix on + Mark resolved</td><td>Fault not fixed; verification fails</td><td>Ticket Reopened; Warning alert</td></tr>
+    <tr><td>Can't reach site (engineer)</td><td>Road blocked; child ticket; job released; re-plan</td><td>Pop-up; alert; decision line; flooded road; ticket activity</td></tr>
+    <tr><td>Manual reading (engineer)</td><td>Estimate restarts from the reading</td><td>Tower values; ticket activity</td></tr>
+    <tr><td>Customer report (customer portal)</td><td>Grouped into an outage, or a Customer ticket</td><td>Pop-up; alert; decision line; queue; grey circle on map; Tickets</td></tr>
+    <tr><td>Emergency button (emergency organisation)</td><td>P1 Emergency ticket; +10 on the site score</td><td>Pop-up; Critical alert; top of queue; Why P1</td></tr>
+    <tr><td>Post update + notify (NOC)</td><td>Note in activity; customers notified</td><td>Customer tracking shows the NOC notice; Wifi page "Customers notified"</td></tr>
+    <tr><td>Escalate (NOC)</td><td>Priority up one level</td><td>Queue order; Tickets; alert</td></tr>
+    <tr><td>Storm passes (Demo)</td><td>Grid back; Power tickets close; trucks home; re-routes rolled back</td><td>Map turns green; tickets Closed; Reports final numbers</td></tr>
+    <tr><td>Turn off Disaster Mode (NOC)</td><td>Planning stops (trucks already out continue)</td><td>Chip "off"; plan empty</td></tr>
+    <tr><td>Reset (Demo / Start page)</td><td>Everything back to the start</td><td>Everywhere</td></tr>
+  </table>
+</section>
+
+<!-- ============================== 6 ============================== -->
+<section class="chapter" id="s6">
+  <h1><span class="num">6</span>How to do it: step-by-step walkthroughs</h1>
+
+  <h2>6.1 The full demo (about 10 minutes)</h2>
+  <p>Two windows side by side in one browser. <b>Left:</b> NOC (NOC-1024). <b>Right:</b> the other person for each step.</p>
+  <ol class="steps">
+    <li><b>Reset.</b> Demo controls → <i>Reset: calm city</i>. Clock to ×30. <div class="see">all green, "Calm city" banner.</div></li>
+    <li><b>Cyclone.</b> Demo controls → <i>1 · Cyclone hits</i>. <div class="see">9 orange sites, countdowns, alerts, orange "LifeLine suggests Disaster Mode" banner and decision line.</div></li>
+    <li><b>Decide the region.</b> Open Disaster Mode → <i>Turn on Disaster Mode for it</i> (or pick a ready-made area, or draw one). <div class="see">red chip "Disaster Mode: ON", red box, dispatch plan.</div></li>
+    <li><b>Send trucks.</b> <i>Approve all</i>. <div class="see">Truck 3 goes to TWR-07 first, because it serves a hospital and has the least time left.</div></li>
+    <li><b>Fiber cut.</b> Demo controls → <i>4 · Fiber cut on AGG-01</i>, then open Wifi / Fiber. <div class="see">AGG-01 down, 50 routers Unknown, one P1 ticket.</div></li>
+    <li><b>Flood.</b> Demo controls → <i>5 · Flood Velachery bridge</i>. <div class="see">Truck 4 cancelled; "Re-route TWR-12" in the decision box.</div> Click <i>Review</i> → <i>Re-route coverage</i>. <div class="see">"Re-routed · 94%".</div></li>
+    <li><b>Customer.</b> Right window: Demo controls → <i>Open customer portal</i> → <i>Use my location</i> → <i>Submit report</i>. <div class="see">pop-up and alert on the NOC window; the report joins the TWR-12 outage.</div></li>
+    <li><b>Engineer.</b> Right window: sign in <span class="id">FE-2031</span> → <i>Claim</i> the AGG-01 job → <i>Reached site</i> → <i>Mark repair resolved</i>. <div class="see">NOC ticket Verifying; after 10 simulated minutes Closed; customer reports Resolved.</div></li>
+    <li><b>Emergency.</b> Right window: sign in <span class="id">HOSP-ADY-01</span> → <i>No internet</i> → <i>raise an emergency</i>. <div class="see">Critical pop-up on the NOC; P1 emergency at the top of the queue.</div></li>
+    <li><b>Optional faults.</b> <i>TWR-05 signal degrading</i>, <i>TWR-04 overloaded</i>, <i>Next repair is a fake fix</i>.</li>
+    <li><b>Wrap up.</b> <i>Storm passes: grid restored</i> → open <b>Reports</b>.</li>
+  </ol>
+
+  <h2>6.2 Turn on Disaster Mode for a region</h2>
+  <ol class="steps">
+    <li>Open <b>Disaster Mode</b>.</li>
+    <li>Choose the region one of three ways: <b>Use LifeLine suggestion</b> (built from towers that lost power together), a <b>ready-made area</b> from the list, or <b>Draw on map</b> then press-and-drag a box.</li>
+    <li>Check the blue box and the "Selected" line: how many sites and hospitals are inside.</li>
+    <li>Press <b>Turn on Disaster Mode</b>. To change it later, choose another region and press <b>Apply new region</b>. To stop, <b>Turn off Disaster Mode</b> (asks first).</li>
+  </ol>
+  <div class="box tip"><b>Tip</b>If the orange line under the dispatch plan says some sites on backup are outside the region, widen it (or use <i>Widen to the suggested region</i>).</div>
+
+  <h2>6.3 Approve, override and follow trucks</h2>
+  <ol class="steps">
+    <li>Read the plan top to bottom: highest score first. The <i>Reason</i> says why (e.g. "Serves a hospital; arrives with 28 min to spare").</li>
+    <li>To use a different truck, change the <b>Resource</b> dropdown in that row (choose <i>Auto</i> to go back).</li>
+    <li>Press <b>Approve</b> on a row, or <b>Approve all</b>.</li>
+    <li>Follow it: truck labels move on the maps, the Resources table shows ETA, and an Info alert says when it is connected.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>6.4 A truck cannot reach a site: re-route coverage</h2>
+  <ol class="steps">
+    <li>A road is flooded (Demo controls, or click it on the Disaster Mode map).</li>
+    <li>LifeLine re-plans: a truck on that road either takes another way or is cancelled ("no open road"). <div class="see">Critical alert "Truck 4 cannot reach TWR-12", plan row "Cannot save → re-route to TWR-04, TWR-09".</div></li>
+    <li>LifeLine raises <b>"Re-route suggested: TWR-12 → TWR-04, TWR-09"</b>: alert, queue badge and decision line.</li>
+    <li>Click any of them → Tower detail → <b>Coverage re-routing</b>. Untick a neighbour if you want, read the estimate, press <b>Re-route coverage</b>.</li>
+    <li>When the road is clear or power is back, press <b>Roll back re-route</b> (the storm-passes button does it for all).</li>
+  </ol>
+
+  <h2>6.5 An engineer cannot reach the site</h2>
+  <p>The engineer presses <i>Can't reach site</i> → reason → <i>Send to NOC</i>. The job is released (the ticket goes back to Open), and a <b>"Site unreachable"</b> child ticket opens. Then the NOC does this:</p>
+  <figure data-shot="ticket12" data-mh="105"><div class="shot"><img src="img/ticket12.jpg" alt="Ticket after can't reach site"></div><figcaption>TWR-12's power ticket after Engineer E could not reach it: child ticket, activity, and every engineer showing "no open road".</figcaption></figure>
+  <ol class="legend one">
+    <li><i>1</i><span><b>Child tickets</b>: open the "Site unreachable" ticket to read the reason and place.</span></li>
+    <li><i>2</i><span><b>Activity</b>: "Cannot reach site (Road flooded); child ticket …; job released".</span></li>
+    <li><i>3</i><span><b>Assign field engineer</b>: re-ranked without the blocked road.</span></li>
+  </ol>
+  <ol class="steps">
+    <li>If an engineer shows <b>"x km by road"</b>, there is a way around: press <b>Assign</b> (the same engineer is fine; the route avoids the flood).</li>
+    <li>If everyone shows <b>"no open road"</b>, the site is cut off. Meanwhile: <b>Post update</b> with "Also notify affected customers", and for a tower use <b>Re-route coverage</b>.</li>
+    <li>When the water goes down: Disaster Mode → under the map, <b>Clear</b> the flooded road → come back and <b>Assign</b>.</li>
+    <li>The engineer finishes the job; when the parent ticket is verified and closed, the "Site unreachable" ticket closes with it (or press <b>Mark resolved</b> on it yourself).</li>
+  </ol>
+</section>
+
+<section>
+  <h2>6.6 A customer reports a problem</h2>
+  <ol class="steps">
+    <li><b>Customer</b> (same browser): customer portal → choose the service → set the location (search, <i>Use my location</i>, or the pin) or the account number → choose the issue → <b>Submit report</b>. They get a reference code.</li>
+    <li><b>NOC</b> gets a pop-up and an alert at once. If a known outage explains it, the report is simply added to that ticket: nothing else to do.</li>
+    <li>If it says <b>"no known fault"</b>: open the line "Customer report · no fault detected" → check the tower (signal, load) or router → watch for more reports (5 in 15 minutes raises a Critical alert) → post an update → <b>Mark resolved</b> once checked.</li>
+    <li><b>Customer</b> can type the code in <i>Track a report</i> to follow Received → Assigned → In progress → Resolved, and see NOC notices.</li>
+  </ol>
+
+  <h2>6.7 Fix a fault end to end (and the fake-fix check)</h2>
+  <ol class="steps">
+    <li>NOC: open the ticket → <b>Assign</b> an engineer with the right skill (or the engineer presses <b>Claim</b>).</li>
+    <li>Engineer: <b>Navigate</b> → <b>Reached site</b> → optional note → <b>Mark repair resolved</b>.</li>
+    <li>LifeLine watches the equipment for <b>10 simulated minutes</b> (5 seconds of real time at ×120). Healthy all the time → <b>Closed</b>, children and grouped reports closed.</li>
+    <li>Fake-fix demo: Demo controls → <i>Next repair is a fake fix</i>, then resolve again. <div class="see">verification fails → "Reopened" + Warning alert, so a "fixed" ticket that is not fixed never stays closed.</div></li>
+  </ol>
+
+  <h2>6.8 A tower stops reporting: manual reading</h2>
+  <ol class="steps">
+    <li>Demo controls → <i>6 · TWR-15 stops reporting</i>. <div class="see">TWR-15 Unknown, values with "~", Heartbeat ticket, "Estimate vs actual" card on its page.</div></li>
+    <li>Engineer: <b>Manual reading</b> → TWR-15 (listed first as "stopped reporting") → battery % and fuel → <b>Save reading</b>. <div class="see">the estimate restarts from the reading.</div></li>
+    <li>To fix it: an RF or Power engineer claims the Heartbeat job and resolves it; the tower reports again.</li>
+  </ol>
+
+  <h2>6.9 Signal, load, latency and router faults</h2>
+  <table class="t">
+    <tr><th style="width:24%">Demo button</th><th>What to show</th><th style="width:26%">Who fixes it</th></tr>
+    <tr><td>TWR-05 signal degrading</td><td>Early warning alert first, then Degraded at −100 dBm (Signal ticket), then Down at −110 with re-route to TWR-02. Open TWR-05: signal tile and blue chart line.</td><td>RF engineer: Engineer C (FE-2033) or E (FE-2035)</td></tr>
+    <tr><td>TWR-04 overloaded</td><td>Load above 90%, "Congested", and on TWR-12's re-route panel TWR-04 is no longer offered.</td><td>No engineer: a capacity issue for the NOC</td></tr>
+    <tr><td>AGG-02 high latency</td><td>Wifi page: latency 180 ms; customer Wifi reports on AGG-02 join the Latency ticket.</td><td>Fiber engineer: A or D</td></tr>
+    <tr><td>RTR-0207 weak / RTR-0412 offline</td><td>Wifi page router table: Weak signal / Offline with its own ticket.</td><td>Fiber engineer: A or D</td></tr>
+  </table>
+
+  <h2>6.10 An emergency organisation raises an emergency</h2>
+  <ol class="steps">
+    <li>Sign in as <span class="id">HOSP-ADY-01</span> (or POL-BSN-01, CAMP-GDY-01).</li>
+    <li>Read <b>Network at your facility</b>: is a truck coming, is there a backup tower?</li>
+    <li>Choose the issue → <b>We have no network: raise an emergency</b>. <div class="see">EMR code; on the NOC a Critical pop-up, the P1 emergency at the top of the queue, +10 on the site's score.</div></li>
+    <li>Follow it in <b>Your reports</b> (Received → In progress → Verifying → Resolved).</li>
+  </ol>
+
+  <h2>6.11 Wrap up: storm passes, reports</h2>
+  <ol class="steps">
+    <li>Demo controls → <i>Storm passes: grid restored</i>. <div class="see">map green, Power tickets closed, trucks home.</div></li>
+    <li>Disaster Mode → <b>Turn off Disaster Mode</b>.</li>
+    <li>Open <b>Reports</b>: hospitals kept connected, mean time to repair, SLA, verified first time. <b>Export</b> or <b>Print</b>.</li>
+  </ol>
+</section>
+
+<!-- ============================== 7 ============================== -->
+<section class="chapter" id="s7">
+  <h1><span class="num">7</span>Rules and numbers</h1>
+  <table class="t">
+    <tr><th style="width:30%">Rule</th><th style="width:28%">Value</th><th>Result</th></tr>
+    <tr><td>Disaster region suggestion</td><td>5 or more sites lose grid power within 15 min</td><td>Orange box (around those sites + margin) and Critical alert; the NOC decides</td></tr>
+    <tr><td>Dispatch candidates</td><td>Inside the region, off grid, down or under 6 hours left</td><td>Rows in the dispatch plan</td></tr>
+    <tr><td>Dispatch feasibility</td><td>Travel time + 15 min (hook-up + buffer) ≤ time left</td><td>Planned; otherwise Cannot save</td></tr>
+    <tr><td>Routing</td><td>Dijkstra shortest path over the road map, skipping flooded roads</td><td>Truck and engineer routes; "no open road"</td></tr>
+    <tr><td>Truck / generator arrival</td><td>+100 L fuel and a generator</td><td>About 25 more hours of power</td></tr>
+    <tr><td>Power model</td><td>Generator first (4 L per hour), then battery (tower load 3 kW)</td><td>Time left = fuel hours + battery hours</td></tr>
+    <tr><td>Silent tower estimate</td><td>Last reading; real load drifts +5%</td><td>Estimate can be wrong; a manual reading fixes it</td></tr>
+    <tr><td>Low signal</td><td>below −100 dBm</td><td>Degraded, Signal ticket (RF)</td></tr>
+    <tr><td>No usable signal</td><td>below −110 dBm</td><td>Down, re-route suggested</td></tr>
+    <tr><td>Early warning</td><td>Will cross −100 dBm within 30 min at the current rate</td><td>Warning alert</td></tr>
+    <tr><td>Backup power on a tower</td><td>Signal about 4 dB weaker</td><td>Shown in the signal tile</td></tr>
+    <tr><td>Congestion</td><td>load above 90%</td><td>Degraded; not offered as a re-route backup</td></tr>
+    <tr><td>Re-route backup</td><td>Healthy neighbour whose coverage reaches the tower; filled up to 90%</td><td>Estimated % of users kept connected</td></tr>
+    <tr><td>High latency (fiber node)</td><td>above 150 ms</td><td>Degraded, Latency ticket (Fiber)</td></tr>
+    <tr><td>Weak optical signal (router)</td><td>below −27 dBm</td><td>Weak ticket (Fiber)</td></tr>
+    <tr><td>Backup power warning</td><td>under 45 min left</td><td>Critical alert</td></tr>
+    <tr><td>Verification</td><td>10 simulated minutes healthy</td><td>Closed; otherwise Reopened + alert</td></tr>
+    <tr><td>SLA</td><td>P1 4 h · P2 8 h · P3 24 h</td><td>"escalated" under 25% left; then "Breached"</td></tr>
+    <tr><td>Customer outage cluster</td><td>5+ reports near a tower within 15 min, no known fault</td><td>Critical alert</td></tr>
+    <tr><td>Engineer jobs</td><td>One active job each; skill must match</td><td>Claim / Assign refused otherwise</td></tr>
+    <tr><td>Customer privacy</td><td>No name / phone / email; ~500 m location; account number only; notes cleaned, 200 characters</td><td>Nothing personal stored</td></tr>
+    <tr><td>Simulated reports</td><td>LifeLine adds sample customer reports for big outages (marked "simulated")</td><td>Shows grouping on maps and tickets</td></tr>
+  </table>
+</section>
+
+<!-- ============================== 8 ============================== -->
+<section class="chapter" id="s8">
+  <h1><span class="num">8</span>Problems and fixes (FAQ)</h1>
+  <table class="t">
+    <tr><th style="width:28%">Problem</th><th style="width:34%">Why</th><th>What to do</th></tr>
+    <tr><td>A customer report does not show up on the NOC</td><td>The customer window is on another device, another browser, or incognito. There is no server to carry it across.</td><td>Use two normal windows of the same browser on one laptop (Demo controls → Open customer portal).</td></tr>
+    <tr><td>Demo controls cover the screen</td><td>The panel is open.</td><td>Press <i>Close ✕</i>, <span class="k">Esc</span>, or click outside it. It also closes after each step.</td></tr>
+    <tr><td>The clock shows "Day 9" and everything is red</td><td>The clock ran at ×120 for a long time; backup power ran out everywhere.</td><td>Demo controls → Reset: calm city. Use ×30, and Pause while talking.</td></tr>
+    <tr><td>"Turn on Disaster Mode first"</td><td>You tried to approve trucks with Disaster Mode off.</td><td>Turn it on for a region (6.2).</td></tr>
+    <tr><td>The dispatch plan is empty</td><td>Disaster Mode is off, the sites are outside the region, or no site needs help yet (more than 6 h of backup).</td><td>Check the orange line under the plan; widen the region; wait.</td></tr>
+    <tr><td>Engineers show "no open road"</td><td>Flooded roads cut the site off.</td><td>Re-route coverage meanwhile; clear the road on Disaster Mode when the water goes down; then assign (6.5).</td></tr>
+    <tr><td>A job is missing from the engineer's list</td><td>Skill does not match, or the job is already assigned.</td><td>Check "Skill needed" on the ticket; sign in as an engineer with that skill (1.4).</td></tr>
+    <tr><td>The Claim button is grey</td><td>The engineer already has a job.</td><td>Finish it (Mark repair resolved) first. One job at a time.</td></tr>
+    <tr><td>Sign-in sends me back</td><td>Unknown ID, or that ID's role cannot open that page.</td><td>Use an ID from 1.4.</td></tr>
+    <tr><td>A ticket reopened by itself</td><td>"Fake fix" was on, or the fault was still there (e.g. a site still low on power).</td><td>Fix the cause and resolve again.</td></tr>
+    <tr><td>Numbers or ticket IDs differ from this guide</td><td>The simulation depends on timing and order of clicks.</td><td>Normal.</td></tr>
+    <tr><td>Everything is gone after switching browser</td><td>Data lives in each browser separately.</td><td>Run the demo in one browser; Reset to start clean.</td></tr>
+    <tr><td>The deployed site does not show the latest changes</td><td>The changes were not pushed, or the browser cached the old files.</td><td>Push to GitHub, wait for the deploy, then press <span class="k">Ctrl</span> + <span class="k">F5</span>.</td></tr>
+  </table>
+</section>
+
+<!-- ============================== 9 ============================== -->
+<section id="s9" style="break-inside: avoid">
+  <h1 style="margin-top:8mm"><span class="num">9</span>Prototype vs the final build</h1>
+  <p>The prototype shows every screen and rule. The final project (Spring Boot + Angular + PostgreSQL) keeps the same screens and logic and replaces the in-browser parts:</p>
+  <table class="t">
+    <tr><th style="width:34%">In this prototype</th><th>In the final build</th></tr>
+    <tr><td>Data saved in the browser (localStorage)</td><td>PostgreSQL database shared by everyone</td></tr>
+    <tr><td>Simulator running in one browser window</td><td>Simulator service in Spring Boot, on a schedule</td></tr>
+    <tr><td>Windows sync through the browser</td><td>Live updates pushed by the server (WebSocket), so any device works</td></tr>
+    <tr><td>Hand-drawn SVG city map</td><td>Real map (Leaflet) with real coordinates</td></tr>
+    <tr><td>ID-only sign-in</td><td>ID sign-in issuing a JWT token; single sign-on later</td></tr>
+    <tr><td>Demo controls</td><td>Simulator / test console for the demo; real alarms from equipment in production</td></tr>
+    <tr><td>Plain HTML pages</td><td>Angular screens with the same layout</td></tr>
+  </table>
+</section>
+
+<script src="shots.js"></script>
+<script>
+  // Place the numbered markers on each screenshot from the positions captured with the page
+  document.querySelectorAll('table.t').forEach(function (t) {
+    var first = t.querySelector('tr'); if (!first || !first.querySelector('th')) return;
+    var head = document.createElement('thead'); t.insertBefore(head, t.firstChild); head.appendChild(first);
+  });
+  document.querySelectorAll('figure[data-shot]').forEach(function (f) {
+    var s = window.SHOTS && window.SHOTS[f.dataset.shot]; if (!s) return;
+    var wrap = f.querySelector('.shot');
+    var mh = Number(f.dataset.mh || 148), full = f.closest('.side-fig') ? 50 : 182;
+    wrap.style.width = Math.min(full, mh * s.w / s.h).toFixed(1) + 'mm';
+    s.marks.forEach(function (m, i) {
+      if (m.missing) return;
+      var box = document.createElement('div'); box.className = 'mk-box';
+      box.style.left = (m.x / s.w * 100) + '%'; box.style.top = (m.y / s.h * 100) + '%';
+      box.style.width = (m.w / s.w * 100) + '%'; box.style.height = (m.h / s.h * 100) + '%';
+      wrap.appendChild(box);
+      var b = document.createElement('div'); b.className = 'mk'; b.textContent = i + 1;
+      b.style.left = (Math.max(m.x, 9) / s.w * 100) + '%'; b.style.top = (Math.max(m.y, 9) / s.h * 100) + '%';
+      wrap.appendChild(b);
+    });
+  });
+</script>
+</body>
+</html>
