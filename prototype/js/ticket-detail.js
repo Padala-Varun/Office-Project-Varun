@@ -13,7 +13,7 @@
     document.title = k.id + ' · LifeLine';
     $('crumb').textContent = k.id;
     const sc = LL.ticketScore(s, k, t);
-    const canResolve = ['OPEN', 'ASSIGNED', 'IN_PROGRESS', 'REOPENED'].includes(k.status) && !['CUSTOMER', 'EMERGENCY', 'UNREACHABLE'].includes(k.fault);
+    const canResolve = ['OPEN', 'ASSIGNED', 'IN_PROGRESS', 'REOPENED'].includes(k.status);
     $('head').innerHTML = `<h2>${k.id} · ${LL.esc(LL.ticketTitle(s, k, t))}</h2><span class="chip">${sc.prio} · ${sc.total}</span>${LL.tStatusBadge(k.status)}` +
       (k.status !== 'CLOSED' ? '<button class="btn" data-act="escalate">Escalate</button>' : '') +
       (['VERIFYING', 'CLOSED'].includes(k.status) ? '<button class="btn ghost-red" data-act="reopen">Reopen</button>' : '') +
@@ -43,14 +43,14 @@
     // Assignment
     const need = LL.requiredSkill(k);
     if (!need) {
-      $('assign').innerHTML = `<h3>Assignment</h3><div class="muted">${k.fault === 'CUSTOMER' ? 'Customer reports are checked by the NOC; no field skill needed until a fault is found.' : k.fault === 'EMERGENCY' ? 'Emergency reports raise the score of the sites serving the facility. Work happens on the linked parent ticket.' : 'Handled by the NOC.'}</div>`;
+      $('assign').innerHTML = `<h3>Assignment</h3><div class="muted">${k.fault === 'CUSTOMER' ? 'Customer reports are checked by the NOC: look at the tower or router, watch for more reports (5 in 15 minutes raises an alert), post an update, then use Mark resolved once it is checked.' : k.fault === 'EMERGENCY' ? 'Emergency reports raise the score of the sites serving the facility. Work happens on the linked parent ticket.' : 'Handled by the NOC: clear the blocked road on the Disaster Mode page, then re-assign the parent ticket. This ticket closes with its parent, or use Mark resolved.'}</div>`;
     } else {
       const ranked = LL.rankEngineers(s, k, t);
       $('assign').innerHTML = `<h3>Assign field engineer</h3><div class="small muted" style="margin:-4px 0 8px">Skill needed: ${need.map(x => LL.SKILL_NAME[x]).join(' or ')} · ranked by current job, then road distance</div>` +
         ranked.map(x => {
           const current = k.assignee === x.e.id && ['ASSIGNED', 'IN_PROGRESS'].includes(k.status);
-          return `<div class="qi"><div><div class="t">${x.e.name}</div><div class="s">${x.km != null ? x.km.toFixed(1) + ' km by road' : 'no open road'} · ${LL.skills(x.e)} · ${x.busy ? 'busy (' + x.busy + ')' : 'available'}</div></div>${current ? '<span class="ok b small">Current</span>' : `<button class="btn sm" data-assign="${x.e.id}" ${x.busy || k.status === 'CLOSED' || k.status === 'VERIFYING' ? 'disabled' : ''}>Assign</button>`}</div>`;
-        }).join('') + '<div class="small muted">One active job per engineer; a second claim on the same ticket is refused.</div>';
+          return `<div class="qi"><div><div class="t">${x.e.name}</div><div class="s">${x.km != null ? x.km.toFixed(1) + ' km by road' : 'no open road'} · ${LL.skills(x.e)} · ${x.busy ? 'busy (' + x.busy + ')' : 'available'}</div></div>${current ? '<span class="ok b small">Current</span>' : `<button class="btn sm" data-assign="${x.e.id}" ${x.busy || x.km == null || k.status === 'CLOSED' || k.status === 'VERIFYING' ? 'disabled' : ''} title="${x.km == null ? 'No open road to the site: clear the flooded road first' : ''}">Assign</button>`}</div>`;
+        }).join('') + '<div class="small muted">One active job per engineer; a second claim on the same ticket is refused. Engineers with no open road cannot be assigned until the road is cleared.</div>';
     }
 
     $('whyTitle').textContent = `Impact · why ${sc.prio}`;
